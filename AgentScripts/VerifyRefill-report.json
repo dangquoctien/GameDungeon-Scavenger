@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "initialAlive": 7,
+  "initialQueued": 3,
+  "killedForRefill": 5,
+  "refill": 3,
+  "total": 20,
+  "peak": 7
+}

@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-14",
+  "project": "C:/My project",
+  "movementAndSkills": {
+    "Knight": {
+      "movement": true,
+      "diagonal": true,
+      "turn": true,
+      "dashNoZeroGap": true,
+      "minimumDashSpeed": 6.5,
+      "displacementError": 0.0000782012939
+    },
+    "Rogue": {
+      "movement": true,
+      "diagonal": true,
+      "turn": true,
+      "dashNoZeroGap": true,
+      "minimumDashSpeed": 6.5,
+      "displacementError": 0.000102996826
+    },
+    "Witch": {
+      "movement": true,
+      "diagonal": true,
+      "turn": true,
+      "dashNoZeroGap": true,
+      "minimumDashSpeed": 6.5,
+      "displacementError": 0.000102996826
+    },
+    "Assassin": {
+      "movement": true,
+      "diagonal": true,
+      "turn": true,
+      "dashNoZeroGap": true,
+      "minimumDashSpeed": 6.5,
+      "displacementError": 0.00005340576
+    },
+    "frameAdvance": 734,
+    "knightDualWield": true,
+    "rogueDodge": true,
+    "witchLightning": true,
+    "assassinDarkBlade": true,
+    "bowCharge": true,
+    "blowpipeCharge": true,
+    "bomberSustainedFire": true,
+    "wallSlideAndDashCollision": true,
+    "success": true
+  },
+  "combat": {
+    "success": true,
+    "broomPiercing": true,
+    "poisonAndSlow": true,
+    "poisonPool": true,
+    "bomberAOE": true,
+    "ownerSafety": true,
+    "weaponPickup": true
+  },
+  "consoleErrors": 0,
+  "backup": "C:\\My project\\Backups/CharactersWeapons_20261014_203838"
+}

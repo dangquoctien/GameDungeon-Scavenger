@@ -1,0 +1,1776 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "label": "Lobby ready",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Lobby has no enemies",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Lobby choices stored",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Lobby damage ignored",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Selections carried into game",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "2 damage safely absorbed by Witch shield",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Nine rooms and 104 regular enemies",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Cannot skip rooms",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 1",
+      "ok": true,
+      "detail": {
+        "spawned": 6,
+        "peak": 1,
+        "cap": 3
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 2",
+      "ok": true,
+      "detail": {
+        "spawned": 8,
+        "peak": 1,
+        "cap": 4
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 3",
+      "ok": true,
+      "detail": {
+        "spawned": 10,
+        "peak": 1,
+        "cap": 4
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 4",
+      "ok": true,
+      "detail": {
+        "spawned": 12,
+        "peak": 1,
+        "cap": 5
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 4",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 5",
+      "ok": true,
+      "detail": {
+        "spawned": 14,
+        "peak": 1,
+        "cap": 5
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 6",
+      "ok": true,
+      "detail": {
+        "spawned": 16,
+        "peak": 1,
+        "cap": 6
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 7",
+      "ok": true,
+      "detail": {
+        "spawned": 18,
+        "peak": 1,
+        "cap": 6
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 7",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Spawn clear of player",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Finite budget and cap room 8",
+      "ok": true,
+      "detail": {
+        "spawned": 20,
+        "peak": 1,
+        "cap": 7
+      }
+    },
+    {
+      "label": "Upgrade pauses after room 8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Three distinct upgrade options",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrade applies once and resumes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Killed exactly 104 regular enemies",
+      "ok": true,
+      "detail": 104
+    },
+    {
+      "label": "Boss phase 1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Boss phase 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Boss phase 3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Enemy bullet damage at most 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Boss minions finite and capped",
+      "ok": true,
+      "detail": {
+        "spawnedMinions": 4,
+        "minionPeak": 1,
+        "bulletCount": 194
+      }
+    },
+    {
+      "label": "Victory panel and story flag",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "No surviving enemies after boss death",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Returns to lobby",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "Upgrades reset for next run",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

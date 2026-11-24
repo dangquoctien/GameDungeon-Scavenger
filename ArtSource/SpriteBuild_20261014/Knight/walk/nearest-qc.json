@@ -1,0 +1,8 @@
+{
+  "frames": 16,
+  "empty": 0,
+  "edgeTouch": 0,
+  "resampling": "nearest",
+  "alpha": "binary",
+  "geometry": "same shared scale and positions from processor"
+}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e563d113a2cac8b4cac2e502a82f59b1, type: 3}
+  m_Name: WD_Broom
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonCleaner.Combat.WeaponDefinition
+  id: broom
+  description: Rapid fire with multicolored piercing bullets. Uses a placeholder sprite.
+  data:
+    weaponName: Broom
+    type: 7
+    damage: 3
+    energyCost: 1
+    attackRate: 0.16666667
+    range: 18
+    projectileSpeed: 20
+    bulletColor: {r: 1, g: 0, b: 1, a: 1}
+    weaponSprite: {fileID: -769003564, guid: 4389de00939d9d7478c19c9e3e5ed159, type: 3}
+    rarity: Uncommon
+    grade: 0
+    accuracy: 0
+    forgingIronstone: 0
+    forgingTimber: 0
+    forgingGems: 0
+    criticalChance: 0.05
+    maxChargeTime: 1.5
+    chargedDamage: 25
+    chargedCriticalChance: 0.75
+    spreadDegrees: 15
+    sustainedAttackRate: 0.2857143

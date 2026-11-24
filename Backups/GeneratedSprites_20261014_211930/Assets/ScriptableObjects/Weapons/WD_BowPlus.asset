@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e563d113a2cac8b4cac2e502a82f59b1, type: 3}
+  m_Name: WD_BowPlus
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonCleaner.Combat.WeaponDefinition
+  id: bowplus
+  description: Hold and release to charge an arrow from 6 to 25 base damage.
+  data:
+    weaponName: Bow Plus
+    type: 6
+    damage: 6
+    energyCost: 5
+    attackRate: 0.15
+    range: 18
+    projectileSpeed: 23
+    bulletColor: {r: 0.6, g: 0.9, b: 1, a: 1}
+    weaponSprite: {fileID: -1972582131, guid: 0d5e657ee5a074e4baa53d5b248a01d2, type: 3}
+    rarity: Rare
+    grade: 0
+    accuracy: 0
+    forgingIronstone: 0
+    forgingTimber: 0
+    forgingGems: 0
+    criticalChance: 0
+    maxChargeTime: 1.5
+    chargedDamage: 25
+    chargedCriticalChance: 0.75
+    spreadDegrees: 0
+    sustainedAttackRate: 0.2857143

@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "assets": {
+    "Knight": {
+      "walk": {
+        "frames": 16,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      },
+      "death": {
+        "frames": 4,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      }
+    },
+    "Rogue": {
+      "walk": {
+        "frames": 16,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      },
+      "death": {
+        "frames": 4,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      }
+    },
+    "Witch": {
+      "walk": {
+        "frames": 16,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      },
+      "death": {
+        "frames": 4,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      }
+    },
+    "Assassin": {
+      "walk": {
+        "frames": 16,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      },
+      "death": {
+        "frames": 4,
+        "empty": 0,
+        "edgeTouch": 0,
+        "resampling": "nearest",
+        "alpha": "binary",
+        "geometry": "same shared scale and positions from processor"
+      }
+    },
+    "Weapons": {
+      "frames": 4,
+      "empty": 0,
+      "edgeTouch": 0,
+      "resampling": "nearest",
+      "alpha": "binary",
+      "geometry": "same shared scale and positions from processor"
+    }
+  }
+}

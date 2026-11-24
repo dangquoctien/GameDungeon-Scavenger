@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "asset-idle",
+  "processing": {
+    "cell_size": 128,
+    "fit_scale": 0.8,
+    "trim_border": 0,
+    "edge_clean_depth": 3,
+    "align": "center",
+    "shared_scale": true,
+    "scale_strategy": "preserve",
+    "component_mode": "all",
+    "component_padding": 0,
+    "min_component_area": 1,
+    "edge_touch_margin": 0
+  },
+  "output_origin": [
+    64.0,
+    64.0
+  ],
+  "reference": {
+    "target": "asset",
+    "mode": "idle",
+    "rows": 2,
+    "cols": 2,
+    "body_scale_mean": 0.3886593003426449,
+    "body_scale_cv": 0.010733869665489669,
+    "anchor_y_mean": 0.49560546875
+  },
+  "qc": {
+    "max_body_scale_drift": 0.1
+  }
+}

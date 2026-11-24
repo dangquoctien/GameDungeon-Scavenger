@@ -1,0 +1,212 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using DungeonCleaner.Player;
+using DungeonCleaner.Combat;
+
+namespace DungeonCleaner.Systems
+{
+    public static class RunSession
+    {
+        const string CharPref = "dc.lastCharacter";
+        const string WeaponPref = "dc.lastWeapon";
+        const string BestKpiPref = "dc.bestKpi";
+        const string BestRoomPref = "dc.bestRoom";
+        const string RunCountPref = "dc.runCount";
+        const string BankedChipsPref = "dc.bankedChips";
+        const string CharacterUpgradePrefix = "dc.characterUpgrade.";
+        const string WeaponUpgradePrefix = "dc.weaponUpgrade.";
+        const string FloorPref = "dc.currentFloor";
+        const string FloorTwoUnlockPref = "dc.floor2Unlocked";
+        const string FloorThreeUnlockPref = "dc.floor3Unlocked";
+        static bool runSettled;
+        public static int LastRunChips { get; private set; }
+
+        public static CharacterDefinition Character;
+        public static WeaponDefinition Weapon;
+        public static bool InLobby => SceneManager.GetActiveScene().name == "Lobby";
+        public static float BestKpi => PlayerPrefs.GetFloat(BestKpiPref, 0f);
+        public static int BestRoom => PlayerPrefs.GetInt(BestRoomPref, 0);
+        public static int RunCount => PlayerPrefs.GetInt(RunCountPref, 0);
+        public static int BankedChips => PlayerPrefs.GetInt(BankedChipsPref, 0);
+        public static int CurrentFloor
+        {
+            get
+            {
+                string activeScene = SceneManager.GetActiveScene().name;
+                if (activeScene == "Game") return 1;
+                if (activeScene == "Floor2_AncientMaze") return 2;
+                if (activeScene == "DarkCathedral_Catacombs") return 3;
+                return Mathf.Clamp(PlayerPrefs.GetInt(FloorPref, 1), 1, 3);
+            }
+        }
+        public static bool FloorTwoUnlocked => PlayerPrefs.GetInt(FloorTwoUnlockPref, 0) == 1 || PlayerPrefs.GetInt(BestRoomPref, 0) >= 9;
+        public static bool FloorThreeUnlocked => PlayerPrefs.GetInt(FloorThreeUnlockPref, 0) == 1;
+
+        public static void UnlockFloorTwo()
+        {
+            PlayerPrefs.SetInt(FloorTwoUnlockPref, 1);
+            PlayerPrefs.Save();
+        }
+
+        public static void UnlockFloorThree()
+        {
+            PlayerPrefs.SetInt(FloorThreeUnlockPref, 1);
+            PlayerPrefs.Save();
+        }
+
+        public static bool SelectFloor(int floor)
+        {
+            if (floor < 1 || floor > 3 || (floor == 2 && !FloorTwoUnlocked) || (floor == 3 && !FloorThreeUnlocked)) return false;
+            PlayerPrefs.SetInt(FloorPref, floor);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+
+        public static void StartRun()
+        {
+            runSettled = false;
+            LastRunChips = 0;
+            SaveLoadout();
+            Time.timeScale = 1f;
+            UpgradeDatabase.Reset();
+            DungeonCleaner.UI.TreasureChestRecruitment.ResetRun();
+            SceneManager.LoadScene(
+        CurrentFloor == 3 ? "DarkCathedral_Catacombs" :
+        CurrentFloor == 2 ? "Floor2_AncientMaze" :
+        "Game");
+        }
+
+        public static void Lobby()
+        {
+            Time.timeScale = 1f;
+            DungeonCleaner.UI.TreasureChestRecruitment.ResetRun();
+            SceneManager.LoadScene("Lobby");
+        }
+
+        public static void SaveLoadout()
+        {
+            if (Character != null) PlayerPrefs.SetString(CharPref, Character.name);
+            if (Weapon != null) PlayerPrefs.SetString(WeaponPref, Weapon.name);
+            PlayerPrefs.Save();
+        }
+
+        public static void RestoreLoadout(CharacterDefinition[] characters, WeaponDefinition[] weapons)
+        {
+            string charName = PlayerPrefs.GetString(CharPref, "");
+            string weaponName = PlayerPrefs.GetString(WeaponPref, "");
+            if (Character == null && characters != null)
+                for (int i = 0; i < characters.Length; i++)
+                    if (characters[i] != null && characters[i].name == charName) { Character = characters[i]; break; }
+            if (Weapon == null && weapons != null)
+                for (int i = 0; i < weapons.Length; i++)
+                    if (weapons[i] != null && weapons[i].name == weaponName) { Weapon = weapons[i]; break; }
+        }
+
+        public static void RecordRun(float kpi, int room, bool victory)
+        {
+            RecordRun(kpi, room, victory, 0);
+        }
+
+        public static void RecordRun(float kpi, int room, bool victory, int runCoins)
+        {
+            if (runSettled) return;
+            runSettled = true;
+            PlayerPrefs.SetInt(RunCountPref, RunCount + 1);
+            int earned = Mathf.Max(0, runCoins) / (victory ? 1 : 2);
+            LastRunChips = earned;
+            PlayerPrefs.SetInt(BankedChipsPref, BankedChips + earned);
+            if (kpi > BestKpi) PlayerPrefs.SetFloat(BestKpiPref, kpi);
+            int reached = victory ? 9 : Mathf.Clamp(room, 1, 9);
+            if (reached > BestRoom) PlayerPrefs.SetInt(BestRoomPref, reached);
+            PlayerPrefs.Save();
+        }
+
+        public static int UpgradeCost(int rank) => 20 + Mathf.Max(0, rank) * 15;
+
+        private static string CharacterKey(CharacterDefinition character, int upgrade)
+        {
+            string id = character != null && !string.IsNullOrEmpty(character.characterId)
+                ? character.characterId : character != null ? character.name : "unknown";
+            return CharacterUpgradePrefix + id + "." + upgrade;
+        }
+
+        private static string WeaponKey(WeaponData weapon, int upgrade)
+        {
+            string id = weapon != null && !string.IsNullOrEmpty(weapon.weaponName) ? weapon.weaponName : "unknown";
+            return WeaponUpgradePrefix + id + "." + upgrade;
+        }
+
+        public static int CharacterUpgradeRank(CharacterDefinition character, int upgrade) =>
+            PlayerPrefs.GetInt(CharacterKey(character, upgrade), 0);
+
+        public static int WeaponUpgradeRank(WeaponData weapon, int upgrade) =>
+            PlayerPrefs.GetInt(WeaponKey(weapon, upgrade), 0);
+
+        private static bool PurchaseRank(string key)
+        {
+            int rank = PlayerPrefs.GetInt(key, 0);
+            if (rank >= 5) return false;
+            int cost = UpgradeCost(rank);
+            if (BankedChips < cost) return false;
+            PlayerPrefs.SetInt(BankedChipsPref, BankedChips - cost);
+            PlayerPrefs.SetInt(key, rank + 1);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        public static bool PurchaseCharacterUpgrade(CharacterDefinition character, int upgrade)
+        {
+            if (character == null || upgrade < 0 || upgrade > 2) return false;
+            return PurchaseRank(CharacterKey(character, upgrade));
+        }
+
+        public static bool PurchaseWeaponUpgrade(WeaponData weapon, int upgrade)
+        {
+            if (weapon == null || upgrade < 0 || upgrade > 2) return false;
+            return PurchaseRank(WeaponKey(weapon, upgrade));
+        }
+
+        public static void ApplyCharacterUpgrades(PlayerStats stats, CharacterDefinition character)
+        {
+            if (stats == null || character == null) return;
+            stats.maxHealth += CharacterUpgradeRank(character, 0);
+            stats.maxShield += CharacterUpgradeRank(character, 1);
+            stats.dashCooldown *= Mathf.Pow(0.9f, CharacterUpgradeRank(character, 2));
+            var skill = stats.GetComponent<CharacterSkill>();
+            if (skill != null)
+                skill.skillCooldown = character.skillCooldown * Mathf.Pow(0.92f, CharacterUpgradeRank(character, 2));
+            stats.currentHealth = stats.maxHealth;
+            stats.currentShield = stats.maxShield;
+            stats.currentEnergy = stats.maxEnergy;
+        }
+
+        public static void ApplyWeaponUpgrades(WeaponData weapon)
+        {
+            if (weapon == null) return;
+            int damageRank = WeaponUpgradeRank(weapon, 0);
+            int rateRank = WeaponUpgradeRank(weapon, 1);
+            int energyRank = WeaponUpgradeRank(weapon, 2);
+            weapon.damage *= 1f + 0.10f * damageRank;
+            weapon.chargedDamage *= 1f + 0.10f * damageRank;
+            weapon.attackRate *= Mathf.Pow(0.94f, rateRank);
+            weapon.sustainedAttackRate *= Mathf.Pow(0.94f, rateRank);
+            weapon.energyCost *= Mathf.Pow(0.9f, energyRank);
+        }
+
+        public static void AdvanceFloor()
+        {
+            if (CurrentFloor == 1 && FloorTwoUnlocked) PlayerPrefs.SetInt(FloorPref, 2);
+            else if (CurrentFloor == 2 && FloorThreeUnlocked) PlayerPrefs.SetInt(FloorPref, 3);
+            else return;
+            PlayerPrefs.Save();
+            runSettled = false;
+            Time.timeScale = 1f;
+            UpgradeDatabase.Reset();
+            SceneManager.LoadScene(
+        CurrentFloor == 3 ? "DarkCathedral_Catacombs" :
+        CurrentFloor == 2 ? "Floor2_AncientMaze" :
+        "Game");
+        }
+    }
+}

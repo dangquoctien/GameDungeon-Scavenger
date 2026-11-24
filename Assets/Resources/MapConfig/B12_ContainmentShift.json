@@ -1,0 +1,64 @@
+{
+  "id": "B12_ContainmentShift",
+  "displayName": "Khu Thí Nghiệm B-12",
+  "shiftName": "Lô thử nghiệm đã được nghiệm thu",
+  "size": [32, 24],
+  "tileSizePx": 32,
+  "tileMeters": 1,
+  "origin": "bottom-left",
+  "playerSpawn": [2, 10],
+  "heroSpawn": [16, 14],
+  "heroSelection": ["SirIronclad", "LyraSparkblast", "Shade", "FatherMender", "Kragg"],
+  "exitGate": [29, 22],
+  "rooms": [
+    {"id":"A_Reception","bounds":[1,8,10,16]},
+    {"id":"B_ProtectiveStorage","bounds":[1,1,10,6]},
+    {"id":"C_Observation","bounds":[12,8,21,16]},
+    {"id":"D_Incubator","bounds":[23,8,30,16]},
+    {"id":"E_SampleStorage","bounds":[12,18,21,22]},
+    {"id":"F_Quarantine","bounds":[23,18,30,22]},
+    {"id":"G_ServiceTunnel","bounds":[1,18,10,22]}
+  ],
+  "enemyGroups": [
+    {"id":"C_Watch","room":"C_Observation","trigger":"enter","enemies":[{"id":"DS001","position":[14,14],"count":1}]},
+    {"id":"D_Incubator","room":"D_Incubator","trigger":"enter","enemies":[{"id":"DS001","position":[25,14],"count":2},{"id":"DS300","position":[27,12],"count":1}]},
+    {"id":"E_Storage","room":"E_SampleStorage","trigger":"enter","enemies":[{"id":"DS047","position":[16,19],"count":1}]},
+    {"id":"F_Quarantine","room":"F_Quarantine","trigger":"proximity_2","optional":true,"enemies":[{"id":"DS088","position":[26,20],"count":1}],
+     "note":"Invisible until Scavenger is within 2 tiles."}
+  ],
+  "oreNodes": [
+    {"kind":"common","position":[3,8]},{"kind":"gold","position":[5,8]},
+    {"kind":"common","position":[13,8]},{"kind":"common","position":[3,20]},
+    {"kind":"gold","position":[5,20]}
+  ],
+  "crystalNodes": [[15,21],[18,3],[28,15]],
+  "hideSpots": {
+    "hazmatBarrels": [[5,3],[8,19],[26,12]],
+    "dungeonCorpCrates": [[7,16],[16,10]]
+  },
+  "items": [{"id":"HealMaxMedkit","position":[16,12]}],
+  "terminals": [
+    {"id":"ShiftKPI","position":[4,10]},
+    {"id":"B12Terminal","position":[27,4],"opens":"QuarantineAccess"},
+    {"id":"DS088Log","position":[27,20]}
+  ],
+  "noise": {
+    "minePerTick":25,
+    "vacuumPerTick":5,
+    "runPerTick":3,
+    "decayPerSecond":5,
+    "alertAt":100,
+    "adjacentRoomPullChance":0.5
+  },
+  "enemyLimitPerRoom":8,
+  "droneAlarmAdditionalEnemiesMax":2,
+  "extractResourcesOnExit":1.0,
+  "resourcesLostOnIncapacitated":0.5,
+  "palette": {
+    "dungeonCorpNeon":"#00FF88",
+    "corporatePurple":"#9B30FF",
+    "naturalLight":"#FFD700",
+    "warning":"#FF2222",
+    "hazard":"#AAFF00"
+  }
+}

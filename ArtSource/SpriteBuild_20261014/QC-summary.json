@@ -1,0 +1,131 @@
+{
+  "Knight": {
+    "walk": {
+      "frame_count": 16,
+      "valid_frame_count": 16,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.5558061757636585,
+      "output_subject_height_mean": 43.5625,
+      "body_scale_cv": 0.010150121703504532,
+      "anchor_x_std": 0.014344170724187873,
+      "anchor_y_std": 0.025749677341254388,
+      "anchor_y_mean": 0.88431640625
+    },
+    "death": {
+      "frame_count": 4,
+      "valid_frame_count": 4,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.39841994954042875,
+      "output_subject_height_mean": 25.5,
+      "body_scale_cv": 0.058962027614656215,
+      "anchor_x_std": 0.034979481813617805,
+      "anchor_y_std": 0.08501704325629637,
+      "anchor_y_mean": 0.8115234375,
+      "profile_body_scale_drift": 0.28316746572127693
+    }
+  },
+  "Rogue": {
+    "walk": {
+      "frame_count": 16,
+      "valid_frame_count": 16,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.5793602295272967,
+      "output_subject_height_mean": 43.25,
+      "body_scale_cv": 0.014674108510848426,
+      "anchor_x_std": 0.01838647992424928,
+      "anchor_y_std": 0.025258822571049926,
+      "anchor_y_mean": 0.8798828125
+    },
+    "death": {
+      "frame_count": 4,
+      "valid_frame_count": 4,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.407371690275749,
+      "output_subject_height_mean": 24.75,
+      "body_scale_cv": 0.09846263053055197,
+      "anchor_x_std": 0.06264479078113135,
+      "anchor_y_std": 0.10461076799623316,
+      "anchor_y_mean": 0.8291015625,
+      "profile_body_scale_drift": 0.2968594157591282
+    }
+  },
+  "Witch": {
+    "walk": {
+      "frame_count": 16,
+      "valid_frame_count": 16,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.5847484316413218,
+      "output_subject_height_mean": 45.875,
+      "body_scale_cv": 0.011767037505930177,
+      "anchor_x_std": 0.012446383883330943,
+      "anchor_y_std": 0.025832800910959568,
+      "anchor_y_mean": 0.89013671875
+    },
+    "death": {
+      "frame_count": 4,
+      "valid_frame_count": 4,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.40689079689766294,
+      "output_subject_height_mean": 25.25,
+      "body_scale_cv": 0.0979516083655554,
+      "anchor_x_std": 0.026470969078964453,
+      "anchor_y_std": 0.10360771257714722,
+      "anchor_y_mean": 0.80859375,
+      "profile_body_scale_drift": 0.3041609436119955
+    }
+  },
+  "Assassin": {
+    "walk": {
+      "frame_count": 16,
+      "valid_frame_count": 16,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.5683258322527366,
+      "output_subject_height_mean": 44.25,
+      "body_scale_cv": 0.011777617200091545,
+      "anchor_x_std": 0.013423294720596947,
+      "anchor_y_std": 0.025928378052273746,
+      "anchor_y_mean": 0.883056640625
+    },
+    "death": {
+      "frame_count": 4,
+      "valid_frame_count": 4,
+      "empty_count": 0,
+      "edge_touch_count": 0,
+      "paste_clamped_count": 0,
+      "body_scale_mean": 0.372280099254135,
+      "output_subject_height_mean": 22.25,
+      "body_scale_cv": 0.06714860166656857,
+      "anchor_x_std": 0.024370077565366757,
+      "anchor_y_std": 0.08320289575966072,
+      "anchor_y_mean": 0.7919921875,
+      "profile_body_scale_drift": 0.3449530566321668
+    }
+  },
+  "Weapons": {
+    "frame_count": 4,
+    "valid_frame_count": 4,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.33210179115437044,
+    "output_subject_height_mean": 24.75,
+    "body_scale_cv": 0.1764055484653791,
+    "anchor_x_std": 0.02417855156863271,
+    "anchor_y_std": 0.06705650156290192,
+    "anchor_y_mean": 0.4951171875
+  }
+}

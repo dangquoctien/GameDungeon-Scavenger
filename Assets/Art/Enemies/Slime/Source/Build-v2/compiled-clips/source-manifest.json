@@ -1,0 +1,265 @@
+{
+  "schema": "generate2dsprite.animation_clips.v2",
+  "frames": [
+    {
+      "name": "idle-00",
+      "file": "frames/idle-00.png"
+    },
+    {
+      "name": "idle-01",
+      "file": "frames/idle-01.png"
+    },
+    {
+      "name": "idle-02",
+      "file": "frames/idle-02.png"
+    },
+    {
+      "name": "idle-03",
+      "file": "frames/idle-03.png"
+    },
+    {
+      "name": "idle-04",
+      "file": "frames/idle-04.png"
+    },
+    {
+      "name": "idle-05",
+      "file": "frames/idle-05.png"
+    },
+    {
+      "name": "walk-00",
+      "file": "frames/walk-00.png"
+    },
+    {
+      "name": "walk-01",
+      "file": "frames/walk-01.png"
+    },
+    {
+      "name": "walk-02",
+      "file": "frames/walk-02.png"
+    },
+    {
+      "name": "walk-03",
+      "file": "frames/walk-03.png"
+    },
+    {
+      "name": "walk-04",
+      "file": "frames/walk-04.png"
+    },
+    {
+      "name": "walk-05",
+      "file": "frames/walk-05.png"
+    },
+    {
+      "name": "walk-06",
+      "file": "frames/walk-06.png"
+    },
+    {
+      "name": "walk-07",
+      "file": "frames/walk-07.png"
+    },
+    {
+      "name": "attack-00",
+      "file": "frames/attack-00.png"
+    },
+    {
+      "name": "attack-01",
+      "file": "frames/attack-01.png"
+    },
+    {
+      "name": "attack-02",
+      "file": "frames/attack-02.png"
+    },
+    {
+      "name": "attack-03",
+      "file": "frames/attack-03.png"
+    },
+    {
+      "name": "attack-04",
+      "file": "frames/attack-04.png"
+    },
+    {
+      "name": "attack-05",
+      "file": "frames/attack-05.png"
+    },
+    {
+      "name": "attack-06",
+      "file": "frames/attack-06.png"
+    },
+    {
+      "name": "attack-07",
+      "file": "frames/attack-07.png"
+    },
+    {
+      "name": "death-01",
+      "file": "frames/death-01.png"
+    },
+    {
+      "name": "death-02",
+      "file": "frames/death-02.png"
+    },
+    {
+      "name": "death-03",
+      "file": "frames/death-03.png"
+    },
+    {
+      "name": "death-04",
+      "file": "frames/death-04.png"
+    },
+    {
+      "name": "death-05",
+      "file": "frames/death-05.png"
+    },
+    {
+      "name": "death-06",
+      "file": "frames/death-06.png"
+    },
+    {
+      "name": "death-07",
+      "file": "frames/death-07.png"
+    },
+    {
+      "name": "death-08",
+      "file": "frames/death-08.png"
+    },
+    {
+      "name": "death-09",
+      "file": "frames/death-09.png"
+    }
+  ],
+  "anchor_px": [
+    32.0,
+    60.0
+  ],
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle-00",
+        "idle-01",
+        "idle-02",
+        "idle-03",
+        "idle-04",
+        "idle-05"
+      ],
+      "duration_ms": [
+        180,
+        180,
+        200,
+        220,
+        200,
+        180
+      ],
+      "loop": true,
+      "loop_policy": "cycle",
+      "entry_frame": 0
+    },
+    "walk": {
+      "frames": [
+        "walk-00",
+        "walk-01",
+        "walk-02",
+        "walk-03",
+        "walk-04",
+        "walk-05",
+        "walk-06",
+        "walk-07"
+      ],
+      "duration_ms": 110,
+      "loop": true,
+      "loop_policy": "cycle",
+      "entry_frame": 0,
+      "stride_world_units": 8.0,
+      "stride_px_per_frame": 1.0,
+      "events": [
+        {
+          "at": 0,
+          "name": "step_r"
+        },
+        {
+          "at": 4,
+          "name": "step_l"
+        }
+      ]
+    },
+    "attack": {
+      "frames": [
+        "attack-00",
+        "attack-01",
+        "attack-02",
+        "attack-03",
+        "attack-04",
+        "attack-05",
+        "attack-06",
+        "attack-07"
+      ],
+      "duration_ms": [
+        90,
+        80,
+        70,
+        70,
+        80,
+        90,
+        100,
+        120
+      ],
+      "loop": false,
+      "loop_policy": "oneshot",
+      "entry_frame": 7,
+      "events": [
+        {
+          "at": 4,
+          "name": "hit"
+        }
+      ]
+    },
+    "death": {
+      "frames": [
+        "attack-07",
+        "death-01",
+        "death-02",
+        "death-03",
+        "death-04",
+        "death-05",
+        "death-06",
+        "death-07",
+        "death-08",
+        "death-09"
+      ],
+      "duration_ms": [
+        110,
+        100,
+        100,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220
+      ],
+      "loop": false,
+      "loop_policy": "oneshot",
+      "entry_frame": 0,
+      "events": [
+        {
+          "at": 4,
+          "name": "custom:death_collapse"
+        },
+        {
+          "at": 7,
+          "name": "custom:death_core_fade"
+        }
+      ]
+    }
+  },
+  "sampling": "nearest",
+  "pixel_art": true,
+  "art_source": "code",
+  "placeholder": false,
+  "body_height_px": 47.0,
+  "states": {
+    "idle": "idle",
+    "moving": "walk",
+    "attack": "attack",
+    "death": "death"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "wallCount": 32,
+  "doors": 16,
+  "placed": [
+    {
+      "name": "MysteryBox",
+      "room": "DungeonRoom_1",
+      "x": 3.2,
+      "y": 2.0
+    },
+    {
+      "name": "PulseTrap_0",
+      "room": "DungeonRoom_2",
+      "x": 20.5,
+      "y": 2.2
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "room": "DungeonRoom_2",
+      "x": 26.2,
+      "y": -1.8
+    },
+    {
+      "name": "PulseTrap_0",
+      "room": "DungeonRoom_3",
+      "x": 42.5,
+      "y": 2.2
+    },
+    {
+      "name": "MysteryBox",
+      "room": "DungeonRoom_3",
+      "x": 47.2,
+      "y": 2.0
+    },
+    {
+      "name": "RecoveryStation",
+      "room": "DungeonRoom_3",
+      "x": 39.8,
+      "y": -2.2
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "room": "DungeonRoom_3",
+      "x": 48.2,
+      "y": -1.8
+    },
+    {
+      "name": "PulseTrap_0",
+      "room": "DungeonRoom_4",
+      "x": 64.5,
+      "y": 2.2
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "room": "DungeonRoom_4",
+      "x": 70.2,
+      "y": -1.8
+    },
+    {
+      "name": "PulseTrap_0",
+      "room": "DungeonRoom_5",
+      "x": 86.5,
+      "y": 2.2
+    },
+    {
+      "name": "PulseTrap_1",
+      "room": "DungeonRoom_5",
+      "x": 90.0,
+      "y": -2.2
+    },
+    {
+      "name": "MysteryBox",
+      "room": "DungeonRoom_5",
+      "x": 91.2,
+      "y": 2.0
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "room": "DungeonRoom_5",
+      "x": 92.2,
+      "y": -1.8
+    },
+    {
+      "name": "PulseTrap_0",
+      "room": "DungeonRoom_6",
+      "x": 108.5,
+      "y": 2.2
+    },
+    {
+      "name": "PulseTrap_1",
+      "room": "DungeonRoom_6",
+      "x": 112.0,
+      "y": -2.2
+    },
+    {
+      "name": "RecoveryStation",
+      "room": "DungeonRoom_6",
+      "x": 105.8,
+      "y": -2.2
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "room": "DungeonRoom_6",
+      "x": 114.2,
+      "y": -1.8
+    },
+    {
+      "name": "PulseTrap_0",
+      "room": "DungeonRoom_7",
+      "x": 130.5,
+      "y": 2.2
+    },
+    {
+      "name": "PulseTrap_1",
+      "room": "DungeonRoom_7",
+      "x": 134.0,
+      "y": -2.2
+    },
+    {
+      "name": "MysteryBox",
+      "room": "DungeonRoom_7",
+      "x": 135.2,
+      "y": 2.0
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "room": "DungeonRoom_7",
+      "x": 136.2,
+      "y": -1.8
+    },
+    {
+      "name": "PulseTrap_0",
+      "room": "DungeonRoom_8",
+      "x": 152.5,
+      "y": 2.2
+    },
+    {
+      "name": "PulseTrap_1",
+      "room": "DungeonRoom_8",
+      "x": 156.0,
+      "y": -2.2
+    },
+    {
+      "name": "MysteryBox",
+      "room": "DungeonRoom_8",
+      "x": 157.2,
+      "y": 2.0
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "room": "DungeonRoom_8",
+      "x": 158.2,
+      "y": -1.8
+    }
+  ]
+}

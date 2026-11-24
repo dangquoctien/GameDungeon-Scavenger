@@ -1,0 +1,373 @@
+{
+  "target": "player",
+  "mode": "death",
+  "prompt": "",
+  "role": "",
+  "input": "C:\\My project\\ArtSource\\SpriteBuild_20261014\\Assassin\\death-canonical.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 200,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 64,
+  "fit_scale": 0.8,
+  "trim_border": 0,
+  "edge_clean_depth": 3,
+  "align": "bottom",
+  "shared_scale": true,
+  "scale_strategy": "preserve",
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 10810,
+      "selected_component_bbox": [
+        85,
+        76,
+        183,
+        229
+      ],
+      "crop_bbox": [
+        85,
+        76,
+        183,
+        229
+      ],
+      "source_frame_size": [
+        256,
+        256
+      ],
+      "is_empty": false,
+      "subject_area": 10810,
+      "body_core_area": 10810,
+      "body_area_fraction": 0.164947509765625,
+      "anchor_source": [
+        122.0,
+        222.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        20,
+        31
+      ],
+      "preserved_subject_size": [
+        20,
+        31
+      ],
+      "paste_position": [
+        25,
+        29
+      ],
+      "unclamped_paste_position": [
+        25,
+        29
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        25,
+        29,
+        45,
+        60
+      ],
+      "scale_adjustment": 1.0,
+      "source_to_output_scale": 0.2,
+      "bbox_scale_applied": false,
+      "scale_changed": false,
+      "anchor_target": [
+        32.0,
+        58
+      ],
+      "scale_strategy": "preserve",
+      "shared_center_x": 32.0,
+      "shared_feet_y": 58
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        256,
+        0,
+        512,
+        256
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 9940,
+      "selected_component_bbox": [
+        56,
+        105,
+        172,
+        231
+      ],
+      "crop_bbox": [
+        56,
+        105,
+        172,
+        231
+      ],
+      "source_frame_size": [
+        256,
+        256
+      ],
+      "is_empty": false,
+      "subject_area": 9940,
+      "body_core_area": 9751,
+      "body_area_fraction": 0.1487884521484375,
+      "anchor_source": [
+        107.0,
+        226.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        23,
+        25
+      ],
+      "preserved_subject_size": [
+        23,
+        25
+      ],
+      "paste_position": [
+        22,
+        34
+      ],
+      "unclamped_paste_position": [
+        22,
+        34
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        22,
+        34,
+        45,
+        59
+      ],
+      "scale_adjustment": 1.0,
+      "source_to_output_scale": 0.2,
+      "bbox_scale_applied": false,
+      "scale_changed": false,
+      "anchor_target": [
+        32.0,
+        58
+      ],
+      "scale_strategy": "preserve",
+      "shared_center_x": 32.0,
+      "shared_feet_y": 58
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        256,
+        256,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 9888,
+      "selected_component_bbox": [
+        51,
+        99,
+        217,
+        188
+      ],
+      "crop_bbox": [
+        51,
+        99,
+        217,
+        188
+      ],
+      "source_frame_size": [
+        256,
+        256
+      ],
+      "is_empty": false,
+      "subject_area": 9888,
+      "body_core_area": 8203,
+      "body_area_fraction": 0.1251678466796875,
+      "anchor_source": [
+        118.0,
+        182.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        33,
+        18
+      ],
+      "preserved_subject_size": [
+        33,
+        18
+      ],
+      "paste_position": [
+        19,
+        41
+      ],
+      "unclamped_paste_position": [
+        19,
+        41
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        19,
+        41,
+        52,
+        59
+      ],
+      "scale_adjustment": 1.0,
+      "source_to_output_scale": 0.2,
+      "bbox_scale_applied": false,
+      "scale_changed": false,
+      "anchor_target": [
+        32.0,
+        58
+      ],
+      "scale_strategy": "preserve",
+      "shared_center_x": 32.0,
+      "shared_feet_y": 58
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        256,
+        256,
+        512,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 9380,
+      "selected_component_bbox": [
+        31,
+        107,
+        207,
+        184
+      ],
+      "crop_bbox": [
+        31,
+        107,
+        207,
+        184
+      ],
+      "source_frame_size": [
+        256,
+        256
+      ],
+      "is_empty": false,
+      "subject_area": 9380,
+      "body_core_area": 7731,
+      "body_area_fraction": 0.1179656982421875,
+      "anchor_source": [
+        122.5,
+        181.0
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "output_size": [
+        35,
+        15
+      ],
+      "preserved_subject_size": [
+        35,
+        15
+      ],
+      "paste_position": [
+        14,
+        43
+      ],
+      "unclamped_paste_position": [
+        14,
+        43
+      ],
+      "paste_clamped": false,
+      "aligned_bbox": [
+        14,
+        43,
+        49,
+        58
+      ],
+      "scale_adjustment": 1.0,
+      "source_to_output_scale": 0.2,
+      "bbox_scale_applied": false,
+      "scale_changed": false,
+      "anchor_target": [
+        32.0,
+        58
+      ],
+      "scale_strategy": "preserve",
+      "shared_center_x": 32.0,
+      "shared_feet_y": 58
+    }
+  ],
+  "edge_touch_frames": [],
+  "source_edge_touch_frames": [],
+  "output_edge_touch_frames": [],
+  "empty_frames": [],
+  "paste_clamped_frames": [],
+  "qc_summary": {
+    "frame_count": 4,
+    "valid_frame_count": 4,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.372280099254135,
+    "output_subject_height_mean": 22.25,
+    "body_scale_cv": 0.06714860166656857,
+    "anchor_x_std": 0.024370077565366757,
+    "anchor_y_std": 0.08320289575966072,
+    "anchor_y_mean": 0.7919921875,
+    "profile_body_scale_drift": 0.3449530566321668
+  },
+  "output_origin": [
+    32.0,
+    58
+  ],
+  "scale_profile": {
+    "path": "C:\\My project\\ArtSource\\SpriteBuild_20261014\\Assassin\\character-scale-profile.json",
+    "version": 1,
+    "name": "Assassin",
+    "reference_mode": "player_sheet",
+    "processing_contract_applied": true
+  },
+  "qc_config": {
+    "strict_qc": true,
+    "reject_edge_touch": false,
+    "allow_source_edge_touch": false,
+    "max_body_scale_cv": null,
+    "max_anchor_y_std": null,
+    "max_profile_scale_drift": 1.0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "success": true,
+  "qc": {
+    "portal": {
+      "frames": 1,
+      "empty": 0,
+      "edge": 0,
+      "alpha": "binary",
+      "resample": "nearest"
+    },
+    "frame": {
+      "frames": 1,
+      "empty": 0,
+      "edge": 0,
+      "alpha": "binary",
+      "resample": "nearest"
+    },
+    "icons": {
+      "frames": 9,
+      "empty": 0,
+      "edge": 0,
+      "alpha": "binary",
+      "resample": "nearest"
+    },
+    "props": {
+      "frames": 4,
+      "empty": 0,
+      "edge": 0,
+      "alpha": "binary",
+      "resample": "nearest"
+    },
+    "idle": {
+      "frames": 4,
+      "empty": 0,
+      "edge": 0,
+      "alpha": "binary",
+      "resample": "nearest"
+    },
+    "attack": {
+      "frames": 4,
+      "empty": 0,
+      "edge": 0,
+      "alpha": "binary",
+      "resample": "nearest"
+    },
+    "death": {
+      "frames": 4,
+      "empty": 0,
+      "edge": 0,
+      "alpha": "binary",
+      "resample": "nearest"
+    }
+  }
+}

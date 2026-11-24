@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"
+     data-codeart="rig.v1" data-anchor="32 60" data-ground="60" data-facing="right" data-outline="#123a23">
+  <!-- Original code-drawn Bio Slime rig for Dungeon Cleaner. One logical unit = one pixel. -->
+  <style>
+    .c-outline{stroke:#123a23;stroke-width:1}
+    .c-body{fill:#56d638} .c-body-hi{fill:#a5ff55} .c-body-mid{fill:#74ed3d}
+    .c-body-shadow{fill:#278e32} .c-body-dark{fill:#17602b}
+    .c-core-dark{fill:#2aa52e} .c-core{fill:#9dff30} .c-core-light{fill:#e5ff68}
+    .c-eye{fill:#10241e} .c-eye-glint{fill:#dbffac}
+    .c-bubble{fill:#77ff3b} .c-bubble-dark{fill:#2a9c32}
+  </style>
+  <g id="main_body" data-pivot="32 60">
+    <path id="body_silhouette" data-z="10" class="c-body c-outline"
+      d="M12 45 C11 39 15 34 18 31 C19 24 22 19 27 16 C30 13 34 13 37 16 C43 18 46 24 46 30 C51 34 54 39 52 45 C55 51 50 56 45 57 C39 60 25 60 19 57 C13 56 9 51 12 45 Z"/>
+    <g id="lower_body" data-pivot="32 53" data-z="20">
+      <path id="lower_belly" class="c-body-shadow c-outline"
+        d="M14 46 C20 49 24 49 29 48 C36 47 42 49 51 45 C53 50 49 55 44 56 C37 59 26 59 19 56 C15 55 12 51 14 46 Z"/>
+      <path id="lower_gloss" class="c-body-mid"
+        d="M18 50 C22 52 26 52 29 51 C33 50 38 51 42 50 C39 54 33 55 28 55 C23 55 19 54 18 50 Z"/>
+      <circle id="freckle_low_a" class="c-body-dark" cx="20" cy="46" r="1.25"/>
+      <circle id="freckle_low_b" class="c-body-mid" cx="46" cy="47" r="1.5"/>
+    </g>
+    <g id="upper_body" data-pivot="32 39" data-z="30">
+      <path id="left_highlight" class="c-body-hi"
+        d="M19 34 C20 26 24 20 29 18 C26 23 25 29 25 35 C23 37 20 37 19 34 Z"/>
+      <path id="right_shade" class="c-body-shadow"
+        d="M41 24 C45 28 45 34 49 37 C52 42 49 45 46 45 C44 39 42 35 40 32 C42 29 42 26 41 24 Z"/>
+      <path id="shine_mark" class="c-body-hi"
+        d="M23 24 C25 20 28 18 31 18 C28 20 26 23 25 27 C24 28 22 27 23 24 Z"/>
+      <g id="glowing_core" data-pivot="32 39" data-z="40">
+        <path id="core_aura" class="c-core-dark c-outline"
+          d="M32 29 C34 32 39 34 39 39 C39 44 35 47 32 50 C29 47 25 44 25 39 C25 35 29 32 32 29 Z"/>
+        <path id="core_gel" class="c-core"
+          d="M32 32 C34 35 37 36 37 40 C37 43 34 45 32 47 C30 45 27 43 27 40 C27 37 30 35 32 32 Z"/>
+        <path id="core_glint" class="c-core-light"
+          d="M30 36 C31 34 33 34 34 36 C33 37 31 38 30 40 C29 39 29 37 30 36 Z"/>
+      </g>
+      <g id="face" data-pivot="32 35" data-z="50">
+        <g id="eye_left" data-pivot="25 34">
+          <path class="c-eye c-outline" d="M20 34 L22 30 L27 30 L29 33 L28 38 L25 40 L21 38 Z"/>
+          <path class="c-eye-glint" d="M22 32 L24 31 L24 34 L22 35 Z"/>
+        </g>
+        <g id="eye_right" data-pivot="39 34">
+          <path class="c-eye c-outline" d="M35 33 L37 30 L42 30 L44 34 L43 38 L39 40 L36 38 Z"/>
+          <path class="c-eye-glint" d="M38 32 L40 31 L40 34 L38 35 Z"/>
+        </g>
+        <path id="menacing_brow_l" class="c-body-dark" d="M20 29 L29 31 L28 32 L20 31 Z"/>
+        <path id="menacing_brow_r" class="c-body-dark" d="M35 31 L44 29 L44 31 L36 32 Z"/>
+        <path id="fang_slit" class="c-body-dark" d="M29 42 L32 43 L35 42 L34 45 L32 44 L30 45 Z"/>
+      </g>
+      <g id="toxic_bubbles" data-pivot="32 40" data-z="60">
+        <circle id="bubble_left" class="c-bubble c-outline" cx="15" cy="31" r="2.1"/>
+        <circle id="bubble_left_shine" class="c-core-light" cx="14.5" cy="30.5" r="0.7"/>
+        <circle id="bubble_right" class="c-bubble-dark c-outline" cx="49" cy="27" r="1.8"/>
+        <circle id="bubble_right_shine" class="c-core-light" cx="48.5" cy="26.5" r="0.6"/>
+        <circle id="bubble_small" class="c-bubble c-outline" cx="45" cy="20" r="1.2"/>
+      </g>
+      <path id="toxic_drip_a" data-z="35" class="c-body-mid c-outline"
+        d="M16 40 C18 41 20 41 22 40 L22 43 C21 45 19 45 18 43 L18 42 L16 42 Z"/>
+    </g>
+  </g>
+</svg>

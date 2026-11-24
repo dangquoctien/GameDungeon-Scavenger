@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc1188aeeb8037e48b23009da62ef34a, type: 3}
+  m_Name: CD_Assassin
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonCleaner.Player.CharacterDefinition
+  characterId: assassin
+  archetype: 3
+  skillCooldown: 11
+  criticalChance: 0.1
+  displayName: Assassin
+  description: 'Dark Blade: speed up, evade damage and slash; kills can reset the skill.'
+  maxHealth: 4
+  maxShield: 4
+  maxEnergy: 180
+  moveSpeed: 6.5
+  dashSpeed: 16
+  dashDuration: 0.18
+  dashCooldown: 1.5
+  idleSprite: {fileID: 938132271, guid: 57a1443e67528144aa07582927559650, type: 3}
+  animatorController: {fileID: 9100000, guid: 18dce9d693d68424e94756d2bc7442ab, type: 2}
+  startingWeapons:
+  - {fileID: 11400000, guid: 6ea6406735be6b34597f4a00f9c5b0e5, type: 2}
+  - {fileID: 11400000, guid: 9cb12dff567c16f4e9c7914fc4d6a1de, type: 2}
+  - {fileID: 11400000, guid: 285911036f6b9a7488221ac8b2c85bab, type: 2}
+  - {fileID: 11400000, guid: 470cbd2c7d1c4444da6584049b92fd61, type: 2}

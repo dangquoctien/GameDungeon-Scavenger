@@ -1,0 +1,119 @@
+{
+  "scene_mode": "layered_raster",
+  "foundation": "Assets/Art/Lobby/Floor.png",
+  "worldWidth": 26,
+  "worldHeight": 14,
+  "walkableBounds": {
+    "xMin": -12.8,
+    "xMax": 12.8,
+    "yMin": -6.7,
+    "yMax": 6.7
+  },
+  "visualOnlyReference": "ArtSource/LobbyRun_20261014/DressedReference.png",
+  "independentObjects": [
+    {
+      "name": "Select_Knight",
+      "x": -8.0,
+      "y": 3.3,
+      "interactionRadius": 2
+    },
+    {
+      "name": "Select_Rogue",
+      "x": -4.5,
+      "y": 3.3,
+      "interactionRadius": 2
+    },
+    {
+      "name": "Select_Witch",
+      "x": -1.0,
+      "y": 3.3,
+      "interactionRadius": 2
+    },
+    {
+      "name": "Select_Assassin",
+      "x": 2.5,
+      "y": 3.3,
+      "interactionRadius": 2
+    },
+    {
+      "name": "Select_Blowpipe",
+      "x": 9.4,
+      "y": 1.1,
+      "interactionRadius": 2
+    },
+    {
+      "name": "Select_Bomber",
+      "x": 9.4,
+      "y": -0.6,
+      "interactionRadius": 2
+    },
+    {
+      "name": "Select_BowPlus",
+      "x": 9.4,
+      "y": -2.30000019,
+      "interactionRadius": 2
+    },
+    {
+      "name": "Select_Broom",
+      "x": 9.4,
+      "y": -4.0,
+      "interactionRadius": 2
+    },
+    {
+      "name": "StartPortal",
+      "x": 9.3,
+      "y": 4.3,
+      "interactionRadius": 2
+    },
+    {
+      "name": "UpgradeManual",
+      "x": -9.0,
+      "y": -4.5,
+      "interactionRadius": 2
+    },
+    {
+      "name": "SupplyChest",
+      "x": 4.7,
+      "y": -4.5,
+      "interactionRadius": 2
+    }
+  ],
+  "solidBoundaryColliders": [
+    {
+      "name": "Wall_North",
+      "x": 0.0,
+      "y": 7.1,
+      "w": 26.6,
+      "h": 0.8
+    },
+    {
+      "name": "Wall_South",
+      "x": 0.0,
+      "y": -7.1,
+      "w": 26.6,
+      "h": 0.8
+    },
+    {
+      "name": "Wall_West",
+      "x": -13.2,
+      "y": 0.0,
+      "w": 0.8,
+      "h": 14.0
+    },
+    {
+      "name": "Wall_East",
+      "x": 13.2,
+      "y": 0.0,
+      "w": 0.8,
+      "h": 14.0
+    }
+  ],
+  "spawn": {
+    "x": 0,
+    "y": -2.6
+  },
+  "portalHook": "LobbyController.StartRun",
+  "artSource": "image_gen + existing project Cainos walls",
+  "collisionModel": "boundary boxes plus prop footprint boxes",
+  "camera": "orthographic fixed, 8.6"
+}

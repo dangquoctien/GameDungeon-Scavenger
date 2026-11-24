@@ -39,20 +39,36 @@ namespace DungeonCleaner.Dungeon
             interactionRadius = 1.35f;
 
             var renderer = gameObject.AddComponent<SpriteRenderer>();
-            if (markerSprite == null)
+            string spritePath = type switch
             {
-                var texture = Texture2D.whiteTexture;
-                markerSprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
+                DungeonRouteType.Shop => "Props/CyberCanal/cyber_terminal_holo",
+                DungeonRouteType.Treasure => "Props/CyberCanal/cyber_hatch_metal",
+                _ => "Props/CyberCanal/cyber_beacon_laser"
+            };
+            Sprite branchSprite = Resources.Load<Sprite>(spritePath);
+            if (branchSprite == null)
+            {
+                if (markerSprite == null)
+                {
+                    var texture = Texture2D.whiteTexture;
+                    markerSprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
+                }
+                branchSprite = markerSprite;
+                renderer.color = type == DungeonRouteType.Shop ? new Color(0.15f, 0.75f, 0.95f) :
+                    type == DungeonRouteType.Treasure ? new Color(1f, 0.75f, 0.18f) : new Color(0.95f, 0.25f, 0.2f);
+                transform.localScale = new Vector3(0.7f, 0.7f, 1f);
             }
-            renderer.sprite = markerSprite;
-            renderer.color = type == DungeonRouteType.Shop ? new Color(0.15f, 0.75f, 0.95f) :
-                type == DungeonRouteType.Treasure ? new Color(1f, 0.75f, 0.18f) : new Color(0.95f, 0.25f, 0.2f);
-            renderer.sortingOrder = 8;
-            transform.localScale = new Vector3(0.7f, 0.7f, 1f);
+            else
+            {
+                renderer.color = Color.white;
+                transform.localScale = new Vector3(0.65f, 0.65f, 1f);
+            }
+            renderer.sprite = branchSprite;
+            renderer.sortingOrder = 6;
 
             var labelObject = new GameObject("RouteLabel");
             labelObject.transform.SetParent(transform, false);
-            labelObject.transform.localPosition = Vector3.up * 0.5f;
+            labelObject.transform.localPosition = Vector3.up * 1.35f;
             var label = labelObject.AddComponent<TextMesh>();
             label.anchor = TextAnchor.LowerCenter;
             label.alignment = TextAlignment.Center;

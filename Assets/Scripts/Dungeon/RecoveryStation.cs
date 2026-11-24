@@ -9,6 +9,21 @@ namespace DungeonCleaner.Dungeon
         public int coinCost = 10;
         public bool Used { get; private set; }
 
+        private void Start()
+        {
+            var sr = GetComponent<SpriteRenderer>();
+            if (sr != null && sr.sprite == null)
+            {
+                var coreSprite = Resources.Load<Sprite>("Props/CyberCanal/cyber_reactor_core");
+                if (coreSprite != null)
+                {
+                    sr.sprite = coreSprite;
+                    sr.color = Color.white;
+                    sr.sortingOrder = 5;
+                }
+            }
+        }
+
         public override string Prompt(PlayerStats p)
         {
             if (Used) return "Trạm đã dùng";

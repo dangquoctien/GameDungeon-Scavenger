@@ -46,6 +46,7 @@ namespace DungeonCleaner.Dungeon
 
                 // Spawn up to 3 random hidden chests in subsequent non-boss rooms
                 SpawnHiddenChestsInFloorOne();
+                SpawnCyberStagingDecor(existingStaging.transform, new Vector3(-20f, 0f, 0f));
                 return;
             }
 
@@ -111,6 +112,40 @@ namespace DungeonCleaner.Dungeon
 
             // 8. Spawn up to 3 random hidden chests in subsequent non-boss rooms
             SpawnHiddenChestsInFloorOne();
+
+            // 9. CyberCanal industrial props for staging atmosphere
+            SpawnCyberStagingDecor(floorOneStagingRoot.transform, center);
+        }
+
+        private static void SpawnCyberStagingDecor(Transform parent, Vector3 center)
+        {
+            if (parent == null || parent.Find("CyberCanalDecor") != null) return;
+            var decorRoot = new GameObject("CyberCanalDecor").transform;
+            decorRoot.SetParent(parent, false);
+
+            CreateCyberDecorProp(decorRoot, "Props/CyberCanal/cyber_crates_stack", center + new Vector3(-5.5f, 3.2f, 0f), 0.58f, true);
+            CreateCyberDecorProp(decorRoot, "Props/CyberCanal/cyber_cable_spool", center + new Vector3(-5.6f, -3.2f, 0f), 0.52f, true);
+            CreateCyberDecorProp(decorRoot, "Props/CyberCanal/cyber_crates_stack", center + new Vector3(5.4f, -3.2f, 0f), 0.55f, true);
+            CreateCyberDecorProp(decorRoot, "Props/CyberCanal/cyber_pylon_neon", center + new Vector3(6.6f, 2.2f, 0f), 0.65f, true);
+            CreateCyberDecorProp(decorRoot, "Props/CyberCanal/cyber_pylon_neon", center + new Vector3(6.6f, -2.2f, 0f), 0.65f, true);
+        }
+
+        private static void CreateCyberDecorProp(Transform parent, string resourcePath, Vector3 position, float scale, bool addCollider)
+        {
+            var sprite = Resources.Load<Sprite>(resourcePath);
+            if (sprite == null) return;
+            var go = new GameObject(sprite.name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = position;
+            go.transform.localScale = new Vector3(scale, scale, 1f);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = 4;
+            if (addCollider)
+            {
+                var col = go.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(sprite.bounds.size.x * 0.78f, sprite.bounds.size.y * 0.65f);
+            }
         }
 
         private static void AdjustRoomOneWestWall(DungeonRoom room1)

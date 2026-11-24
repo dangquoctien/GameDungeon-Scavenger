@@ -75,17 +75,26 @@ namespace DungeonCleaner.Dungeon
             var renderer = gameObject.AddComponent<SpriteRenderer>();
             if (markerSprite == null)
             {
+                markerSprite = Resources.Load<Sprite>("Props/CyberCanal/cyber_terminal_holo");
+            }
+            if (markerSprite == null)
+            {
                 var texture = Texture2D.whiteTexture;
                 markerSprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
+                renderer.color = new Color(0.1f, 0.85f, 0.75f);
+                transform.localScale = new Vector3(0.55f, 0.55f, 1f);
+            }
+            else
+            {
+                renderer.color = Color.white;
+                transform.localScale = new Vector3(0.62f, 0.62f, 1f);
             }
             renderer.sprite = markerSprite;
-            renderer.color = new Color(0.1f, 0.85f, 0.75f);
-            renderer.sortingOrder = 8;
-            transform.localScale = new Vector3(0.55f, 0.55f, 1f);
+            renderer.sortingOrder = 5;
 
             var labelObject = new GameObject("OfferLabel");
             labelObject.transform.SetParent(transform, false);
-            labelObject.transform.localPosition = Vector3.up * 0.45f;
+            labelObject.transform.localPosition = Vector3.up * 1.35f;
             var label = labelObject.AddComponent<TextMesh>();
             label.anchor = TextAnchor.LowerCenter;
             label.alignment = TextAlignment.Center;

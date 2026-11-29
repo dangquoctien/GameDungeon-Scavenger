@@ -20,6 +20,12 @@ namespace DungeonCleaner.Player
         public Vector2 MoveInput { get; private set; }
         public Vector2 FacingDirection { get; private set; } = Vector2.right;
 
+        [Header("Lớp điều khiển từ cơ chế lén lút")]
+        [Tooltip("Khoá di chuyển khi đang đào quặng hoặc đang thở dốc.")]
+        public bool MovementLocked;
+        [Tooltip("Hệ số tốc độ do đi lén hoặc buff tạm thời đặt vào.")]
+        public float SpeedMultiplierOverride = 1f;
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -29,6 +35,10 @@ namespace DungeonCleaner.Player
             skill = GetComponent<CharacterSkill>();
             weapon = GetComponent<SoulKnightWeapon>();
             animator = GetComponent<Animator>();
+
+            // Cơ chế lén lút tự gắn vào mọi nhân vật; bên trong tự bỏ qua KOL.
+            if (GetComponent<ScavengerMining>() == null) gameObject.AddComponent<ScavengerMining>();
+            if (GetComponent<ScavengerSkills>() == null) gameObject.AddComponent<ScavengerSkills>();
             rb.gravityScale = 0f;
             rb.interpolation = RigidbodyInterpolation2D.Interpolate;
             rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -64,14 +74,14 @@ namespace DungeonCleaner.Player
             {
                 if (CompanionControlManager.IsPlayerControlled(this))
                 {
-                    input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+                    input = new Vector2(ScavengerInput.GetAxisRaw("Horizontal"), ScavengerInput.GetAxisRaw("Vertical"));
                     if (UI.VirtualJoystick.MovementJoystick != null &&
                         UI.VirtualJoystick.MovementJoystick.InputVector.sqrMagnitude > 0.01f)
                         input = UI.VirtualJoystick.MovementJoystick.InputVector;
                 }
                 else input = externalInput ? externalMove : Vector2.zero;
             }
-            MoveInput = Vector2.ClampMagnitude(input, 1f);
+            MoveInput = MovementLocked ? Vector2.zero : Vector2.ClampMagnitude(input, 1f);
             if (MoveInput.sqrMagnitude > 0.0001f) FacingDirection = MoveInput.normalized;
             if (animator != null)
             {
@@ -85,13 +95,13 @@ namespace DungeonCleaner.Player
 
         private void FixedUpdate()
         {
-            if (!CanMove) { rb.linearVelocity = Vector2.zero; return; }
+            if (!CanMove || MovementLocked) { rb.linearVelocity = Vector2.zero; return; }
             if (dash != null && dash.TryGetVelocity(Time.fixedDeltaTime, out Vector2 dashVelocity))
             {
                 rb.linearVelocity = dashVelocity;
                 return;
             }
-            float speed = (stats.moveSpeed + (skill != null ? skill.MovementBonus : 0f)) * stats.speedMultiplier;
+            float speed = (stats.moveSpeed + (skill != null ? skill.MovementBonus : 0f)) * stats.speedMultiplier * Mathf.Max(0.05f, SpeedMultiplierOverride);
             if (weapon != null) speed *= weapon.MovementMultiplier;
             if (weapon != null && weapon.CurrentWeapon != null &&
                 weapon.CurrentWeapon.type == WeaponType.Lollipop &&

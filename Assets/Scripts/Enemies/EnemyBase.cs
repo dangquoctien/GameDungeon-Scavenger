@@ -55,6 +55,8 @@ namespace DungeonCleaner.Enemies
         public bool Engaged { get; private set; }
 
         private Vector2 homePosition;
+        private Vector2 noiseTarget;
+        private float noiseUntil;
         private Vector2 wanderDestination;
         private bool hasWanderDestination;
         private float wanderWaitUntil;
@@ -220,10 +222,32 @@ namespace DungeonCleaner.Enemies
             Engaged = sqrDistance <= radius * radius;
         }
 
+        /// <summary>
+        /// Bị tiếng động thu hút: bỏ đi tuần và mò về phía phát ra tiếng trong một lúc.
+        /// </summary>
+        public void InvestigateNoise(Vector2 position, float duration = 7f)
+        {
+            if (isDead || alwaysEngaged) return;
+            noiseTarget = position;
+            noiseUntil = Time.time + Mathf.Max(0.5f, duration);
+            hasWanderDestination = false;
+        }
+
         /// <summary>Roams around the spawn point while the player is outside the light radius.</summary>
         protected void WanderStep()
         {
             if (rb == null) return;
+
+            if (Time.time < noiseUntil)
+            {
+                Vector2 toNoise = noiseTarget - (Vector2)transform.position;
+                if (toNoise.sqrMagnitude > 0.5f)
+                {
+                    rb.linearVelocity = toNoise.normalized * (moveSpeed * Mathf.Max(0.6f, wanderSpeedScale));
+                    return;
+                }
+                noiseUntil = 0f;
+            }
 
             if (Time.time < wanderWaitUntil)
             {

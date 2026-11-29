@@ -12,6 +12,8 @@ namespace DungeonCleaner.Player
     {
         public CharacterArchetype archetype;
         public float skillCooldown=10f;
+        [Tooltip("Chặn kích hoạt chiêu của nhân vật chính. Component vẫn bật để AI điều khiển KOL không bị kẹt trạng thái.")]
+        public bool activationBlocked;
         public float CooldownRemaining { get; private set; }
         public float ActiveRemaining { get; private set; }
         public bool DualWieldActive => archetype==CharacterArchetype.Knight && ActiveRemaining>0;
@@ -41,12 +43,12 @@ namespace DungeonCleaner.Player
                 CooldownRemaining=Mathf.Max(0,CooldownRemaining-Time.deltaTime);
                 if(CooldownRemaining<=0 && Time.time>=resetRestUntil)resetCount=0;
             }
-            if (CompanionControlManager.IsPlayerControlled(controller) && Input.GetKeyDown(KeyCode.E))
+            if (!activationBlocked && CompanionControlManager.IsPlayerControlled(controller) && ScavengerInput.GetKeyDown(KeyCode.E))
                 TryActivate();
         }
         public bool TryActivate()
         {
-            if(!CanAct||ActiveRemaining>0||CooldownRemaining>0)return false;
+            if(activationBlocked||!CanAct||ActiveRemaining>0||CooldownRemaining>0)return false;
             switch(archetype) {
                 case CharacterArchetype.Knight: ActiveRemaining=5f;break;
                 case CharacterArchetype.Rogue:

@@ -30,5 +30,3 @@ MonoBehaviour:
   startingWeapons:
   - {fileID: 11400000, guid: 470cbd2c7d1c4444da6584049b92fd61, type: 2}
   - {fileID: 11400000, guid: 285911036f6b9a7488221ac8b2c85bab, type: 2}
-  - {fileID: 11400000, guid: 9cb12dff567c16f4e9c7914fc4d6a1de, type: 2}
-  - {fileID: 11400000, guid: 6ea6406735be6b34597f4a00f9c5b0e5, type: 2}

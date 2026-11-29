@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DungeonCleaner.Systems;
 
 namespace DungeonCleaner.Player
 {
@@ -71,6 +72,8 @@ namespace DungeonCleaner.Player
             currentShield = maxShield;
             currentEnergy = maxEnergy;
             timeSinceLastDamage = shieldRegenDelay;
+            // Ví tinh thể dùng chung giữa các ca: vào map là mang theo số đã tích lũy.
+            if (!isCompanion) coins = RunSession.CrystalBank;
         }
 
         private void OnDestroy()
@@ -131,7 +134,12 @@ namespace DungeonCleaner.Player
 
         public void AddCoins(int amount)
         {
-            coins += amount;
+            coins = Mathf.Max(0, coins + amount);
+            if (!isCompanion)
+            {
+                RunSession.CrystalBank = coins;
+                if (amount > 0 && !RunSession.InLobby) RunSession.RunEarnedCrystals += amount;
+            }
             OnCoinsChanged?.Invoke(coins);
             OnCrystalsChanged?.Invoke(coins);
         }

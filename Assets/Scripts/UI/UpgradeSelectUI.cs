@@ -52,7 +52,8 @@ namespace DungeonCleaner.UI
         public void ShowUpgradeSelection()
         {
             if (pending) return;
-            currentOptions = UpgradeDatabase.GetRandomThree();
+            bool miner = RunSession.Character != null && MinerAppearance.IsMiner(RunSession.Character);
+            currentOptions = UpgradeDatabase.GetRandomThree(miner);
             if (currentOptions == null || currentOptions.Length == 0) return;
 
             pending = true;

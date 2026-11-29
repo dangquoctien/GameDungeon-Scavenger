@@ -14,6 +14,7 @@ namespace DungeonCleaner.Systems
         public string effectDescription;
         public int iconIndex;
         public int maxStacks = 3;
+        public bool miner;
         public Action<PlayerStats> applyAction;
     }
 
@@ -66,6 +67,38 @@ namespace DungeonCleaner.Systems
             Make("magnet", "Nam châm thu gom", "Thu hồi vật tư", "+50% bán kính hút vật phẩm", 8, p =>
             {
                 p.vacuumRadius *= 1.5f;
+            }),
+
+            // Nâng cấp riêng cho Thợ Mỏ: không có sát thương, chỉ sinh tồn và kỹ năng.
+            MakeMiner("miner_stamina", "Đôi ủng leo dốc", "Sức bền cho ca đêm", "+1.5 giây chạy liên tục", 5, p =>
+            {
+                var m = p.GetComponent<ScavengerMining>();
+                if (m != null) m.bonusStamina += 1.5f;
+            }),
+            MakeMiner("miner_heal", "Bình thuốc tăng lực", "Hồi máu cho đồng đội", "+1.5 máu mỗi lần hồi", 0, p =>
+            {
+                var s = p.GetComponent<ScavengerSkills>();
+                if (s != null) s.healAmount += 1.5f;
+            }),
+            MakeMiner("miner_tether", "Móc kéo chắc", "Cứu đồng đội nhanh hơn", "-15% hồi dây kéo", 6, p =>
+            {
+                var s = p.GetComponent<ScavengerSkills>();
+                if (s != null) s.tetherCooldown *= 0.85f;
+            }),
+            MakeMiner("miner_buff", "Giày phản lực", "Buff chạy lâu hơn", "+1.5 giây buff tốc chạy", 5, p =>
+            {
+                var s = p.GetComponent<ScavengerSkills>();
+                if (s != null) s.buffDuration += 1.5f;
+            }),
+            MakeMiner("miner_quiet", "Tai nghe chống ồn", "Giảm tiếng bước chân", "-20% ồn khi chạy", 8, p =>
+            {
+                var m = p.GetComponent<ScavengerMining>();
+                if (m != null) m.runNoisePerSecond *= 0.8f;
+            }),
+            MakeMiner("miner_pick", "Cuốc sắc", "Đào nhanh hơn", "-15% thời gian giữa hai nhát", 7, p =>
+            {
+                var m = p.GetComponent<ScavengerMining>();
+                if (m != null) m.holdHitInterval *= 0.85f;
             })
         };
 
@@ -82,11 +115,21 @@ namespace DungeonCleaner.Systems
             };
         }
 
-        public static UpgradeOption[] GetRandomThree()
+        private static UpgradeOption MakeMiner(string id, string title, string desc, string effect, int icon, Action<PlayerStats> action)
+        {
+            var option = Make(id, title, desc, effect, icon, action);
+            option.miner = true;
+            return option;
+        }
+
+        public static UpgradeOption[] GetRandomThree() => GetRandomThree(false);
+
+        public static UpgradeOption[] GetRandomThree(bool miner)
         {
             var list = new List<UpgradeOption>();
             foreach (var o in AllUpgrades)
             {
+                if (o.miner != miner) continue;
                 if (Count(o.id) < o.maxStacks) list.Add(o);
             }
 

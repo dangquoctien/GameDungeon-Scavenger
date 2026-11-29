@@ -31,6 +31,7 @@ namespace DungeonCleaner.Player
 
         private bool isFollowingMovement;
         private Vector2 currentMoveInput;
+        private CompanionQuirk quirk;
 
         private void Awake()
         {
@@ -60,6 +61,14 @@ namespace DungeonCleaner.Player
                 return;
             }
 
+            // Thói xấu riêng của NPC: đang làm màu / trốn việc / họp / đổ lỗi thì bỏ chiến đấu và đi theo kiểu đó.
+            if (quirk == null) quirk = GetComponent<CompanionQuirk>();
+            if (quirk != null && quirk.IsBusy)
+            {
+                RunQuirk(anchor);
+                return;
+            }
+
             EnemyBase target = FindTarget(anchor.position);
             if (target == null)
             {
@@ -80,6 +89,58 @@ namespace DungeonCleaner.Player
             weapon.SetExternalAimDirection(direction);
             SetAutoAttack(distance <= Mathf.Max(range + 1f, 2f));
             TryUseSkill(distance);
+        }
+
+        private void RunQuirk(Transform anchor)
+        {
+            if (controller == null) return;
+
+            chargedAttackHeld = false;
+            chargedAttackElapsed = 0f;
+            weapon?.SetAttackHeld(false);
+
+            Vector2 myPos = transform.position;
+            switch (quirk.Kind)
+            {
+                case CompanionQuirkKind.TronViec:
+                {
+                    // Lảng ra chỗ khác "uống cà phê", người chơi muốn có nó thì phải đi theo.
+                    Vector2 toSpot = quirk.MoveTarget - myPos;
+                    if (toSpot.magnitude > 0.35f)
+                    {
+                        Vector2 dir = toSpot / toSpot.magnitude;
+                        controller.SetMovementInput(dir * 0.85f);
+                        weapon?.SetExternalAimDirection(dir);
+                    }
+                    else
+                    {
+                        controller.SetMovementInput(Vector2.zero);
+                    }
+                    break;
+                }
+                case CompanionQuirkKind.DoLoi:
+                {
+                    // Né trách nhiệm: lùi khỏi quái, không có quái thì núp sau nhân vật chính.
+                    EnemyBase threat = FindTarget(myPos);
+                    Vector2 away = threat != null
+                        ? (myPos - (Vector2)threat.transform.position).normalized
+                        : (anchor != null ? ((Vector2)anchor.position - myPos).normalized : Vector2.down);
+                    controller.SetMovementInput(away * 0.95f);
+                    if (away.sqrMagnitude > 0.01f) weapon?.SetExternalAimDirection(away);
+                    break;
+                }
+                default:
+                {
+                    // Làm màu / họp: đứng yên tạo dáng, không đánh, không đi theo.
+                    controller.SetMovementInput(Vector2.zero);
+                    if (anchor != null)
+                    {
+                        Vector2 face = (Vector2)anchor.position - myPos;
+                        if (face.sqrMagnitude > 0.01f) weapon?.SetExternalAimDirection(face.normalized);
+                    }
+                    break;
+                }
+            }
         }
 
         private EnemyBase FindTarget(Vector2 playerPosition)

@@ -16,6 +16,7 @@ namespace DungeonCleaner.UI
         private void Awake()
         {
             EnsureExtraControls();
+            ReviveMenuPanel.Attach(this);
             Bind(resumeButton, () => GameManager.Instance?.TogglePause());
             Bind(restartButton, () => GameManager.Instance?.RestartGame());
             Bind(lobbyButton, () => GameManager.Instance?.ReturnToLobby());

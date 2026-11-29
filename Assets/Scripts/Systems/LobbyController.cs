@@ -23,7 +23,11 @@ namespace DungeonCleaner.Systems
         bool supplied;
         GameObject upgradePanel;
         Text upgradeBalance;
+        Text upgradeTitle;
+        Text characterSectionLabel;
+        Text lowerSectionLabel;
         Button[] upgradeButtons = new Button[6];
+        Button staminaButton;
 
         void Start()
         {
@@ -31,7 +35,26 @@ namespace DungeonCleaner.Systems
             UpgradeDatabase.Reset();
             SoundManager.EnsureExists()?.PlayMusic(MusicTheme.Lobby);
             RunSession.RestoreLoadout(characters, weapons);
-            SelectCharacter(RunSession.Character != null ? System.Array.IndexOf(characters, RunSession.Character) : 0, keepWeapon: true);
+
+            // Thợ mỏ là nhân vật chính mặc định; các anh hùng còn lại vẫn là KOL cho thuê.
+            var miner = Resources.Load<CharacterDefinition>("Characters/CD_Miner");
+            if (miner != null)
+            {
+                EnsureMinerStation(miner);
+                // Một lần duy nhất sau khi cập nhật: đưa Thợ Mỏ vào ghế nhân vật chính,
+                // kể cả hồ sơ cũ đang lưu một anh hùng khác. Sau đó người chơi vẫn đổi được.
+                const string minerDefaultKey = "dc.minerDefaultApplied";
+                if (RunSession.Character == null || PlayerPrefs.GetInt(minerDefaultKey, 0) == 0)
+                {
+                    RunSession.Character = miner;
+                    PlayerPrefs.SetInt(minerDefaultKey, 1);
+                    PlayerPrefs.Save();
+                }
+            }
+
+            int selected = RunSession.Character != null ? System.Array.IndexOf(characters, RunSession.Character) : 0;
+            if (selected < 0) selected = 0;
+            SelectCharacter(selected, keepWeapon: true);
             if (RunSession.Weapon != null)
             {
                 int w = System.Array.IndexOf(weapons, RunSession.Weapon);
@@ -64,6 +87,7 @@ namespace DungeonCleaner.Systems
             if (previousWeapon != null) player.GetComponent<SoulKnightWeapon>().EquipWeapon(previousWeapon);
             else player.GetComponent<SoulKnightWeapon>().UpdateWeaponVisual();
             Refresh();
+            if (UpgradePanelOpen) RefreshUpgradePanel();
         }
 
         public void SelectWeapon(int i)
@@ -78,13 +102,24 @@ namespace DungeonCleaner.Systems
         {
             var p = player.GetComponent<PlayerStats>();
             var w = player.GetComponent<SoulKnightWeapon>().CurrentWeapon;
+            string loadoutLine;
+            if (MinerAppearance.IsMiner(player.character))
+            {
+                var mining = player.GetComponent<ScavengerMining>();
+                loadoutLine = $"Sức bền: {(mining != null ? mining.MaxStamina : 0f):0.0}s   •   Kỹ năng: 1 Hồi máu / 2 Dây kéo / 3 Buff";
+            }
+            else
+            {
+                loadoutLine = "Vũ khí: " + (w != null ? w.weaponName : "chưa chọn");
+            }
+
             detail.text =
                 player.character.displayName +
                 $"   ♥ {p.maxHealth:0}   ◆ {p.maxShield:0}   ⚡ {p.maxEnergy:0}\n" +
-                "Vũ khí: " + (w != null ? w.weaponName : "chưa chọn") +
+                loadoutLine +
                 "\n8 phòng chiến đấu → CMS CORE  •  104 quái + boss" +
                 $"\nKỷ lục: phòng {RunSession.BestRoom}/9   •   KPI {RunSession.BestKpi:0}   •   {RunSession.RunCount} ca";
-            detail.text += $"\nTech Chip: {RunSession.BankedChips} • Tầng đang chọn: {RunSession.CurrentFloor}" +
+            detail.text += $"\nTinh thể tích lũy: {RunSession.CrystalBank}  •  Tech Chip: {RunSession.BankedChips}  •  Tầng đang chọn: {RunSession.CurrentFloor}" +
                 (RunSession.FloorThreeUnlocked ? " • Tầng 3 Đại Thánh Đường đã mở (đứng gần cổng, nhấn T để đổi tầng)" :
                 RunSession.FloorTwoUnlocked ? " • Tầng 2 đã mở; vượt Tầng 2 để mở Tầng 3" : " • Vượt Tầng 1 để mở Tầng 2");
         }
@@ -173,6 +208,61 @@ namespace DungeonCleaner.Systems
             RunSession.StartRun();
         }
 
+        void EnsureMinerStation(CharacterDefinition miner)
+        {
+            if (miner == null) return;
+            if (characters == null) characters = new CharacterDefinition[0];
+            if (heroStations == null) heroStations = new Transform[0];
+            if (System.Array.IndexOf(characters, miner) >= 0) return;
+
+            var characterList = new System.Collections.Generic.List<CharacterDefinition>(characters) { miner };
+            characters = characterList.ToArray();
+
+            var stationList = new System.Collections.Generic.List<Transform>(heroStations)
+            {
+                BuildMinerStation(miner)
+            };
+            heroStations = stationList.ToArray();
+        }
+
+        Transform BuildMinerStation(CharacterDefinition miner)
+        {
+            Vector3 position = new Vector3(0f, -1.5f, 0f);
+            Vector3 scale = Vector3.one * 2f;
+            int sortingOrder = 5;
+
+            if (heroStations.Length > 0 && heroStations[heroStations.Length - 1] != null)
+            {
+                var last = heroStations[heroStations.Length - 1];
+                position = last.position;
+                if (heroStations.Length > 1 && heroStations[heroStations.Length - 2] != null)
+                    position += last.position - heroStations[heroStations.Length - 2].position;
+                else
+                    position += Vector3.left * 2.6f;
+                scale = last.localScale;
+                var lastRenderer = last.GetComponentInChildren<SpriteRenderer>();
+                if (lastRenderer != null) sortingOrder = lastRenderer.sortingOrder;
+            }
+
+            var station = new GameObject("Select_ThoMo");
+            station.transform.position = position;
+            station.transform.localScale = scale;
+            var renderer = station.AddComponent<SpriteRenderer>();
+            renderer.sprite = miner.idleSprite != null ? miner.idleSprite : MinerAppearance.IdleSprite;
+            renderer.sortingOrder = sortingOrder;
+
+            var labelObject = new GameObject("Label_ThoMo");
+            labelObject.transform.position = position + Vector3.up * 1.9f;
+            var label = labelObject.AddComponent<TextMesh>();
+            label.text = "THỢ MỎ";
+            label.fontSize = 60;
+            label.characterSize = 0.05f;
+            label.anchor = TextAnchor.MiddleCenter;
+            label.alignment = TextAlignment.Center;
+            label.color = ScavengerUiTheme.Gold;
+            return station.transform;
+        }
+
         void ToggleUpgradePanel()
         {
             if (upgradePanel == null) BuildUpgradePanel();
@@ -190,21 +280,23 @@ namespace DungeonCleaner.Systems
             upgradePanel.transform.SetParent(canvas.transform, false);
             var panelRect = upgradePanel.GetComponent<RectTransform>();
             panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0.5f);
-            panelRect.sizeDelta = new Vector2(650f, 520f);
+            panelRect.sizeDelta = new Vector2(650f, 620f);
             upgradePanel.GetComponent<Image>().color = new Color(0.025f, 0.045f, 0.075f, 0.96f);
 
-            upgradeBalance = AddPanelLabel("NÂNG CẤP RIÊNG • TECH CHIP: 0", new Vector2(0, 225), 23);
-            AddPanelLabel("NHÂN VẬT ĐANG CHỌN", new Vector2(0, 175), 18);
-            AddPanelLabel("VŨ KHÍ ĐANG CHỌN", new Vector2(0, -25), 18);
+            upgradeBalance = AddPanelLabel("NÂNG CẤP RIÊNG • TECH CHIP: 0", new Vector2(0, 275), 23);
+            upgradeTitle = upgradeBalance;
+            characterSectionLabel = AddPanelLabel("NHÂN VẬT ĐANG CHỌN", new Vector2(0, 225), 18);
+            lowerSectionLabel = AddPanelLabel("VŨ KHÍ ĐANG CHỌN", new Vector2(0, -45), 18);
             string[] characterNames = { "+1 MÁU TỐI ĐA", "+1 GIÁP", "GIẢM HỒI CHIÊU KỸ NĂNG 8%" };
             string[] weaponNames = { "SÁT THƯƠNG +10%", "TỐC ĐỘ ĐÁNH +6%", "TIÊU HAO NĂNG LƯỢNG -10%" };
             for (int i = 0; i < 3; i++)
             {
                 int index = i;
-                upgradeButtons[i] = AddPanelButton(characterNames[i], new Vector2(0, 125 - i * 55), () => BuyCharacterUpgrade(index));
-                upgradeButtons[i + 3] = AddPanelButton(weaponNames[i], new Vector2(0, -75 - i * 55), () => BuyWeaponUpgrade(index));
+                upgradeButtons[i] = AddPanelButton(characterNames[i], new Vector2(0, 175 - i * 55), () => BuyCharacterUpgrade(index));
+                upgradeButtons[i + 3] = AddPanelButton(weaponNames[i], new Vector2(0, -95 - i * 55), () => BuyWeaponUpgrade(index));
             }
-            AddPanelButton("ĐÓNG", new Vector2(0, -235), ToggleUpgradePanel);
+            staminaButton = AddPanelButton("SỨC BỀN", new Vector2(0, 5), BuyStaminaUpgrade);
+            AddPanelButton("ĐÓNG", new Vector2(0, -285), ToggleUpgradePanel);
             upgradePanel.SetActive(false);
         }
 
@@ -274,14 +366,50 @@ namespace DungeonCleaner.Systems
             Refresh();
         }
 
+        void BuyStaminaUpgrade()
+        {
+            if (!RunSession.PurchaseStaminaUpgrade())
+            {
+                FloatingText.Create(player.transform.position, "CHƯA ĐỦ TECH CHIP / ĐÃ ĐẠT CẤP TỐI ĐA", Color.yellow);
+                return;
+            }
+            RefreshUpgradePanel();
+        }
+
+        void BuyMinerSkillUpgrade(int index)
+        {
+            var selected = player != null ? player.character : null;
+            if (!RunSession.PurchaseMinerSkillUpgrade(index))
+            {
+                FloatingText.Create(player.transform.position, "CHƯA ĐỦ TINH THỂ / ĐÃ ĐẠT CẤP TỐI ĐA", Color.yellow);
+                return;
+            }
+            int characterIndex = System.Array.IndexOf(characters, selected);
+            SelectCharacter(characterIndex, keepWeapon: true);
+            RefreshUpgradePanel();
+            Refresh();
+        }
+
         void RefreshUpgradePanel()
         {
             if (upgradeBalance == null) return;
-            upgradeBalance.text = $"NÂNG CẤP RIÊNG • TECH CHIP: {RunSession.BankedChips}";
             var character = player != null ? player.character : null;
             var weapon = RunSession.Weapon != null ? RunSession.Weapon.data : null;
-            string[] characterNames = { "+1 MÁU TỐI ĐA", "+1 GIÁP", "GIẢM HỒI CHIÊU KỸ NĂNG 8%" };
+            bool miner = MinerAppearance.IsMiner(character);
+
+            if (upgradeTitle != null)
+                upgradeTitle.text = miner
+                    ? $"NÂNG CẤP THỢ MỎ • TINH THỂ: {RunSession.CrystalBank}"
+                    : $"NÂNG CẤP KOL • TECH CHIP: {RunSession.BankedChips}";
+            if (characterSectionLabel != null)
+                characterSectionLabel.text = miner ? "THỢ MỎ • SINH TỒN" : "KOL • CHIẾN ĐẤU";
+            if (lowerSectionLabel != null)
+                lowerSectionLabel.text = miner ? "KỸ NĂNG THỢ MỎ" : "VŨ KHÍ ĐANG CHỌN";
+
+            string[] characterNames = { "+1 MÁU TỐI ĐA", "+1 GIÁP", "GIẢM HỒI KỸ NĂNG 8%" };
             string[] weaponNames = { "SÁT THƯƠNG +10%", "TỐC ĐỘ ĐÁNH +6%", "TIÊU HAO NĂNG LƯỢNG -10%" };
+            string[] minerSkillNames = { "HỒI MÁU +1", "DÂY KÉO -8% HỒI", "BUFF +1s" };
+
             for (int i = 0; i < 3; i++)
             {
                 int cr = RunSession.CharacterUpgradeRank(character, i);
@@ -291,12 +419,41 @@ namespace DungeonCleaner.Systems
                     cr >= 5 ? $"{characterNames[i]} • MAX" : $"{characterNames[i]} • {cc} CHIP • CẤP {cr}/5";
                 upgradeButtons[i].interactable = character != null && cr < 5 && RunSession.BankedChips >= cc;
 
-                int wr = RunSession.WeaponUpgradeRank(weapon, i);
-                int wc = RunSession.UpgradeCost(wr);
-                var wl = upgradeButtons[i + 3].GetComponentInChildren<Text>();
-                if (wl != null) wl.text = weapon == null ? "CHỌN VŨ KHÍ" :
-                    wr >= 5 ? $"{weaponNames[i]} • MAX" : $"{weaponNames[i]} • {wc} CHIP • CẤP {wr}/5";
-                upgradeButtons[i + 3].interactable = weapon != null && wr < 5 && RunSession.BankedChips >= wc;
+                var lower = upgradeButtons[i + 3];
+                lower.onClick.RemoveAllListeners();
+                int index = i;
+                if (miner)
+                {
+                    lower.onClick.AddListener(() => BuyMinerSkillUpgrade(index));
+                    int mr = RunSession.MinerSkillRank(i);
+                    int mc = RunSession.MinerSkillUpgradeCost(i);
+                    var ml = lower.GetComponentInChildren<Text>();
+                    if (ml != null) ml.text = mr >= RunSession.MaxMinerSkillRank
+                        ? $"{minerSkillNames[i]} • MAX"
+                        : $"{minerSkillNames[i]} • {mc} TINH THỂ • CẤP {mr}/{RunSession.MaxMinerSkillRank}";
+                    lower.interactable = mr < RunSession.MaxMinerSkillRank && RunSession.CrystalBank >= mc;
+                }
+                else
+                {
+                    lower.onClick.AddListener(() => BuyWeaponUpgrade(index));
+                    int wr = RunSession.WeaponUpgradeRank(weapon, i);
+                    int wc = RunSession.UpgradeCost(wr);
+                    var wl = lower.GetComponentInChildren<Text>();
+                    if (wl != null) wl.text = weapon == null ? "CHỌN VŨ KHÍ" :
+                        wr >= 5 ? $"{weaponNames[i]} • MAX" : $"{weaponNames[i]} • {wc} CHIP • CẤP {wr}/5";
+                    lower.interactable = weapon != null && wr < 5 && RunSession.BankedChips >= wc;
+                }
+            }
+
+            if (staminaButton != null)
+            {
+                staminaButton.gameObject.SetActive(miner);
+                int sr = RunSession.StaminaRank;
+                var sl = staminaButton.GetComponentInChildren<Text>();
+                if (sl != null) sl.text = sr >= RunSession.MaxStaminaRank
+                    ? $"SỨC BỀN +{RunSession.StaminaBonus:0.0}s • MAX"
+                    : $"SỨC BỀN +{RunSession.StaminaBonus:0.0}s • {RunSession.StaminaUpgradeCost} CHIP • CẤP {sr}/{RunSession.MaxStaminaRank}";
+                staminaButton.interactable = sr < RunSession.MaxStaminaRank && RunSession.BankedChips >= RunSession.StaminaUpgradeCost;
             }
         }
     }

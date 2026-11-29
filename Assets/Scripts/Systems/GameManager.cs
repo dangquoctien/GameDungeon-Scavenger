@@ -96,6 +96,7 @@ namespace DungeonCleaner.Systems
                 }
             }
             GenerateRunEncounters();
+            EnsureStagingRecruitmentChest();
             SoundManager.EnsureExists()?.PlayMusic(MusicTheme.Dungeon);
             CameraImpulse.AttachToMainCamera();
             if (Cainos.PixelArtTopDown_Basic.CameraFollow.Instance != null)
@@ -106,6 +107,39 @@ namespace DungeonCleaner.Systems
             }
             TutorialOverlay.ShowIfNeeded();
             SetState(GameState.Playing);
+        }
+
+        /// <summary>
+        /// Phòng xuất phát luôn có một rương chiêu mộ. Tầng 1 và Tầng 2 đã nướng sẵn rương,
+        /// Tầng 3 chưa có nên dựng thêm để người chơi không vào phòng quái mà tay không.
+        /// </summary>
+        private void EnsureStagingRecruitmentChest()
+        {
+            if (player == null) return;
+            if (FindAnyObjectByType<TreasureChestRecruitment>() != null) return;
+
+            var prefab = Resources.Load<GameObject>("Prefabs/KOL Platinum Chest");
+            if (prefab == null) return;
+
+            Vector3 basePosition = player.transform.position;
+            Vector3[] offsets =
+            {
+                new Vector3(2.4f, 0.9f, 0f),
+                new Vector3(-2.4f, 0.9f, 0f),
+                new Vector3(0f, 2.4f, 0f),
+                new Vector3(0f, -2.4f, 0f)
+            };
+
+            for (int i = 0; i < offsets.Length; i++)
+            {
+                Vector3 position = basePosition + offsets[i];
+                if (Physics2D.OverlapCircle(position, 0.65f) != null) continue;
+                var chest = Instantiate(prefab, position, Quaternion.identity);
+                chest.name = "BaseFreeRecruitChest";
+                DungeonStagingRoom.CreateStagingLabel(chest.transform, position + Vector3.up * 1.15f,
+                    "CHIÊU MỘ MIỄN PHÍ LẦN ĐẦU", 16);
+                return;
+            }
         }
 
         private void GenerateRunEncounters()

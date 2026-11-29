@@ -21,6 +21,9 @@ namespace DungeonCleaner.Player
 
         public bool IsDead => isDead;
 
+        /// <summary>Bắn ra ngay khi vừa ăn đòn (kể cả khi khiên hấp thụ hết), dùng cho AI né quái.</summary>
+        public event System.Action<float> Damaged;
+
         private void Awake()
         {
             stats = GetComponent<PlayerStats>();
@@ -35,6 +38,7 @@ namespace DungeonCleaner.Player
             if (RunSession.InLobby || amount <= 0 || isDead || isInvincible || (characterSkill != null && characterSkill.IsInvulnerable)) return;
 
             stats.NotifyDamageTaken();
+            Damaged?.Invoke(amount);
 
             float remainingDamage = amount;
 
@@ -132,11 +136,32 @@ namespace DungeonCleaner.Player
 
             if (stats != null && stats.isCompanion)
             {
+                // KOL gục được roster giữ lại (tắt object) để menu ESC có thể hồi sinh.
+                // Dùng Ensure để KOL không bị xoá vĩnh viễn khi danh sách chưa kịp tạo.
+                var roster = CompanionRoster.Ensure();
+                if (roster != null && roster.NotifyDowned(this)) return;
                 Destroy(gameObject);
                 return;
             }
 
             GameManager.Instance?.TriggerGameOver("GAME OVER\n(Hero fallen in Dungeon Floor 1-1)");
+        }
+
+        /// <summary>Hồi sinh KOL sau khi trả phí. Trả về lượng máu được hồi.</summary>
+        public void Revive(float health)
+        {
+            isDead = false;
+            isInvincible = false;
+
+            if (stats != null)
+            {
+                stats.currentHealth = Mathf.Clamp(health, 1f, stats.maxHealth);
+                stats.currentShield = Mathf.Max(0f, stats.currentShield);
+                stats.Heal(0f);
+            }
+
+            if (animator != null) animator.SetBool("Dead", false);
+            if (spriteRenderer != null) spriteRenderer.color = Color.white;
         }
     }
 }

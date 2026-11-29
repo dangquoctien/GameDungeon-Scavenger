@@ -11,7 +11,8 @@ namespace DungeonCleaner.Systems
         Dungeon,
         Boss,
         Victory,
-        Defeat
+        Defeat,
+        Mining
     }
 
     public enum SoundType
@@ -38,7 +39,11 @@ namespace DungeonCleaner.Systems
         TerminalBeep,
         Skill,
         Explosion,
-        ElectricShock
+        ElectricShock,
+        MiningHit,
+        MiningBreak,
+        NoiseAlarm,
+        Exhausted
     }
 
     public class SoundManager : MonoBehaviour
@@ -180,6 +185,10 @@ namespace DungeonCleaner.Systems
             synthClips[SoundType.Skill] = CreateToneClip(0.28f, 520f, 880f, WaveType.Sawtooth, 0.45f);
             synthClips[SoundType.Explosion] = CreateExplosionClip();
             synthClips[SoundType.ElectricShock] = CreateElectricZapClip();
+            synthClips[SoundType.MiningHit] = CreateToneClip(0.11f, 1400f, 620f, WaveType.Triangle, 0.45f);
+            synthClips[SoundType.MiningBreak] = CreateChimeClip(0.3f, 784f, 1568f);
+            synthClips[SoundType.NoiseAlarm] = CreateToneClip(0.55f, 660f, 990f, WaveType.Square, 0.5f);
+            synthClips[SoundType.Exhausted] = CreateToneClip(0.5f, 300f, 140f, WaveType.Noise, 0.4f);
         }
 
         private AudioClip CreateExplosionClip(float duration = 0.65f)
@@ -226,6 +235,8 @@ namespace DungeonCleaner.Systems
             musicClips[MusicTheme.Dungeon] = CreateMusicClip(new[] { 196f, 233f, 262f, 233f, 196f, 175f, 196f, 262f }, 0.22f, 98f, WaveType.Square, 0.14f);
             musicClips[MusicTheme.Boss] = CreateMusicClip(new[] { 110f, 110f, 147f, 110f, 98f, 110f, 165f, 147f }, 0.16f, 55f, WaveType.Sawtooth, 0.2f);
             musicClips[MusicTheme.Victory] = CreateMusicClip(new[] { 392f, 494f, 587f, 784f, 659f, 784f, 988f, 1047f }, 0.2f, 196f, WaveType.Triangle, 0.22f);
+            // Nhạc đào quặng: tiết tấu nhanh, giai điệu vui, nghe như đang huýt sáo trong hầm.
+            musicClips[MusicTheme.Mining] = CreateMusicClip(new[] { 523f, 659f, 784f, 659f, 587f, 784f, 880f, 784f }, 0.17f, 262f, WaveType.Triangle, 0.2f);
         }
 
         private void LoadRealAudioClips()

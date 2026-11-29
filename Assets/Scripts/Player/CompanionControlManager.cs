@@ -60,6 +60,9 @@ namespace DungeonCleaner.Player
             if (controller == null || controller == mainController || companions.Contains(controller)) return false;
 
             companions.Add(controller);
+            DungeonCleaner.Systems.CompanionRoster.Ensure().Register(companion, 0);
+            DungeonCleaner.UI.CompanionAlertMarker.Ensure(companion);
+            CompanionQuirk.Ensure(companion);
 
             var companionWeapon = companion.GetComponent<SoulKnightWeapon>();
             var companionAI = companion.GetComponent<CompanionCombatAI>();
@@ -181,7 +184,10 @@ namespace DungeonCleaner.Player
                     {
                         SetControlledActor(mainController);
                     }
-                    if (c != null) Destroy(c.gameObject);
+                    // KOL gục do roster quản lý thì giữ lại (object đã tắt) để còn hồi sinh.
+                    bool keptByRoster = c != null && DungeonCleaner.Systems.CompanionRoster.Instance != null &&
+                                        DungeonCleaner.Systems.CompanionRoster.Instance.IsDowned(c);
+                    if (c != null && !keptByRoster) Destroy(c.gameObject);
                     companions.RemoveAt(i);
                 }
             }

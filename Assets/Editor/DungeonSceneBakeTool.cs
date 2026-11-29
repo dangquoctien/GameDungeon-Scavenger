@@ -18,6 +18,11 @@ namespace DungeonCleaner.EditorTools
 
         static DungeonSceneBakeTool()
         {
+            // Bài chạy thử tự động tự đặt scene bắt đầu là Game; đừng ghi đè về Lobby
+            // trong lúc nó đang chạy, nếu không Play mode sẽ mở Lobby và test không có GameManager.
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (SessionState.GetBool("ScavengerPlayTest.Running", false)) return;
+
             // 1. Ensure Play Mode ALWAYS starts from Lobby.unity
             EnsurePlayFromLobby();
 
@@ -39,6 +44,8 @@ namespace DungeonCleaner.EditorTools
         [MenuItem("Dungeon Cleaner/Bake Staging Room To Game Scene")]
         public static void CheckAndBakeGameScene()
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+
             var activeScene = SceneManager.GetActiveScene();
             bool isGameActive = activeScene.path == GameScenePath || activeScene.name == "Game";
 

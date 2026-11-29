@@ -43,6 +43,7 @@ namespace DungeonCleaner.UI
         public PlayerStats player;
         public PlayerDash playerDash;
         public SoulKnightWeapon playerWeapon;
+        private SoulKnightWeapon subscribedWeapon;
 
         private void Start()
         {
@@ -66,26 +67,22 @@ namespace DungeonCleaner.UI
 
             if (playerWeapon != null)
             {
-                playerWeapon.OnWeaponChanged += UpdateWeaponDisplay;
-                if (playerWeapon.CurrentWeapon != null)
-                {
-                    UpdateWeaponDisplay(playerWeapon.CurrentWeapon);
-                }
+                SubscribeWeapon(playerWeapon);
             }
 
-            if (dashButton != null && playerDash != null)
+            if (dashButton != null)
             {
-                dashButton.onClick.AddListener(() => playerDash.TryDash());
+                dashButton.onClick.AddListener(() => ActiveDash()?.TryDash());
             }
 
-            if (switchWeaponButton != null && playerWeapon != null)
+            if (switchWeaponButton != null)
             {
-                switchWeaponButton.onClick.AddListener(() => playerWeapon.SwitchWeapon());
+                switchWeaponButton.onClick.AddListener(() => ActiveWeapon()?.SwitchWeapon());
             }
 
-            if (attackButton != null && playerWeapon != null && attackButton.GetComponent<WeaponAttackInput>() == null)
+            if (attackButton != null && attackButton.GetComponent<WeaponAttackInput>() == null)
             {
-                attackButton.onClick.AddListener(() => playerWeapon.TryAttack());
+                attackButton.onClick.AddListener(() => ActiveWeapon()?.TryAttack());
             }
 
             if (pauseButton != null)
@@ -100,6 +97,28 @@ namespace DungeonCleaner.UI
 
             OptimizeUIQuality();
             RefreshFloor();
+        }
+
+        private SoulKnightWeapon ActiveWeapon()
+        {
+            var manager = CompanionControlManager.Instance;
+            return manager != null && manager.ControlledWeapon != null ? manager.ControlledWeapon : playerWeapon;
+        }
+
+        private PlayerDash ActiveDash()
+        {
+            var manager = CompanionControlManager.Instance;
+            return manager != null && manager.ControlledDash != null ? manager.ControlledDash : playerDash;
+        }
+
+        private void SubscribeWeapon(SoulKnightWeapon weapon)
+        {
+            if (subscribedWeapon == weapon) return;
+            if (subscribedWeapon != null) subscribedWeapon.OnWeaponChanged -= UpdateWeaponDisplay;
+            subscribedWeapon = weapon;
+            if (subscribedWeapon == null) return;
+            subscribedWeapon.OnWeaponChanged += UpdateWeaponDisplay;
+            UpdateWeaponDisplay(subscribedWeapon.CurrentWeapon);
         }
 
         private static Sprite LoadWildRiftSprite(string name)
@@ -421,13 +440,16 @@ namespace DungeonCleaner.UI
 
         private void Update()
         {
-            if (playerDash != null && dashCooldownFill != null)
-            {
-                if (player != null && player.dashCooldown > 0f)
-                {
-                    dashCooldownFill.fillAmount = playerDash.CooldownRemaining / player.dashCooldown;
-                }
-            }
+            SubscribeWeapon(ActiveWeapon());
+
+            var activeDash = ActiveDash();
+            var manager = CompanionControlManager.Instance;
+            var activeStats = manager != null && manager.ControlledController != null
+                ? manager.ControlledController.GetComponent<PlayerStats>()
+                : player;
+            if (activeDash != null && dashCooldownFill != null && activeStats != null && activeStats.dashCooldown > 0f)
+                dashCooldownFill.fillAmount = activeDash.CooldownRemaining / activeStats.dashCooldown;
+
             RefreshFloor();
         }
 
@@ -461,7 +483,7 @@ namespace DungeonCleaner.UI
             if (coinCountText != null)
             {
                 float kpi = player != null ? player.kpiScore : 0f;
-                coinCountText.text = kpi > 0f ? $"XU: {count} • KPI: {kpi:0}" : $"XU: {count}";
+                coinCountText.text = kpi > 0f ? $"TINH THỂ: {count} • KPI: {kpi:0}" : $"TINH THỂ: {count}";
             }
         }
 

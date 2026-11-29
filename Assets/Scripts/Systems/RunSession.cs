@@ -16,10 +16,27 @@ namespace DungeonCleaner.Systems
         const string CharacterUpgradePrefix = "dc.characterUpgrade.";
         const string WeaponUpgradePrefix = "dc.weaponUpgrade.";
         const string FloorPref = "dc.currentFloor";
+        const string StaminaRankPref = "dc.staminaRank";
+        const string MinerSkillPrefix = "dc.minerSkill.";
         const string FloorTwoUnlockPref = "dc.floor2Unlocked";
         const string FloorThreeUnlockPref = "dc.floor3Unlocked";
+        const string CrystalBankPref = "dc.crystalBank";
         static bool runSettled;
         public static int LastRunChips { get; private set; }
+
+        /// <summary>Tinh thể đã tích lũy ngoài ca làm. Tiền trong map dùng chung ví này.</summary>
+        public static int CrystalBank
+        {
+            get { return PlayerPrefs.GetInt(CrystalBankPref, 0); }
+            set
+            {
+                PlayerPrefs.SetInt(CrystalBankPref, Mathf.Max(0, value));
+                PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>Tinh thể kiếm được riêng trong ca hiện tại, dùng để quy đổi Tech Chip.</summary>
+        public static int RunEarnedCrystals { get; set; }
 
         public static CharacterDefinition Character;
         public static WeaponDefinition Weapon;
@@ -67,6 +84,7 @@ namespace DungeonCleaner.Systems
         {
             runSettled = false;
             LastRunChips = 0;
+            RunEarnedCrystals = 0;
             SaveLoadout();
             Time.timeScale = 1f;
             UpgradeDatabase.Reset();
@@ -113,7 +131,7 @@ namespace DungeonCleaner.Systems
             if (runSettled) return;
             runSettled = true;
             PlayerPrefs.SetInt(RunCountPref, RunCount + 1);
-            int earned = Mathf.Max(0, runCoins) / (victory ? 1 : 2);
+            int earned = Mathf.Min(Mathf.Max(0, runCoins), Mathf.Max(0, RunEarnedCrystals)) / (victory ? 1 : 2);
             LastRunChips = earned;
             PlayerPrefs.SetInt(BankedChipsPref, BankedChips + earned);
             if (kpi > BestKpi) PlayerPrefs.SetFloat(BestKpiPref, kpi);
@@ -123,6 +141,43 @@ namespace DungeonCleaner.Systems
         }
 
         public static int UpgradeCost(int rank) => 20 + Mathf.Max(0, rank) * 15;
+
+        public const int MaxStaminaRank = 5;
+        public static int StaminaRank => PlayerPrefs.GetInt(StaminaRankPref, 0);
+        /// <summary>Mỗi cấp sức bền cộng thêm 0.9 giây chạy liên tục.</summary>
+        public static float StaminaBonus => StaminaRank * 0.9f;
+        public static int StaminaUpgradeCost => UpgradeCost(StaminaRank);
+
+        public static bool PurchaseStaminaUpgrade()
+        {
+            int rank = StaminaRank;
+            if (rank >= MaxStaminaRank) return false;
+            int cost = UpgradeCost(rank);
+            if (BankedChips < cost) return false;
+            PlayerPrefs.SetInt(BankedChipsPref, BankedChips - cost);
+            PlayerPrefs.SetInt(StaminaRankPref, rank + 1);
+            PlayerPrefs.Save();
+            return true;
+        }
+
+        public const int MaxMinerSkillRank = 5;
+        private static string MinerSkillKey(int skill) => MinerSkillPrefix + Mathf.Clamp(skill, 0, 2);
+
+        public static int MinerSkillRank(int skill) => PlayerPrefs.GetInt(MinerSkillKey(skill), 0);
+        public static int MinerSkillUpgradeCost(int skill) => UpgradeCost(MinerSkillRank(skill));
+
+        public static bool PurchaseMinerSkillUpgrade(int skill)
+        {
+            if (skill < 0 || skill > 2) return false;
+            int rank = MinerSkillRank(skill);
+            if (rank >= MaxMinerSkillRank) return false;
+            int cost = UpgradeCost(rank);
+            if (CrystalBank < cost) return false;
+            CrystalBank -= cost;
+            PlayerPrefs.SetInt(MinerSkillKey(skill), rank + 1);
+            PlayerPrefs.Save();
+            return true;
+        }
 
         private static string CharacterKey(CharacterDefinition character, int upgrade)
         {
@@ -176,6 +231,14 @@ namespace DungeonCleaner.Systems
             var skill = stats.GetComponent<CharacterSkill>();
             if (skill != null)
                 skill.skillCooldown = character.skillCooldown * Mathf.Pow(0.92f, CharacterUpgradeRank(character, 2));
+            if (MinerAppearance.IsMiner(character))
+            {
+                var scavenger = stats.GetComponent<ScavengerSkills>();
+                if (scavenger != null)
+                    scavenger.ApplyUpgrades(
+                        MinerSkillRank(0), MinerSkillRank(1), MinerSkillRank(2),
+                        CharacterUpgradeRank(character, 2));
+            }
             stats.currentHealth = stats.maxHealth;
             stats.currentShield = stats.maxShield;
             stats.currentEnergy = stats.maxEnergy;

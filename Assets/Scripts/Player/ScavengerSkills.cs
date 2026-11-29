@@ -33,6 +33,11 @@ namespace DungeonCleaner.Player
         public float buffDuration = 6f;
         public float buffCooldown = 14f;
 
+        [Header("Mana (energy) cost")]
+        public float healManaCost = 25f;
+        public float tetherManaCost = 20f;
+        public float buffManaCost = 30f;
+
         [Header("Chỉ định KOL")]
         public KeyCode cycleTargetKey = KeyCode.V;
         public float designateRange = 9f;
@@ -128,20 +133,25 @@ namespace DungeonCleaner.Player
             var allies = LivingCompanions();
             if (allies.Count == 0)
             {
-                FloatingText.Create(transform.position + Vector3.up, "CHƯA THUÊ KOL NÀO", Color.gray);
+                FloatingText.Create(transform.position + Vector3.up, "NO KOL HIRED", Color.gray);
                 return;
             }
 
             int index = designated != null ? allies.IndexOf(designated) : -1;
             designated = allies[(index + 1) % allies.Count];
             FloatingText.Create(designated.transform.position + Vector3.up * 1.2f,
-                "ĐANG CHỈ ĐỊNH", new Color(0.6f, 0.95f, 1f));
+                "TARGETING", new Color(0.6f, 0.95f, 1f));
         }
 
         public bool TryHeal()
         {
             if (Time.time < healReady) return false;
             if (stats == null) return false;
+            if (healManaCost > 0f && !stats.ConsumeEnergy(healManaCost))
+            {
+                FloatingText.Create(transform.position + Vector3.up, "NOT ENOUGH ENERGY", Color.gray);
+                return false;
+            }
 
             var target = ResolveTarget(healRange, injuredOnly: true);
             if (target != null)
@@ -150,7 +160,7 @@ namespace DungeonCleaner.Player
                 CombatVfx.Burst(target.transform.position + Vector3.up * 0.6f,
                     new Color(0.45f, 1f, 0.55f), 12, 1.4f, 0.12f);
                 FloatingText.Create(target.transform.position + Vector3.up * 1.1f,
-                    $"+{healAmount:0.#} MÁU", new Color(0.45f, 1f, 0.55f));
+                    $"+{healAmount:0.#} HP", new Color(0.45f, 1f, 0.55f));
             }
             else
             {
@@ -159,7 +169,7 @@ namespace DungeonCleaner.Player
                 CombatVfx.Burst(transform.position + Vector3.up * 0.6f,
                     new Color(0.45f, 1f, 0.55f), 10, 1.2f, 0.12f);
                 FloatingText.Create(transform.position + Vector3.up * 1.1f,
-                    $"+{selfHeal:0.#} MÁU (TỰ HỒI 30%)", new Color(0.45f, 1f, 0.55f));
+                    $"+{selfHeal:0.#} HP (30% SELF-HEAL)", new Color(0.45f, 1f, 0.55f));
             }
 
             healReady = Time.time + healCooldown;
@@ -170,11 +180,17 @@ namespace DungeonCleaner.Player
         public bool TryTether()
         {
             if (Time.time < tetherReady) return false;
+            if (stats == null) return false;
+            if (tetherManaCost > 0f && stats != null && !stats.ConsumeEnergy(tetherManaCost))
+            {
+                FloatingText.Create(transform.position + Vector3.up, "NOT ENOUGH ENERGY", Color.gray);
+                return false;
+            }
 
             var target = ResolveTarget(tetherRange, injuredOnly: false);
             if (target == null)
             {
-                FloatingText.Create(transform.position + Vector3.up, "KHÔNG CÓ KOL TRONG TẦM", Color.gray);
+                FloatingText.Create(transform.position + Vector3.up, "NO KOL IN RANGE", Color.gray);
                 return false;
             }
 
@@ -191,7 +207,7 @@ namespace DungeonCleaner.Player
             if (targetController != null && targetController != controller) targetController.ClearMovementInput();
 
             CombatVfx.Burst(side, new Color(0.85f, 0.9f, 1f), 10, 1.4f, 0.12f);
-            FloatingText.Create(side + Vector2.up * 0.8f, "ĐÃ KÉO VỀ", new Color(0.9f, 0.95f, 1f));
+            FloatingText.Create(side + Vector2.up * 0.8f, "PULLED BACK", new Color(0.9f, 0.95f, 1f));
             tetherReady = Time.time + tetherCooldown;
             SoundManager.Instance?.PlaySound(SoundType.Skill);
             return true;
@@ -200,6 +216,12 @@ namespace DungeonCleaner.Player
         public bool TryBuff()
         {
             if (Time.time < buffReady) return false;
+            if (stats == null) return false;
+            if (buffManaCost > 0f && stats != null && !stats.ConsumeEnergy(buffManaCost))
+            {
+                FloatingText.Create(transform.position + Vector3.up, "NOT ENOUGH ENERGY", Color.gray);
+                return false;
+            }
 
             var target = ResolveTarget(healRange, injuredOnly: false);
             if (target == null) target = stats;
@@ -212,7 +234,7 @@ namespace DungeonCleaner.Player
             CombatVfx.Burst(target.transform.position + Vector3.up * 0.6f,
                 new Color(1f, 0.86f, 0.35f), 14, 1.5f, 0.14f);
             FloatingText.Create(target.transform.position + Vector3.up * 1.2f,
-                "TĂNG TỐC", new Color(1f, 0.9f, 0.35f));
+                "SPEED BOOST", new Color(1f, 0.9f, 0.35f));
             buffReady = Time.time + buffCooldown;
             SoundManager.Instance?.PlaySound(SoundType.Skill);
             return true;

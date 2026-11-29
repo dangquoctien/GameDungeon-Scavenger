@@ -19,9 +19,9 @@ namespace DungeonCleaner.UI
         private static readonly string[] FallbackNames = { "Knight", "Rogue", "Witch" };
         private static readonly string[] RoleText =
         {
-            "Cận chiến • Tăng sức mạnh và đánh song kiếm",
-            "Cơ động • Lướt né rồi áp sát mục tiêu",
-            "Pháp sư • Phóng sét và làm choáng kẻ địch"
+            "Melee • High power and dual-blade combo",
+            "Agile • Dash-evade and strike up close",
+            "Mage • Casts lightning and stuns enemies"
         };
 
         private static readonly System.Collections.Generic.HashSet<int> RecruitedIndices = new System.Collections.Generic.HashSet<int>();
@@ -50,11 +50,11 @@ namespace DungeonCleaner.UI
 
         public override string Prompt(PlayerStats player)
         {
-            if (opened) return "Rương đã được mở";
-            if (RemainingRecruitsCount <= 0) return "Toàn bộ anh hùng đã được chiêu mộ";
-            if (FreeRecruitAvailable) return "F • Chiêu mộ MIỄN PHÍ (1 lần trong ca)";
+            if (opened) return "Chest already opened";
+            if (RemainingRecruitsCount <= 0) return "All KOL heroes have been recruited";
+            if (FreeRecruitAvailable) return "F • FREE Recruit (1 per shift)";
             int fee = CompanionRoster.Ensure().chestOpenFee;
-            return feePaid ? "F • Chọn đồng đội (đã trả phí mở rương)" : $"F • Mở rương KOL (phí {fee} tinh thể)";
+            return feePaid ? "F • Pick an ally (chest fee paid)" : $"F • Open KOL Chest (fee: {fee} crystals)";
         }
 
         public override bool TryInteract(PlayerStats player)
@@ -110,20 +110,20 @@ namespace DungeonCleaner.UI
             var panel = ScavengerUiTheme.Panel(backdrop.transform, "Panel", new Vector2(1180f, 680f),
                 ScavengerUiTheme.PanelColor, ScavengerUiTheme.Border, 16f);
 
-            var title = ScavengerUiTheme.Label(panel.transform, "Title", "TRẠM CHIÊU MỘ KOL", 36,
+            var title = ScavengerUiTheme.Label(panel.transform, "Title", "KOL RECRUITMENT TERMINAL", 36,
                 ScavengerUiTheme.Text, TextAnchor.MiddleCenter, FontStyle.Bold);
             ScavengerUiTheme.Place(title, new Vector2(0f, 296f), new Vector2(1000f, 46f));
 
             var subtitle = ScavengerUiTheme.Label(panel.transform, "Subtitle",
-                "Đồng đội AI tự tìm mục tiêu, tấn công và dùng kỹ năng. Phòng xuất phát luôn tặng 1 lượt miễn phí.",
+                "AI allies auto-target, attack, and cast skills. Starting room grants 1 free recruit.",
                 18, ScavengerUiTheme.Muted, TextAnchor.MiddleCenter);
             ScavengerUiTheme.Place(subtitle, new Vector2(0f, 256f), new Vector2(1000f, 40f));
 
             int wallet = PlayerStats.Instance != null ? PlayerStats.Instance.coins : 0;
             int fee = CompanionRoster.Ensure().chestOpenFee;
             string bannerText = FreeRecruitAvailable
-                ? "LƯỢT CHIÊU MỘ ĐẦU TIÊN  •  MIỄN PHÍ"
-                : $"TINH THỂ: {wallet}   •   PHÍ MỞ RƯƠNG: {fee}";
+                ? "FIRST RECRUITMENT  •  FREE"
+                : $"CRYSTALS: {wallet}   •   CHEST FEE: {fee}";
             var banner = ScavengerUiTheme.Panel(panel.transform, "Banner", new Vector2(640f, 44f),
                 FreeRecruitAvailable ? new Color(0.16f, 0.12f, 0.03f, 1f) : ScavengerUiTheme.PanelSoft,
                 FreeRecruitAvailable ? ScavengerUiTheme.Gold : ScavengerUiTheme.BorderSoft, 10f);
@@ -138,14 +138,14 @@ namespace DungeonCleaner.UI
             for (int i = 0; i < PrefabPaths.Length; i++) BuildRecruitCard(panel.transform, i, wallet);
 
             var balance = ScavengerUiTheme.Label(panel.transform, "Balance",
-                $"TINH THỂ ĐANG CÓ: {wallet}", 16, ScavengerUiTheme.Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+                $"AVAILABLE CRYSTALS: {wallet}", 16, ScavengerUiTheme.Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
             var balanceRect = balance.rectTransform;
             balanceRect.anchorMin = balanceRect.anchorMax = new Vector2(0f, 0f);
             balanceRect.pivot = new Vector2(0f, 0f);
             balanceRect.anchoredPosition = new Vector2(34f, 26f);
             balanceRect.sizeDelta = new Vector2(420f, 26f);
 
-            var close = ScavengerUiTheme.Button(panel.transform, "ĐÓNG  •  ESC", new Vector2(220f, 46f),
+            var close = ScavengerUiTheme.Button(panel.transform, "CLOSE  •  ESC", new Vector2(220f, 46f),
                 ScavengerUiTheme.PanelRaised, ScavengerUiTheme.Text, CloseSelection, 17);
             var closeRect = close.GetComponent<RectTransform>();
             closeRect.anchorMin = closeRect.anchorMax = new Vector2(1f, 0f);
@@ -221,11 +221,11 @@ namespace DungeonCleaner.UI
 
             string priceText;
             Color priceColor;
-            if (recruited) { priceText = "✔ ĐÃ CHIÊU MỘ"; priceColor = ScavengerUiTheme.Accent; }
-            else if (prefab == null) { priceText = "THIẾU PREFAB"; priceColor = ScavengerUiTheme.Danger; }
-            else if (free) { priceText = "MIỄN PHÍ"; priceColor = ScavengerUiTheme.Gold; }
-            else if (wallet < price) { priceText = $"THIẾU TINH THỂ (CẦN {price})"; priceColor = ScavengerUiTheme.Danger; }
-            else { priceText = $"CHIÊU MỘ  •  {price} TINH THỂ"; priceColor = ScavengerUiTheme.Gold; }
+            if (recruited) { priceText = "✔ RECRUITED"; priceColor = ScavengerUiTheme.Accent; }
+            else if (prefab == null) { priceText = "MISSING PREFAB"; priceColor = ScavengerUiTheme.Danger; }
+            else if (free) { priceText = "FREE"; priceColor = ScavengerUiTheme.Gold; }
+            else if (wallet < price) { priceText = $"NEED {price} CRYSTALS"; priceColor = ScavengerUiTheme.Danger; }
+            else { priceText = $"RECRUIT  •  {price} CRYSTALS"; priceColor = ScavengerUiTheme.Gold; }
 
             var pricePill = ScavengerUiTheme.Panel(card.transform, "Price", new Vector2(290f, 46f),
                 recruited ? new Color(0.08f, 0.12f, 0.12f, 1f) : new Color(0.05f, 0.09f, 0.11f, 1f),

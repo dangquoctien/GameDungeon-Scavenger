@@ -13,7 +13,7 @@ namespace DungeonCleaner.UI
         public Button button;
 
         private PlayerStats player;
-        private RoomInteractable nearest;
+        private UnityEngine.Object nearest;
 
         private void Start()
         {
@@ -36,31 +36,58 @@ namespace DungeonCleaner.UI
 
             if (!SettingsOverlay.IsOpen && GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Playing)
             {
-                var activeList = RoomInteractable.Active;
-                for (int i = 0; i < activeList.Count; i++)
+                // LV3 (DarkCathedral_Catacombs) builds DungeonRoom at runtime instead of
+                // RoomInteractable scene objects, so Active is empty and the UI panel
+                // would stay hidden. Fall back to the room list and pick the nearest.
+                if (RoomInteractable.Active.Count > 0)
                 {
-                    var item = activeList[i];
-                    if (item == null) continue;
-
-                    float d = Vector2.Distance(player.transform.position, item.transform.position);
-                    if (d <= item.interactionRadius && d < best)
+                    foreach (var item in RoomInteractable.Active)
                     {
-                        nearest = item;
-                        best = d;
+                        if (item == null) continue;
+
+                        float d = Vector2.Distance(player.transform.position, item.transform.position);
+                        if (d <= item.interactionRadius && d < best)
+                        {
+                            nearest = item;
+                            best = d;
+                        }
+                    }
+                }
+                else
+                {
+                    // LV3 builds DungeonRoom at runtime; fallback: nearest room (no
+                    // RoomInteractable instances in the scene), uses a generous pickup
+                    // distance so room context shows even without an interact object.
+                    float fallbackRadius = 12f;
+                    foreach (var room in DungeonRoom.ActiveRooms)
+                    {
+                        if (room == null) continue;
+
+                        float d = Vector2.Distance(player.transform.position, room.transform.position);
+                        if (d <= fallbackRadius && d < best)
+                        {
+                            nearest = room;
+                            best = d;
+                        }
                     }
                 }
             }
 
-            if (panel != null)
+            // Chỉ hiện panel và cho phép tương tác khi tìm thấy RoomInteractable (rương, trạm hồi phục, shop...)
+            if (nearest is not RoomInteractable interactable)
             {
-                panel.SetActive(nearest != null);
+                if (panel != null) panel.SetActive(false);
+                return;
             }
 
-            if (nearest == null) return;
+            if (panel != null)
+            {
+                panel.SetActive(true);
+            }
 
             if (prompt != null)
             {
-                prompt.text = nearest.Prompt(player);
+                prompt.text = interactable.Prompt(player);
             }
 
             if (Input.GetKeyDown(KeyCode.F))
@@ -71,9 +98,17 @@ namespace DungeonCleaner.UI
 
         public void Interact()
         {
-            if (nearest != null && player != null)
+            if (nearest is RoomInteractable interactable)
             {
-                nearest.TryInteract(player);
+                interactable.TryInteract(player);
+                return;
+            }
+
+            // LV3 builds DungeonRoom as the room context; interact via the player on F.
+            // (RoomInteractionUI already handles F in Update.)
+            if (nearest != null)
+            {
+                Debug.Log("[RoomInteractionUI] Room context is DungeonRoom at LV3; Interact handled by F key.");
             }
         }
     }

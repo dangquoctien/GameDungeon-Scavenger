@@ -20,9 +20,9 @@ namespace DungeonCleaner.Dungeon
         {
             switch (route)
             {
-                case DungeonRouteType.Shop: return "F • Nhánh THƯƠNG NHÂN — mua vật phẩm bằng xu";
-                case DungeonRouteType.Treasure: return "F • Nhánh KHO BÁU — nhận 20 xu";
-                default: return "F • Nhánh THỬ THÁCH — phục kích 2 quái, thưởng 18 xu";
+                case DungeonRouteType.Shop: return "F • MERCHANT Route — buy supplies with coins";
+                case DungeonRouteType.Treasure: return "F • TREASURE Route — claim 20 coins";
+                default: return "F • CHALLENGE Route — 2-enemy ambush, +18 coins";
             }
         }
 

@@ -393,14 +393,14 @@ namespace DungeonCleaner.Dungeon
             {
                 case DungeonRouteType.Shop:
                     SpawnMidFloorShop();
-                    FloatingText.Create(transform.position + Vector3.up, "ĐÃ MỞ NHÁNH THƯƠNG NHÂN", Color.cyan);
+                    FloatingText.Create(transform.position + Vector3.up, "MERCHANT ROUTE UNLOCKED", Color.cyan);
                     break;
                 case DungeonRouteType.Treasure:
                     player.AddCoins(20);
-                    FloatingText.Create(transform.position + Vector3.up, "NHÁNH KHO BÁU • +20 XU", Color.yellow);
+                    FloatingText.Create(transform.position + Vector3.up, "TREASURE ROUTE • +20 COINS", Color.yellow);
                     break;
                 case DungeonRouteType.Challenge:
-                    FloatingText.Create(transform.position + Vector3.up, "NHÁNH THỬ THÁCH • HẠ QUÁI ĐỂ NHẬN THƯỞNG", Color.red);
+                    FloatingText.Create(transform.position + Vector3.up, "CHALLENGE ROUTE • DEFEAT ENEMIES FOR REWARD", Color.red);
                     break;
             }
             return true;
@@ -496,7 +496,7 @@ namespace DungeonCleaner.Dungeon
                 player.RestoreEnergy(20f);
             }
 
-            Combat.FloatingText.Create(transform.position, "HẾT PHỤC KÍCH: +18 XU, +20 NĂNG LƯỢNG", Color.green, 0.9f);
+            Combat.FloatingText.Create(transform.position, "AMBUSH CLEARED: +18 COINS, +20 ENERGY", Color.green, 0.9f);
         }
 
         public void RegisterMinion(EnemyBase enemy)

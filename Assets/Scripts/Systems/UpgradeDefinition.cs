@@ -27,75 +27,75 @@ namespace DungeonCleaner.Systems
 
         public static UpgradeOption[] AllUpgrades =
         {
-            Make("heart", "Bộ sơ cứu", "Bảo hiểm thực tập sinh", "+2 máu tối đa, hồi 2 máu", 0, p =>
+            Make("heart", "First-Aid Kit", "Intern Insurance", "+2 Max HP, heal 2 HP", 0, p =>
             {
                 p.maxHealth += 2;
                 p.Heal(2);
             }),
-            Make("shield", "Giáp CMS", "Gia cố lớp bảo vệ", "+2 giáp tối đa, hồi 2 giáp", 1, p =>
+            Make("shield", "CMS Armor", "Reinforced plating", "+2 Max Armor, restore 2 Armor", 1, p =>
             {
                 p.maxShield += 2;
                 p.RestoreShield(2);
             }),
-            Make("battery", "Pin dự phòng", "Năng lượng cho ca đêm", "+40 năng lượng tối đa và hiện tại", 2, p =>
+            Make("battery", "Backup Battery", "Night-shift power", "+40 Max & current Energy", 2, p =>
             {
                 p.maxEnergy += 40;
                 p.RestoreEnergy(40);
             }),
-            Make("damage", "Lưỡi tẩy rửa", "Nâng cấp công cụ lao động", "+15% sát thương vũ khí và kỹ năng", 3, p =>
+            Make("damage", "Scrubber Blade", "Tool reinforcement", "+15% Weapon & Skill damage", 3, p =>
             {
                 p.damageMultiplier *= 1.15f;
             }),
-            Make("attack", "Tăng hiệu suất", "Tăng tốc dây chuyền", "+15% tốc độ đánh", 4, p =>
+            Make("attack", "Overclocked Shift", "Faster assembly", "+15% Attack speed", 4, p =>
             {
                 p.attackSpeedMultiplier *= 1.15f;
             }),
-            Make("speed", "Giày tăng tốc", "Chạy trước thời hạn", "+8% tốc độ di chuyển", 5, p =>
+            Make("speed", "Turbo Boots", "Beat the deadline", "+8% Move speed", 5, p =>
             {
                 p.speedMultiplier *= 1.08f;
             }),
-            Make("cooldown", "Đồng hồ ca đêm", "Thêm một nhịp nghỉ", "Giảm 15% hồi kỹ năng và lướt", 6, p =>
+            Make("cooldown", "Night-Shift Watch", "Extra breather", "-15% Skill & Dash cooldown", 6, p =>
             {
                 p.dashCooldown *= 0.85f;
                 var s = p.GetComponent<CharacterSkill>();
                 if (s != null) s.skillCooldown *= 0.85f;
             }),
-            Make("crit", "Điểm yếu hệ thống", "Tối ưu đường tấn công", "+8 điểm % tỉ lệ chí mạng", 7, p =>
+            Make("crit", "System Exploit", "Precision targeting", "+8% Critical chance", 7, p =>
             {
                 p.critChance = Mathf.Min(0.6f, p.critChance + 0.08f);
             }),
-            Make("magnet", "Nam châm thu gom", "Thu hồi vật tư", "+50% bán kính hút vật phẩm", 8, p =>
+            Make("magnet", "Salvage Magnet", "Supply recovery", "+50% Pickup radius", 8, p =>
             {
                 p.vacuumRadius *= 1.5f;
             }),
 
             // Nâng cấp riêng cho Thợ Mỏ: không có sát thương, chỉ sinh tồn và kỹ năng.
-            MakeMiner("miner_stamina", "Đôi ủng leo dốc", "Sức bền cho ca đêm", "+1.5 giây chạy liên tục", 5, p =>
+            MakeMiner("miner_stamina", "Climbing Boots", "Endurance gear", "+1.5s continuous sprint", 5, p =>
             {
                 var m = p.GetComponent<ScavengerMining>();
                 if (m != null) m.bonusStamina += 1.5f;
             }),
-            MakeMiner("miner_heal", "Bình thuốc tăng lực", "Hồi máu cho đồng đội", "+1.5 máu mỗi lần hồi", 0, p =>
+            MakeMiner("miner_heal", "Stimulant Flask", "Ally recovery", "+1.5 HP per heal", 0, p =>
             {
                 var s = p.GetComponent<ScavengerSkills>();
                 if (s != null) s.healAmount += 1.5f;
             }),
-            MakeMiner("miner_tether", "Móc kéo chắc", "Cứu đồng đội nhanh hơn", "-15% hồi dây kéo", 6, p =>
+            MakeMiner("miner_tether", "Heavy Grappling Hook", "Faster ally rescue", "-15% Tether cooldown", 6, p =>
             {
                 var s = p.GetComponent<ScavengerSkills>();
                 if (s != null) s.tetherCooldown *= 0.85f;
             }),
-            MakeMiner("miner_buff", "Giày phản lực", "Buff chạy lâu hơn", "+1.5 giây buff tốc chạy", 5, p =>
+            MakeMiner("miner_buff", "Jet Boots", "Longer speed buff", "+1.5s Speed Buff duration", 5, p =>
             {
                 var s = p.GetComponent<ScavengerSkills>();
                 if (s != null) s.buffDuration += 1.5f;
             }),
-            MakeMiner("miner_quiet", "Tai nghe chống ồn", "Giảm tiếng bước chân", "-20% ồn khi chạy", 8, p =>
+            MakeMiner("miner_quiet", "Noise-Canceling Gear", "Quieter footsteps", "-20% Noise while sprinting", 8, p =>
             {
                 var m = p.GetComponent<ScavengerMining>();
                 if (m != null) m.runNoisePerSecond *= 0.8f;
             }),
-            MakeMiner("miner_pick", "Cuốc sắc", "Đào nhanh hơn", "-15% thời gian giữa hai nhát", 7, p =>
+            MakeMiner("miner_pick", "Tempered Pickaxe", "Faster mining", "-15% time between swings", 7, p =>
             {
                 var m = p.GetComponent<ScavengerMining>();
                 if (m != null) m.holdHitInterval *= 0.85f;

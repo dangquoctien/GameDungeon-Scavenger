@@ -105,7 +105,7 @@ namespace DungeonCleaner.Dungeon
 
             // 6. Signboard Banner
             CreateStagingLabel(floorOneStagingRoot.transform, center + new Vector3(0f, 4.1f, 0f),
-                "TRẠM CHUẨN BỊ CA LÀM VIỆC - TẦNG 1\nHÃY CHỌN ĐỒNG ĐỘI & VŨ KHÍ TRƯỚC KHI VÀO CHIẾN ĐẤU");
+                "SHIFT STAGING ROOM - FLOOR 1\nRECRUIT A KOL ALLY & PREPARE BEFORE ENTERING COMBAT");
 
             // 7. Teleport Player to the center of the staging room
             player.transform.position = center + new Vector3(-2f, 0f, 0f);

@@ -226,7 +226,7 @@ namespace DungeonCleaner.Systems
             DungeonStagingRoom.SpawnFirstChest(generatedRoot.transform, stagingCenter + new Vector3(2.5f, 2f, 0f), rooms[0]);
             DungeonStagingRoom.SpawnPreparationGear(generatedRoot.transform, stagingCenter);
             DungeonStagingRoom.CreateStagingLabel(generatedRoot.transform, stagingCenter + new Vector3(0f, 4.2f, 0f),
-                "TRẠM CHUẨN BỊ CA LÀM VIỆC - TẦNG 2\nHÃY CHỌN ĐỒNG ĐỘI & VŨ KHÍ TRƯỚC KHI VÀO CHIẾN ĐẤU");
+                "SHIFT STAGING ROOM - FLOOR 2\nRECRUIT A KOL ALLY & PREPARE BEFORE ENTERING COMBAT");
 
             // Teleport player to Staging Room
             var player = PlayerStats.Instance;
@@ -262,6 +262,8 @@ namespace DungeonCleaner.Systems
 
         public static bool CanEnter(DungeonRoom room)
         {
+            if (GameManager.Instance != null && GameManager.Instance.currentFloor >= 3)
+                return FloorThreeMapGenerator.CanEnter(room);
             if (!generated || room == null || room.roomIndex < 0 || room.roomIndex >= CellCount) return false;
             int index = room.roomIndex;
             if (index == 0) return true;
@@ -273,6 +275,11 @@ namespace DungeonCleaner.Systems
 
         public static void NotifyRoomCleared(DungeonRoom room)
         {
+            if (GameManager.Instance != null && GameManager.Instance.currentFloor >= 3)
+            {
+                FloorThreeMapGenerator.NotifyRoomCleared(room);
+                return;
+            }
             if (!generated || room == null || room.roomIndex < 0 || room.roomIndex >= CellCount) return;
             int index = room.roomIndex;
             if (cleared[index]) return;

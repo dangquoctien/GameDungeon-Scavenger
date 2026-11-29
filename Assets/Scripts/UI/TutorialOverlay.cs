@@ -51,8 +51,8 @@ namespace DungeonCleaner.UI
             body.raycastTarget = false;
             bool lobby = SceneManager.GetActiveScene().name == "Lobby";
             body.text = lobby
-                ? "SẢNH LAO CÔNG — TẬP ĐOÀN KAM (CƠ SỞ NGẦM)\nWASD di chuyển  •  F chọn nhân vật / vũ khí / cổng  •  Esc cài đặt\nBạn là Cleaner #404. Hãy trang bị vũ khí và bước vào cổng dịch chuyển để nhận ca làm việc. Space để đóng."
-                : "CA LÀM VIỆC CHIẾN TRƯỜNG: VỪA SINH TỒN VỪA DỌN DẸP\nWASD di chuyển  •  Chuột ngắm  •  Click/J bắn/chém  •  Space lướt né đòn\nE dùng kỹ năng  •  Q đổi vũ khí  •  F tương tác rương/trạm  •  Esc tạm dừng\nDọn sạch 8 phòng quái & rác sinh học (tăng KPI), sau đó đánh sập CMS CORE! Space để đóng.";
+                ? "WORKER LOBBY — KAM CORP (UNDERGROUND BASE)\nWASD move  •  F select role / gear / portal  •  Esc settings\nYou are Cleaner #404. Upgrade your gear and step into the portal to start your shift. Space to close."
+                : "COMBAT SHIFT: SURVIVE & SCAVENGE\nWASD move  •  Shift sneak  •  J mine crystals  •  Space dash\n1/2/3 Scavenger skills  •  V switch target  •  Tab control KOL  •  F interact\nClear 8 rooms & collect crystals, then bring down CMS CORE! Space to close.";
         }
 
         void Update()

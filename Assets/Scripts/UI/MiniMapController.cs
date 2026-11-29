@@ -44,7 +44,7 @@ namespace DungeonCleaner.UI
 
         static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (scene.name != "Game" && scene.name != "Floor2_AncientMaze") return;
+            if (scene.name != "Game" && scene.name != "Floor2_AncientMaze" && scene.name != "DarkCathedral_Catacombs") return;
             EnsureMiniMapActive();
         }
 

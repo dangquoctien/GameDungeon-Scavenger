@@ -98,7 +98,7 @@ namespace DungeonCleaner.UI
                 new Vector2(50f, 50f), ScavengerUiTheme.Gold);
             ScavengerUiTheme.Place(icon, new Vector2(-146f, 0f), new Vector2(50f, 50f));
 
-            staminaTitle = ScavengerUiTheme.Label(staminaGroup, "Title", "SỨC BỀN", 17,
+            staminaTitle = ScavengerUiTheme.Label(staminaGroup, "Title", "STAMINA", 17,
                 ScavengerUiTheme.Accent, TextAnchor.MiddleLeft, FontStyle.Bold);
             var titleRect = staminaTitle.rectTransform;
             titleRect.anchorMin = titleRect.anchorMax = new Vector2(0f, 1f);
@@ -122,7 +122,7 @@ namespace DungeonCleaner.UI
             barRect.anchoredPosition = new Vector2(76f, -42f);
             barRect.sizeDelta = new Vector2(256f, 18f);
 
-            staminaHint = ScavengerUiTheme.Label(staminaGroup, "Hint", "SHIFT • ĐI LÉN", 12,
+            staminaHint = ScavengerUiTheme.Label(staminaGroup, "Hint", "SHIFT • SNEAK", 12,
                 ScavengerUiTheme.Muted, TextAnchor.MiddleLeft);
             var hintRect = staminaHint.rectTransform;
             hintRect.anchorMin = hintRect.anchorMax = new Vector2(0f, 0f);
@@ -144,7 +144,7 @@ namespace DungeonCleaner.UI
                 new Vector2(22f, 22f), ScavengerUiTheme.Blue);
             ScavengerUiTheme.Place(gem, new Vector2(-72f, 0f), new Vector2(22f, 22f));
 
-            crystalText = ScavengerUiTheme.Label(crystalCard.transform, "Crystals", "TINH THỂ  0", 15,
+            crystalText = ScavengerUiTheme.Label(crystalCard.transform, "Crystals", "CRYSTALS  0", 15,
                 ScavengerUiTheme.Text, TextAnchor.MiddleLeft, FontStyle.Bold);
             var textRect = crystalText.rectTransform;
             textRect.anchorMin = textRect.anchorMax = new Vector2(0f, 0.5f);
@@ -161,7 +161,7 @@ namespace DungeonCleaner.UI
             noiseGroup.anchorMin = noiseGroup.anchorMax = new Vector2(0.5f, 0.5f);
             noiseGroup.pivot = new Vector2(0.5f, 0f);
 
-            noiseLabel = ScavengerUiTheme.Label(noiseGroup, "Title", "ỒN", 14,
+            noiseLabel = ScavengerUiTheme.Label(noiseGroup, "Title", "NOISE", 14,
                 ScavengerUiTheme.Muted, TextAnchor.MiddleCenter, FontStyle.Bold);
             var titleRect = noiseLabel.rectTransform;
             titleRect.anchorMin = titleRect.anchorMax = new Vector2(0.5f, 1f);
@@ -296,8 +296,8 @@ namespace DungeonCleaner.UI
                 float blink = Mathf.PingPong(Time.unscaledTime * 4f, 1f);
                 staminaFill.color = Color.Lerp(ScavengerUiTheme.Danger, ScavengerUiTheme.Gold, blink);
                 staminaTitle.color = Color.Lerp(ScavengerUiTheme.Danger, ScavengerUiTheme.Gold, blink);
-                staminaTitle.text = "THỞ DỐC";
-                staminaHint.text = "ĐỨNG YÊN ĐỂ HỒI SỨC";
+                staminaTitle.text = "EXHAUSTED";
+                staminaHint.text = "STAND STILL TO RECOVER";
                 staminaHint.color = Color.Lerp(ScavengerUiTheme.Danger, ScavengerUiTheme.Muted, blink);
             }
             else
@@ -306,8 +306,8 @@ namespace DungeonCleaner.UI
                     ? new Color(1f, 0.62f, 0.26f, 1f)
                     : ScavengerUiTheme.Accent;
                 staminaTitle.color = ScavengerUiTheme.Accent;
-                staminaTitle.text = "SỨC BỀN";
-                staminaHint.text = "SHIFT • ĐI LÉN   •   CHẠY TỐN SỨC";
+                staminaTitle.text = "STAMINA";
+                staminaHint.text = "SHIFT • SNEAK   •   SPRINT COSTS STAMINA";
                 staminaHint.color = ScavengerUiTheme.Muted;
             }
 
@@ -321,7 +321,7 @@ namespace DungeonCleaner.UI
             if (crystalText == null) return;
             var main = PlayerStats.Instance;
             int crystals = main != null ? main.coins : RunSession.CrystalBank;
-            crystalText.text = $"TINH THỂ  {crystals}";
+            crystalText.text = $"CRYSTALS  {crystals}";
             if (crystalCard != null)
                 crystalCard.color = crystals > 0 ? ScavengerUiTheme.Border : ScavengerUiTheme.BorderSoft;
         }

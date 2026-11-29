@@ -12,6 +12,11 @@ namespace DungeonCleaner.Dungeon
         const int Size = 48;
         const float PixelsPerUnit = 32f;
 
+        /// <summary>Art pixel vẽ sẵn nằm trong Resources/Art/Ore (sinh bằng Tools/ore_art_gen.mjs).</summary>
+        const string ResourceFolder = "Art/Ore/";
+        const int OreVariants = 3;
+        const int RubbleVariants = 2;
+
         struct Palette
         {
             public Color Rock, RockLight, RockDark, RockEdge;
@@ -68,6 +73,37 @@ namespace DungeonCleaner.Dungeon
             string key = $"ore_{tier}_{variant}_{cracked}";
             if (cache.TryGetValue(key, out var cached) && cached != null) return cached;
 
+            string file = $"ore_{TierName(tier)}_{Mathf.Abs(variant) % OreVariants}" + (cracked ? "_cracked" : string.Empty);
+            var painted = Load(file);
+            if (painted != null)
+            {
+                cache[key] = painted;
+                return painted;
+            }
+
+            var built = BuildProcedural(tier, variant, cracked);
+            cache[key] = built;
+            return built;
+        }
+
+        static string TierName(CrystalTier tier)
+        {
+            switch (tier)
+            {
+                case CrystalTier.Red: return "red";
+                case CrystalTier.Gold: return "gold";
+                default: return "blue";
+            }
+        }
+
+        static Sprite Load(string file)
+        {
+            return Resources.Load<Sprite>(ResourceFolder + file);
+        }
+
+        static Sprite BuildProcedural(CrystalTier tier, int variant, bool cracked)
+        {
+            string key = $"ore_{tier}_{variant}_{cracked}";
             var palette = PaletteFor(tier);
             var texture = NewTexture();
             var random = new System.Random(variant * 977 + (int)tier * 131 + 17);
@@ -104,7 +140,6 @@ namespace DungeonCleaner.Dungeon
             var sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), new Vector2(0.5f, 0.42f),
                 PixelsPerUnit, 0, SpriteMeshType.FullRect);
             sprite.name = key;
-            cache[key] = sprite;
             return sprite;
         }
 
@@ -113,6 +148,22 @@ namespace DungeonCleaner.Dungeon
             string key = $"rubble_{tier}_{variant}";
             if (cache.TryGetValue(key, out var cached) && cached != null) return cached;
 
+            string file = $"rubble_{TierName(tier)}_{Mathf.Abs(variant) % RubbleVariants}";
+            var painted = Load(file);
+            if (painted != null)
+            {
+                cache[key] = painted;
+                return painted;
+            }
+
+            var built = BuildProceduralRubble(tier, variant);
+            cache[key] = built;
+            return built;
+        }
+
+        static Sprite BuildProceduralRubble(CrystalTier tier, int variant)
+        {
+            string key = $"rubble_{tier}_{variant}";
             var palette = PaletteFor(tier);
             var texture = NewTexture();
             var random = new System.Random(variant * 613 + (int)tier * 71 + 5);
@@ -127,7 +178,6 @@ namespace DungeonCleaner.Dungeon
             var sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), new Vector2(0.5f, 0.35f),
                 PixelsPerUnit, 0, SpriteMeshType.FullRect);
             sprite.name = key;
-            cache[key] = sprite;
             return sprite;
         }
 
@@ -159,7 +209,7 @@ namespace DungeonCleaner.Dungeon
                 }
             texture.Apply();
 
-            var sprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 32f);
+            var sprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 48f);
             sprite.name = key;
             cache[key] = sprite;
             return sprite;

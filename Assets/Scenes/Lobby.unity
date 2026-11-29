@@ -5049,7 +5049,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "D\u1ECDn s\u1EA1ch t\u1EEBng \u0111\u1EE3t \u0111\u1EC3 m\u1EDF c\u1EEDa sang ph\u1EA3i.\nSau m\u1ED7i ph\xF2ng: h\u1ED3i 40 n\u0103ng l\u01B0\u1EE3ng, h\u1ED3i 1 m\xE1u khi c\xF2n \xEDt m\xE1u,\nv\xE0 ch\u1ECDn 1 trong 3 n\xE2ng c\u1EA5p. M\u1ED7i lo\u1EA1i c\u1ED9ng d\u1ED3n t\u1ED1i \u0111a 3 l\u1EA7n.\nGi\xE1p t\u1EF1 h\u1ED3i sau 4 gi\xE2y kh\xF4ng nh\u1EADn s\xE1t th\u01B0\u01A1ng.\nV\xF2ng \u0111\u1ECF b\xE1o v\u1ECB tr\xED qu\xE1i s\u1EAFp xu\u1EA5t hi\u1EC7n. N\xE9 \u0111\u01B0\u1EDDng c\u1EA3nh b\xE1o laser!"
+  m_Text: "Clear enemy waves to unlock the next room.\nAfter each room: restore 40 Energy, heal 1 HP if low,\nand pick 1 of 3 upgrades (stacks up to 3x each).\nArmor regenerates after 4s without taking damage.\nRed circles mark incoming spawns. Dodge laser warnings!"
 --- !u!222 &654773013
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7143,7 +7143,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "WASD di chuy\u1EC3n \u2022 Space l\u01B0\u1EDBt\nTrong tr\u1EADn: Chu\u1ED9t / J b\u1EAFn \u2022 Q \u0111\u1ED5i v\u0169 kh\xED \u2022 E k\u1EF9 n\u0103ng"
+  m_Text: "WASD move • Space dash • Shift sneak\nIn combat: J mine • 1/2/3 skills • Tab control KOL"
 --- !u!222 &997227673
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8599,7 +8599,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Ch\u1ECDn \u0111\u1ED3ng \u0111\u1ED9i \u2022 Chu\u1EA9n b\u1ECB c\xF4ng c\u1EE5 \u2022 V\xE0o ca l\xE0m"
+  m_Text: "Select Role • Prepare Gear • Start Shift"
 --- !u!222 &1130557361
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9812,7 +9812,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "T\u01AF\u01A0NG T\xC1C / F"
+  m_Text: "INTERACT / F"
 --- !u!222 &1410459926
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11068,7 +11068,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u0110\xD3NG"
+  m_Text: "CLOSE"
 --- !u!222 &1587563846
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11464,7 +11464,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "B\u1EAET \u0110\u1EA6U CA L\xC0M  \u2192"
+  m_Text: "START SHIFT  ->"
 --- !u!222 &1636464973
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11672,7 +11672,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "S\u1ED4 TAY CA L\xC0M"
+  m_Text: "SHIFT HANDBOOK"
 --- !u!222 &1661654318
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14372,7 +14372,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "CLEANER #404  /  PH\xD2NG NGH\u1EC8"
+  m_Text: "CLEANER #404  /  BREAK ROOM"
 --- !u!222 &2077147035
 CanvasRenderer:
   m_ObjectHideFlags: 0

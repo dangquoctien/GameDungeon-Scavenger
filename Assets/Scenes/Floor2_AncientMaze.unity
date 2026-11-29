@@ -2942,7 +2942,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "CH\u01A0I L\u1EA0I"
+  m_Text: "RETRY"
 --- !u!222 &158987611
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5678,7 +5678,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "N\xC2NG C\u1EA4P THI\u1EBET B\u1ECA"
+  m_Text: "GEAR UPGRADE"
 --- !u!222 &266148390
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7420,7 +7420,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "[2] CH\u1ECCN"
+  m_Text: "[2] SELECT"
 --- !u!222 &373128719
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10540,7 +10540,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "V\u1EC1 s\u1EA3nh"
+  m_Text: "Lobby"
 --- !u!222 &578140675
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12568,7 +12568,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "V\u1EC0 S\u1EA2NH"
+  m_Text: "LOBBY"
 --- !u!222 &702472452
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -17444,7 +17444,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "T\u01AF\u01A0NG T\xC1C / F"
+  m_Text: "INTERACT / F"
 --- !u!222 &1011112525
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21961,7 +21961,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "TI\u1EBEP T\u1EE4C"
+  m_Text: "RESUME"
 --- !u!222 &1226770945
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -27212,7 +27212,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "[3] CH\u1ECCN"
+  m_Text: "[3] SELECT"
 --- !u!222 &1469437119
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -29725,7 +29725,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "[1] CH\u1ECCN"
+  m_Text: "[1] SELECT"
 --- !u!222 &1587140213
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -32618,7 +32618,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "V\xF2ng v\xE0ng: s\u1EAFp ph\xF3ng \u0111i\u1EC7n  \u2022  B\u1EAFn th\xF9ng \u0111\u1ECF \u0111\u1EC3 k\xEDch n\u1ED5"
+  m_Text: "Yellow ring: electric shock incoming  •  Red barrels explode"
 --- !u!222 &1766503042
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -32729,7 +32729,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Ch\u1ECDn 1 trong 3 \u2022 Hi\u1EC7u l\u1EF1c \u0111\u1EBFn h\u1EBFt l\u01B0\u1EE3t ch\u01A1i \u2022 Ph\xEDm 1 / 2 / 3 ho\u1EB7c ch\u1EA1m th\u1EBB"
+  m_Text: "Pick 1 of 3 • Lasts for this run • Press 1 / 2 / 3 or tap a card"
 --- !u!222 &1771841809
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -34831,7 +34831,7 @@ GameObject:
   - component: {fileID: 1859683100}
   - component: {fileID: 1859683099}
   m_Layer: 0
-  m_Name: "Label_TR\u1EA0M CHU\u1EA8N B\u1ECA CA L\xC0M VI\u1EC6C - T\u1EA6NG 2"
+  m_Name: "Label_STAGING ROOM - FLOOR 2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34860,7 +34860,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1859683097}
-  m_Text: "TR\u1EA0M CHU\u1EA8N B\u1ECA CA L\xC0M VI\u1EC6C - T\u1EA6NG 2\nH\xC3Y CH\u1ECCN \u0110\u1ED2NG \u0110\u1ED8I & V\u0168 KH\xCD TR\u01AF\u1EDAC KHI V\xC0O CHI\u1EBEN \u0110\u1EA4U"
+  m_Text: "SHIFT STAGING ROOM - FLOOR 2\nRECRUIT A KOL ALLY & PREPARE BEFORE ENTERING COMBAT"
   m_OffsetZ: 0
   m_CharacterSize: 0.05
   m_LineSpacing: 1
@@ -36624,7 +36624,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "V\u1EC1 s\u1EA3nh"
+  m_Text: "Lobby"
 --- !u!222 &1966714600
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -38436,7 +38436,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "CH\u01A0I L\u1EA0I"
+  m_Text: "RETRY"
 --- !u!222 &2106693765
 CanvasRenderer:
   m_ObjectHideFlags: 0

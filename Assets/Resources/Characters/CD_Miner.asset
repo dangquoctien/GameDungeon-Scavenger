@@ -16,8 +16,8 @@ MonoBehaviour:
   archetype: 3
   skillCooldown: 10
   criticalChance: 0.05
-  displayName: "Th\u1EE3 M\u1ECF"
-  description: "Nh\xE2n v\u1EADt ch\xEDnh c\u1EE7a DungeonCorp: \u0111\u1ED9i m\u0169 \u0111\xE8n, \u0111\xE0o tinh th\u1EC3 v\xE0 gi\u1EEF im l\u1EB7ng \u0111\u1EC3 s\u1ED1ng s\xF3t."
+  displayName: "Miner"
+  description: "Main worker of DungeonCorp: wears a headlamp, mines crystals, and stays silent to survive."
   maxHealth: 6
   maxShield: 5
   maxEnergy: 180

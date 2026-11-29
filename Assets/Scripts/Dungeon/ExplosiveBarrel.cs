@@ -47,7 +47,7 @@ namespace DungeonCleaner.Dungeon
 
         private IEnumerator Detonate()
         {
-            FloatingText.Create(transform.position + Vector3.up * 0.65f, "THÙNG SẮP NỔ!", Color.yellow);
+            FloatingText.Create(transform.position + Vector3.up * 0.65f, "EXPLOSIVE!", Color.yellow);
             SoundManager.Instance?.PlaySound(SoundType.TerminalBeep);
 
             float t = 0f;

@@ -52,13 +52,13 @@ namespace DungeonCleaner.UI
 
             var panel = MakePanel();
             panel.transform.SetParent(transform, false);
-            MakeLabel(panel.transform, "CÀI ĐẶT", new Vector2(0f, 110f), 32);
+            MakeLabel(panel.transform, "SETTINGS", new Vector2(0f, 110f), 32);
             sfxSlider = MakeSlider(panel.transform, "SFX", new Vector2(0f, 30f), SoundManager.EnsureExists().sfxVolume);
-            musicSlider = MakeSlider(panel.transform, "NHẠC", new Vector2(0f, -30f), SoundManager.Instance.musicVolume);
+            musicSlider = MakeSlider(panel.transform, "MUSIC", new Vector2(0f, -30f), SoundManager.Instance.musicVolume);
             sfxSlider.onValueChanged.AddListener(v => SoundManager.Instance.SetSfxVolume(v));
             musicSlider.onValueChanged.AddListener(v => SoundManager.Instance.SetMusicVolume(v));
 
-            var close = MakeButton(panel.transform, "ĐÓNG  (Esc)", new Vector2(0f, -110f), new Color(0.15f, 0.32f, 0.38f));
+            var close = MakeButton(panel.transform, "CLOSE  (Esc)", new Vector2(0f, -110f), new Color(0.15f, 0.32f, 0.38f));
             close.onClick.AddListener(Close);
         }
 

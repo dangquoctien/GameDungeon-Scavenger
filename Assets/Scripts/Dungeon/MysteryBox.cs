@@ -18,9 +18,9 @@ namespace DungeonCleaner.Dungeon
 
         public override string Prompt(PlayerStats p)
         {
-            if (Opened) return "Hộp đã mở";
-            if (room != null && !room.isCleared) return "Dọn sạch phòng để mở hộp bí ẩn";
-            return "F • Hộp bí ẩn miễn phí — có thể gọi 2 quái";
+            if (Opened) return "Box already opened";
+            if (room != null && !room.isCleared) return "Clear the room to open Mystery Box";
+            return "F • Free Mystery Box — may trigger 2-enemy ambush";
         }
 
         public override bool TryInteract(PlayerStats p)
@@ -44,11 +44,11 @@ namespace DungeonCleaner.Dungeon
                 case 0:
                     p.Heal(2);
                     p.RestoreEnergy(30);
-                    message = "TIẾP TẾ: +2 MÁU, +30 NĂNG LƯỢNG";
+                    message = "SUPPLIES: +2 HP, +30 ENERGY";
                     break;
                 case 1:
                     p.AddCoins(12);
-                    message = "KHO BÁU: +12 XU";
+                    message = "TREASURE: +12 COINS";
                     break;
                 case 2:
                     if (rewards != null && rewards.Length > 0)
@@ -60,11 +60,11 @@ namespace DungeonCleaner.Dungeon
                         {
                             existing.damage *= 1.1f;
                             existing.chargedDamage *= 1.1f;
-                            message = "CẢI TIẾN +10% SÁT THƯƠNG: " + weapon.data.weaponName;
+                            message = "UPGRADED +10% DMG: " + weapon.data.weaponName;
                         }
                         else
                         {
-                            message = "VŨ KHÍ MỚI: " + weapon.data.weaponName;
+                            message = "NEW WEAPON: " + weapon.data.weaponName;
                         }
                         inventory.EquipWeapon(weapon);
                     }
@@ -75,7 +75,7 @@ namespace DungeonCleaner.Dungeon
                     }
                     break;
                 default:
-                    message = "PHỤC KÍCH! Hạ 2 quái để nhận thưởng";
+                    message = "AMBUSH! Defeat 2 enemies for reward";
                     break;
             }
 

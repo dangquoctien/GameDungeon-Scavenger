@@ -63,12 +63,22 @@ namespace DungeonCleaner.Systems
                 player = FindAnyObjectByType<PlayerStats>();
             }
             currentFloor = RunSession.CurrentFloor;
-            RunSession.ApplyCharacterUpgrades(player, RunSession.Character);
+            var mainDef = player != null ? player.GetComponent<CharacterLoadout>()?.character : null;
+            RunSession.ApplyCharacterUpgrades(player, mainDef != null ? mainDef : RunSession.Character);
 
             var sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             bool isFloor2BakedScene = sceneName == "Floor2_AncientMaze";
+            bool isFloor3Scene = sceneName == "DarkCathedral_Catacombs";
 
-            if (currentFloor >= 2 && !isFloor2BakedScene)
+            // Tầng 3 - Hầm Độc Điện: dựng 12 phòng hai nhánh bằng code, không cần bake.
+            // currentFloor đánh dấu từ PlayerPrefs chia sẻ, sceneName xác nhận đúng tầng hiện tại.
+            if ((currentFloor >= 3 || isFloor3Scene) && isFloor3Scene)
+            {
+                FloorThreeMapGenerator.Generate();
+                totalRoomsInFloor = FloorThreeMapGenerator.RoomCount;
+                currentRoomIndex = 0;
+            }
+            else if (currentFloor >= 2 && !isFloor2BakedScene)
             {
                 // Runtime generation (fallback, nếu không tải đúng scene baked)
                 FloorTwoMapGenerator.Generate();
@@ -137,7 +147,7 @@ namespace DungeonCleaner.Systems
                 var chest = Instantiate(prefab, position, Quaternion.identity);
                 chest.name = "BaseFreeRecruitChest";
                 DungeonStagingRoom.CreateStagingLabel(chest.transform, position + Vector3.up * 1.15f,
-                    "CHIÊU MỘ MIỄN PHÍ LẦN ĐẦU", 16);
+                    "FIRST RECRUITMENT IS FREE", 16);
                 return;
             }
         }

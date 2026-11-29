@@ -72,10 +72,10 @@ namespace DungeonCleaner.Player
         {
             switch (kind)
             {
-                case CompanionQuirkKind.TronViec: return "TRỐN VIỆC";
-                case CompanionQuirkKind.HopHanh: return "HỌP HÀNH";
-                case CompanionQuirkKind.DoLoi: return "ĐỔ LỖI";
-                default: return "LÀM MÀU";
+                case CompanionQuirkKind.TronViec: return "SLACKING";
+                case CompanionQuirkKind.HopHanh: return "MEETING";
+                case CompanionQuirkKind.DoLoi: return "BLAMING";
+                default: return "FLEXING";
             }
         }
 
@@ -84,13 +84,13 @@ namespace DungeonCleaner.Player
             switch (kind)
             {
                 case CompanionQuirkKind.TronViec:
-                    return Pick("ĐI CÀ PHÊ 5 PHÚT", "TRỐN VIỆC TÍ", "HẾT GIỜ LÀM RỒI", "ĐI HỌP OFF-SITE");
+                    return Pick("COFFEE BREAK 5 MIN", "SLACKING OFF", "CLOCKING OUT", "OFF-SITE MEETING");
                 case CompanionQuirkKind.HopHanh:
-                    return Pick("HỌP KHẨN CẤP", "ALIGN CHIẾN LƯỢC", "SYNC KPI", "BÀN GIAO CÔNG VIỆC");
+                    return Pick("URGENT MEETING", "STRATEGY ALIGN", "KPI SYNC", "TASK HANDOVER");
                 case CompanionQuirkKind.DoLoi:
-                    return Pick("VIỆC NÀY NGOÀI KPI", "ĐỔ LỖI CHO SẾP", "TÔI CHỈ HỖ TRỢ", "EM KHÔNG BIẾT GÌ");
+                    return Pick("OUTSIDE MY KPI", "BLAME THE BOSS", "I ONLY ASSIST", "NOT MY FAULT");
                 default:
-                    return Pick("TẠO DÁNG CHO FANPAGE", "ĐANG CHECK-IN", "CHỤP ẢNH ĐÃ", "ĐỨNG ĐẸP THÔI");
+                    return Pick("POSING FOR FANPAGE", "CHECKING IN", "SELFIE TIME", "LOOKING GOOD");
             }
         }
 

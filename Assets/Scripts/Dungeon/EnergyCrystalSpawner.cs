@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using DungeonCleaner.Player;
+using DungeonCleaner.Systems;
 
 namespace DungeonCleaner.Dungeon
 {
@@ -214,6 +215,12 @@ namespace DungeonCleaner.Dungeon
             var node = go.AddComponent<EnergyCrystalNode>();
             node.artVariant = index;
             node.crystalRenderer = renderer;
+
+            // Tầng 3 là hầm độc: mỏ dai gấp đôi nhưng nhả nhiều tinh thể hơn.
+            int floor = GameManager.Instance != null ? GameManager.Instance.currentFloor : RunSession.CurrentFloor;
+            bool deeper = floor >= 3;
+            node.hitsMultiplier = deeper ? 2f : 1f;
+            node.yieldMultiplier = deeper ? 1.5f : 1f;
             node.ConfigureTier(tier);
         }
     }

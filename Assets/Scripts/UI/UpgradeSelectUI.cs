@@ -81,7 +81,7 @@ namespace DungeonCleaner.UI
                 if (descs[i] != null) descs[i].text = o.corporateDescription;
                 if (effects[i] != null)
                 {
-                    effects[i].text = o.effectDescription + $"\n\nCấp {UpgradeDatabase.Count(o.id) + 1} / {o.maxStacks}";
+                    effects[i].text = o.effectDescription + $"\n\nRank {UpgradeDatabase.Count(o.id) + 1} / {o.maxStacks}";
                 }
 
                 if (icons != null && i < icons.Length && icons[i] != null && iconSprites != null && o.iconIndex < iconSprites.Length)

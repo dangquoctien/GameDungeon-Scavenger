@@ -43,24 +43,25 @@ namespace DungeonCleaner.UI
             }
 
             int index = GameManager.Instance != null ? GameManager.Instance.currentRoomIndex : 0;
+            int totalRooms = GameManager.Instance != null ? GameManager.Instance.totalRoomsInFloor : 9;
 
             if (progress != null)
             {
                 if (current != null && current.BonusEncounterActive)
                 {
-                    progress.text = $"PHỤC KÍCH • Quái {current.AliveEnemies} +{current.PendingBonusEnemies} chờ";
+                    progress.text = $"AMBUSH • Enemies {current.AliveEnemies} +{current.PendingBonusEnemies} incoming";
                 }
                 else if (current == null)
                 {
-                    progress.text = $"PHÒNG {Mathf.Min(index + 2, 9)} / 9  •  Đi sang phải để tiếp tục";
+                    progress.text = $"ROOM {Mathf.Min(index + 2, totalRooms)} / {totalRooms}  •  Move right to continue";
                 }
                 else if (current.isBossRoom)
                 {
-                    progress.text = "PHÒNG 9 / 9  •  CMS CORE v4.04";
+                    progress.text = $"ROOM {totalRooms} / {totalRooms}  •  CMS CORE v4.04";
                 }
                 else
                 {
-                    progress.text = $"PHÒNG {index + 1} / 9   •   ĐỢT {current.currentWave}/{current.totalWaves}   •   Quái {current.AliveEnemies}   +{current.PendingEnemies} chờ";
+                    progress.text = $"ROOM {index + 1} / {totalRooms}   •   WAVE {current.currentWave}/{current.totalWaves}   •   Enemies {current.AliveEnemies}   +{current.PendingEnemies} incoming";
                 }
             }
 

@@ -242,8 +242,8 @@ namespace DungeonCleaner.Player
             var rect = buttonObject.GetComponent<RectTransform>();
             rect.anchorMin = rect.anchorMax = Vector2.one;
             rect.pivot = Vector2.one;
-            rect.anchoredPosition = new Vector2(-24f, -92f);
-            rect.sizeDelta = new Vector2(350f, 58f);
+            rect.anchoredPosition = new Vector2(-16f, -184f);
+            rect.sizeDelta = new Vector2(270f, 44f);
             buttonObject.GetComponent<Image>().color = new Color(0.18f, 0.43f, 0.58f, 0.96f);
             buttonObject.GetComponent<Button>().onClick.AddListener(ToggleControl);
 
@@ -256,7 +256,7 @@ namespace DungeonCleaner.Player
             textRect.offsetMax = new Vector2(-8f, -4f);
             buttonText = textObject.GetComponent<Text>();
             buttonText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            buttonText.fontSize = 20;
+            buttonText.fontSize = 15;
             buttonText.fontStyle = FontStyle.Bold;
             buttonText.alignment = TextAnchor.MiddleCenter;
             buttonText.color = Color.white;
@@ -279,12 +279,12 @@ namespace DungeonCleaner.Player
         private void RefreshButtonLabel()
         {
             if (buttonText == null) return;
-            string currentName = "NHÂN VẬT CHÍNH";
+            string currentName = "MAIN MINER";
             if (controlledController != null && controlledController != mainController)
             {
                 currentName = controlledController.gameObject.name.Replace("Ally_", "").ToUpperInvariant();
             }
-            buttonText.text = "ĐANG ĐIỀU KHIỂN: " + currentName + "  [TAB]";
+            buttonText.text = "CONTROLLING: " + currentName + "  [TAB]";
         }
 
         private void OnDestroy()

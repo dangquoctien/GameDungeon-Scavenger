@@ -61,6 +61,8 @@ namespace DungeonCleaner.Combat
         private const float BasicMeleeCooldown = 0.42f;
         private static Sprite basicMeleeSlashSprite;
 
+        private bool IsMainUnarmed => stats != null && !stats.isCompanion;
+
         private void Awake()
         {
             stats = GetComponentInParent<PlayerStats>();
@@ -102,7 +104,7 @@ namespace DungeonCleaner.Combat
 
         private void Update()
         {
-            if (!CanAttack) { ResetTrigger(); return; }
+            if (IsMainUnarmed || !CanAttack) { ResetTrigger(); return; }
             UpdateAimRotation();
             bool playerControlled = CompanionControlManager.IsPlayerControlled(GetComponent<PlayerController>());
             if (playerControlled)
@@ -157,6 +159,12 @@ namespace DungeonCleaner.Combat
         private void LateUpdate()
         {
             if (weaponSpriteRenderer == null) return;
+            if (IsMainUnarmed)
+            {
+                weaponSpriteRenderer.enabled = false;
+                if (secondWeapon != null) secondWeapon.enabled = false;
+                return;
+            }
             recoil = Mathf.MoveTowards(recoil, 0f, Time.deltaTime * 6f);
             slash = Mathf.MoveTowards(slash, 0f, Time.deltaTime * 6f);
             weaponSpriteRenderer.transform.localPosition = visualRest - Vector3.right * (recoil * 0.15f);
@@ -270,9 +278,20 @@ namespace DungeonCleaner.Combat
 
         public void UpdateWeaponVisual()
         {
+            if (IsMainUnarmed)
+            {
+                if (weaponSpriteRenderer != null)
+                {
+                    weaponSpriteRenderer.sprite = null;
+                    weaponSpriteRenderer.enabled = false;
+                }
+                if (secondWeapon != null) secondWeapon.enabled = false;
+                return;
+            }
             var w=CurrentWeapon;
             if(w == null) return;
             if(weaponSpriteRenderer != null) {
+                weaponSpriteRenderer.enabled = true;
                 if(w.weaponSprite != null) weaponSpriteRenderer.sprite=w.weaponSprite;
                 weaponSpriteRenderer.color=w.weaponSprite != null ? Color.white : w.bulletColor;
             }

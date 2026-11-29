@@ -100,7 +100,7 @@ namespace DungeonCleaner.Systems
             if (wallet.coins < amount)
             {
                 FloatingText.Create(wallet.transform.position + Vector3.up * 1.2f,
-                    $"THIẾU {amount - wallet.coins} VÀNG LƯƠNG", new Color(1f, 0.45f, 0.35f));
+                    $"NEED {amount - wallet.coins} COINS", new Color(1f, 0.45f, 0.35f));
                 return false;
             }
             wallet.AddCoins(-amount);
@@ -178,7 +178,7 @@ namespace DungeonCleaner.Systems
             if (manager != null) manager.RegisterCompanion(entry.stats.gameObject);
 
             FloatingText.Create(entry.stats.transform.position + Vector3.up * 1.2f,
-                $"{entry.displayName} TRỞ LẠI", new Color(0.55f, 1f, 0.7f));
+                $"{entry.displayName} RETURNED", new Color(0.55f, 1f, 0.7f));
             Changed?.Invoke();
             return true;
         }

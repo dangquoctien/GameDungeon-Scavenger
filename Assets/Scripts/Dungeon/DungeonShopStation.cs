@@ -23,12 +23,12 @@ namespace DungeonCleaner.Dungeon
         {
             string offer = item switch
             {
-                ShopItemType.Health => "+2 máu",
-                ShopItemType.Shield => "+2 giáp",
-                ShopItemType.Energy => "+40 năng lượng",
-                _ => "+10% sát thương lượt này"
+                ShopItemType.Health => "+2 HP",
+                ShopItemType.Shield => "+2 Armor",
+                ShopItemType.Energy => "+40 Energy",
+                _ => "+10% Damage this run"
             };
-            return $"F • Máy bán hàng: {offer} • {price} xu";
+            return $"F • Vending Machine: {offer} • {price} coins";
         }
 
         public override bool TryInteract(PlayerStats player)
@@ -36,7 +36,7 @@ namespace DungeonCleaner.Dungeon
             if (!CanInteract(player)) return false;
             if (player.coins < price)
             {
-                FloatingText.Create(transform.position, "CHƯA ĐỦ XU", Color.yellow);
+                FloatingText.Create(transform.position, "NOT ENOUGH COINS", Color.yellow);
                 return false;
             }
 
@@ -61,7 +61,7 @@ namespace DungeonCleaner.Dungeon
 
             player.AddCoins(-price);
             SoundManager.Instance?.PlaySound(SoundType.PickupCrystal);
-            FloatingText.Create(transform.position, "ĐÃ MUA • -" + price + " XU", Color.cyan);
+            FloatingText.Create(transform.position, "PURCHASED • -" + price + " COINS", Color.cyan);
             return true;
         }
 

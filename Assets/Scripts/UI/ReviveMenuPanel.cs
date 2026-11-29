@@ -75,7 +75,7 @@ namespace DungeonCleaner.UI
             fillImage.color = ScavengerUiTheme.PanelColor;
             fillImage.raycastTarget = false;
 
-            var title = ScavengerUiTheme.Label(transform, "Title", "ĐỘI HÌNH KOL", 22,
+            var title = ScavengerUiTheme.Label(transform, "Title", "KOL SQUAD", 22,
                 ScavengerUiTheme.Text, TextAnchor.MiddleCenter, FontStyle.Bold);
             var titleRect = title.rectTransform;
             titleRect.anchorMin = new Vector2(0f, 1f);
@@ -84,7 +84,7 @@ namespace DungeonCleaner.UI
             titleRect.sizeDelta = new Vector2(-24f, 34f);
             titleRect.anchoredPosition = new Vector2(0f, -12f);
 
-            bankLabel = ScavengerUiTheme.Label(transform, "Bank", "TINH THỂ: 0", 14,
+            bankLabel = ScavengerUiTheme.Label(transform, "Bank", "CRYSTALS: 0", 14,
                 ScavengerUiTheme.Gold, TextAnchor.MiddleCenter, FontStyle.Bold);
             var bankRect = bankLabel.rectTransform;
             bankRect.anchorMin = new Vector2(0f, 1f);
@@ -102,7 +102,7 @@ namespace DungeonCleaner.UI
             content.offsetMax = new Vector2(-14f, -78f);
 
             var hint = ScavengerUiTheme.Label(transform, "Hint",
-                "Hồi sinh bằng tinh thể tích lũy. KOL gục sẽ nằm lại chờ bạn quay về.",
+                "Revive using banked crystals. Fallen KOLs stay down until you return.",
                 13, ScavengerUiTheme.Muted, TextAnchor.MiddleCenter);
             var hintRect = hint.rectTransform;
             hintRect.anchorMin = new Vector2(0f, 0f);
@@ -126,7 +126,7 @@ namespace DungeonCleaner.UI
             if (count == 0)
             {
                 var empty = ScavengerUiTheme.Label(content, "Empty",
-                    "CHƯA THUÊ KOL NÀO.\nMỞ RƯƠNG Ở PHÒNG XUẤT PHÁT ĐỂ NHẬN 1 KOL MIỄN PHÍ.",
+                    "NO KOL HIRED YET.\nOPEN THE STARTING ROOM CHEST FOR 1 FREE KOL.",
                     15, ScavengerUiTheme.Muted, TextAnchor.MiddleCenter);
                 var emptyRect = empty.rectTransform;
                 emptyRect.anchorMin = Vector2.zero;
@@ -182,8 +182,8 @@ namespace DungeonCleaner.UI
             hpFill.fillAmount = Mathf.Clamp01(entry.stats.currentHealth / maxHp);
 
             string statusText = entry.downed
-                ? $"GỤC NGÃ  •  HỒI SINH {entry.RevivePrice}"
-                : $"SẴN SÀNG  •  MÁU {Mathf.CeilToInt(entry.stats.currentHealth)}/{Mathf.CeilToInt(entry.stats.maxHealth)}";
+                ? $"DOWN  •  REVIVE {entry.RevivePrice}"
+                : $"READY  •  HP {Mathf.CeilToInt(entry.stats.currentHealth)}/{Mathf.CeilToInt(entry.stats.maxHealth)}";
             var status = ScavengerUiTheme.Label(row.transform, "Status", statusText, 12,
                 entry.downed ? ScavengerUiTheme.Danger : ScavengerUiTheme.Muted,
                 TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -195,7 +195,7 @@ namespace DungeonCleaner.UI
 
             if (!entry.downed)
             {
-                var ready = ScavengerUiTheme.Label(row.transform, "Ready", "TRỰC CHIẾN", 13,
+                var ready = ScavengerUiTheme.Label(row.transform, "Ready", "ACTIVE", 13,
                     ScavengerUiTheme.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
                 ScavengerUiTheme.Place(ready, new Vector2(150f, 0f), new Vector2(120f, 24f));
                 return;
@@ -206,7 +206,7 @@ namespace DungeonCleaner.UI
 
             int bank = PlayerStats.Instance != null ? PlayerStats.Instance.coins : RunSession.CrystalBank;
             bool affordable = bank >= entry.RevivePrice;
-            var button = ScavengerUiTheme.Button(row.transform, "HỒI SINH", new Vector2(124f, 54f),
+            var button = ScavengerUiTheme.Button(row.transform, "REVIVE", new Vector2(124f, 54f),
                 affordable ? ScavengerUiTheme.AccentDark : ScavengerUiTheme.DangerDark,
                 affordable ? ScavengerUiTheme.Text : new Color(1f, 0.72f, 0.68f),
                 () => { if (roster != null && roster.TryRevive(entry)) Rebuild(); }, 15);
@@ -227,7 +227,7 @@ namespace DungeonCleaner.UI
             button.interactable = affordable;
 
             var price = ScavengerUiTheme.Label(button.transform, "Price",
-                $"{entry.RevivePrice} TINH THỂ", 11,
+                $"{entry.RevivePrice} CRYSTALS", 11,
                 affordable ? ScavengerUiTheme.Gold : new Color(1f, 0.62f, 0.55f),
                 TextAnchor.MiddleCenter, FontStyle.Bold);
             var priceRect = price.rectTransform;
@@ -240,7 +240,7 @@ namespace DungeonCleaner.UI
         {
             if (bankLabel == null) return;
             int bank = PlayerStats.Instance != null ? PlayerStats.Instance.coins : RunSession.CrystalBank;
-            bankLabel.text = $"TINH THỂ: {bank}";
+            bankLabel.text = $"CRYSTALS: {bank}";
             bankLabel.color = bank > 0 ? ScavengerUiTheme.Gold : ScavengerUiTheme.Muted;
         }
 

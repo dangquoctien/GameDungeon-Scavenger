@@ -271,7 +271,7 @@ namespace DungeonCleaner.Player
                     stamina = 0f;
                     exhausted = true;
                     StopMining();
-                    FloatingText.Create(transform.position + Vector3.up * 1.1f, "HẾT SỨC!", new Color(1f, 0.72f, 0.25f));
+                    FloatingText.Create(transform.position + Vector3.up * 1.1f, "EXHAUSTED!", new Color(1f, 0.72f, 0.25f));
                     SoundManager.Instance?.PlaySound(SoundType.Exhausted);
                 }
             }

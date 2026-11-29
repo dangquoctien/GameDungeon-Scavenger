@@ -44,6 +44,7 @@ namespace DungeonCleaner.UI
         public PlayerDash playerDash;
         public SoulKnightWeapon playerWeapon;
         private SoulKnightWeapon subscribedWeapon;
+        private PlayerStats subscribedStats;
 
         private void Start()
         {
@@ -53,15 +54,9 @@ namespace DungeonCleaner.UI
 
             if (player != null)
             {
-                player.OnHealthChanged += UpdateHealth;
-                player.OnShieldChanged += UpdateShield;
-                player.OnEnergyChanged += UpdateEnergy;
+                SubscribeStats(player);
                 player.OnCoinsChanged += UpdateCoins;
                 player.OnKpiChanged += (kpi, target) => UpdateCoins(player.coins);
-
-                UpdateHealth(player.currentHealth, player.maxHealth);
-                UpdateShield(player.currentShield, player.maxShield);
-                UpdateEnergy(player.currentEnergy, player.maxEnergy);
                 UpdateCoins(player.coins);
             }
 
@@ -447,6 +442,7 @@ namespace DungeonCleaner.UI
             var activeStats = manager != null && manager.ControlledController != null
                 ? manager.ControlledController.GetComponent<PlayerStats>()
                 : player;
+            SubscribeStats(activeStats != null ? activeStats : player);
             if (activeDash != null && dashCooldownFill != null && activeStats != null && activeStats.dashCooldown > 0f)
                 dashCooldownFill.fillAmount = activeDash.CooldownRemaining / activeStats.dashCooldown;
 
@@ -457,7 +453,29 @@ namespace DungeonCleaner.UI
         {
             if (floorInfoText == null) return;
             int room = GameManager.Instance != null ? Mathf.Clamp(GameManager.Instance.currentRoomIndex + 1, 1, 9) : 1;
-            floorInfoText.text = $"TẦNG 1-{room}";
+            floorInfoText.text = $"FLOOR {RunSession.CurrentFloor}-{room}";
+        }
+
+        private void SubscribeStats(PlayerStats target)
+        {
+            if (target == null) target = player;
+            if (subscribedStats == target) return;
+            if (subscribedStats != null)
+            {
+                subscribedStats.OnHealthChanged -= UpdateHealth;
+                subscribedStats.OnShieldChanged -= UpdateShield;
+                subscribedStats.OnEnergyChanged -= UpdateEnergy;
+            }
+            subscribedStats = target;
+            if (subscribedStats != null)
+            {
+                subscribedStats.OnHealthChanged += UpdateHealth;
+                subscribedStats.OnShieldChanged += UpdateShield;
+                subscribedStats.OnEnergyChanged += UpdateEnergy;
+                UpdateHealth(subscribedStats.currentHealth, subscribedStats.maxHealth);
+                UpdateShield(subscribedStats.currentShield, subscribedStats.maxShield);
+                UpdateEnergy(subscribedStats.currentEnergy, subscribedStats.maxEnergy);
+            }
         }
 
         public void UpdateHealth(float current, float max)
@@ -483,7 +501,7 @@ namespace DungeonCleaner.UI
             if (coinCountText != null)
             {
                 float kpi = player != null ? player.kpiScore : 0f;
-                coinCountText.text = kpi > 0f ? $"TINH THỂ: {count} • KPI: {kpi:0}" : $"TINH THỂ: {count}";
+                coinCountText.text = kpi > 0f ? $"CRYSTALS: {count} • KPI: {kpi:0}" : $"CRYSTALS: {count}";
             }
         }
 

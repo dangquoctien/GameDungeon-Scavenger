@@ -26,9 +26,9 @@ namespace DungeonCleaner.Dungeon
 
         public override string Prompt(PlayerStats p)
         {
-            if (Used) return "Trạm đã dùng";
-            if (room != null && !room.isCleared) return "Dọn sạch phòng để dùng trạm";
-            return $"F • Trạm hồi phục: {coinCost} xu → +2 máu, +30 năng lượng";
+            if (Used) return "Station already used";
+            if (room != null && !room.isCleared) return "Clear the room to use Recovery Station";
+            return $"F • Recovery Station: {coinCost} coins → +2 HP, +30 Energy";
         }
 
         public override bool TryInteract(PlayerStats p)
@@ -37,13 +37,13 @@ namespace DungeonCleaner.Dungeon
 
             if (p.currentHealth >= p.maxHealth && p.currentEnergy >= p.maxEnergy)
             {
-                FloatingText.Create(transform.position, "ĐÃ ĐẦY MÁU VÀ NĂNG LƯỢNG", Color.cyan);
+                FloatingText.Create(transform.position, "HP AND ENERGY FULL", Color.cyan);
                 return false;
             }
 
             if (p.coins < coinCost)
             {
-                FloatingText.Create(transform.position, "CHƯA ĐỦ XU", Color.yellow);
+                FloatingText.Create(transform.position, "NOT ENOUGH COINS", Color.yellow);
                 return false;
             }
 
@@ -55,7 +55,7 @@ namespace DungeonCleaner.Dungeon
             var sr = GetComponent<SpriteRenderer>();
             if (sr != null) sr.color = Color.gray;
 
-            FloatingText.Create(transform.position, "+2 MÁU • +30 NĂNG LƯỢNG", Color.green);
+            FloatingText.Create(transform.position, "+2 HP • +30 ENERGY", Color.green);
             return true;
         }
     }

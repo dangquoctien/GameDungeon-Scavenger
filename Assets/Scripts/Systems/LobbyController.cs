@@ -18,6 +18,12 @@ namespace DungeonCleaner.Systems
         public Button interactButton;
         public GameObject infoPanel;
 
+        // Floor-selection table (the "bảng chọn tầng" the player reports missing).
+        public GameObject floorPanel;
+        public Button floor1Button, floor2Button, floor3Button;
+        public Text floor1Label, floor2Label, floor3Label;
+        public Text floorStatusLabel;
+
         int nearType = -1;
         int nearIndex;
         bool supplied;
@@ -62,11 +68,73 @@ namespace DungeonCleaner.Systems
             }
             interactButton.onClick.AddListener(Interact);
             TutorialOverlay.ShowIfNeeded();
+
+            RefreshFloorTable();
         }
 
-        private void OnDestroy()
+        void OnDestroy()
         {
             UpgradePanelOpen = false;
+        }
+
+        void RefreshFloorTable()
+        {
+            if (floorPanel == null) return;
+
+            bool f1 = RunSession.CurrentFloor == 1;
+            bool f2 = RunSession.CurrentFloor == 2;
+            bool f3 = RunSession.CurrentFloor == 3;
+            bool f2Unlocked = RunSession.FloorTwoUnlocked;
+            bool f3Unlocked = RunSession.FloorThreeUnlocked;
+
+            floor1Button.gameObject.SetActive(true);
+            floor1Button.interactable = true;
+            floor1Label.text = "FLOOR 1";
+            floor1Label.color = f1 ? Color.white : Color.gray;
+
+            floor2Button.gameObject.SetActive(true);
+            floor2Button.interactable = f2Unlocked;
+            floor2Label.text = "FLOOR 2";
+            floor2Label.color = f2 ? Color.white : Color.gray;
+
+            floor3Button.gameObject.SetActive(true);
+            floor3Button.interactable = f3Unlocked;
+            floor3Label.text = "FLOOR 3";
+            floor3Label.color = f3 ? Color.white : Color.gray;
+
+            string status;
+            if (f3)
+                status = "RETURNING TO FLOOR 3 • Toxic Vault";
+            else if (f2Unlocked)
+                status = "Floor 2 unlocked — press T to switch floors";
+            else if (f2)
+                status = "On Floor 2. Clear Floor 2 to unlock Floor 3";
+            else
+                status = "Clear Floor 1 to unlock Floor 2";
+            floorStatusLabel.text = status;
+
+            floor1Button.onClick.RemoveAllListeners();
+            floor1Button.onClick.AddListener(() => SelectFloor(1));
+            floor2Button.onClick.RemoveAllListeners();
+            floor2Button.onClick.AddListener(() => SelectFloor(f2Unlocked ? 2 : 1));
+            floor3Button.onClick.RemoveAllListeners();
+            floor3Button.onClick.AddListener(() => SelectFloor(f3Unlocked ? 3 : 1));
+        }
+
+        public void SelectFloor(int floor)
+        {
+            if (!RunSession.SelectFloor(floor))
+            {
+                // If the floor is not yet unlocked, move to the nearest unlockable floor.
+                if (floor == 3 && !RunSession.FloorThreeUnlocked)
+                    RunSession.SelectFloor(2);
+                else if (floor == 2 && !RunSession.FloorTwoUnlocked)
+                    RunSession.SelectFloor(1);
+                else
+                    RunSession.SelectFloor(1);
+            }
+            RefreshFloorTable();
+            Refresh();
         }
 
         public void SelectCharacter(int i) => SelectCharacter(i, keepWeapon: true);
@@ -106,355 +174,400 @@ namespace DungeonCleaner.Systems
             if (MinerAppearance.IsMiner(player.character))
             {
                 var mining = player.GetComponent<ScavengerMining>();
-                loadoutLine = $"Sức bền: {(mining != null ? mining.MaxStamina : 0f):0.0}s   •   Kỹ năng: 1 Hồi máu / 2 Dây kéo / 3 Buff";
+                loadoutLine = $"Stamina: {(mining != null ? mining.MaxStamina : 0f):0.0}s   •   Skills: 1 Heal / 2 Tether / 3 Speed";
             }
             else
             {
-                loadoutLine = "Vũ khí: " + (w != null ? w.weaponName : "chưa chọn");
+                loadoutLine = "Weapon: " + (w != null ? w.weaponName : "none");
             }
 
             detail.text =
                 player.character.displayName +
+                (MinerAppearance.IsMiner(player.character) ? "" : "  [Upgrade Role • Main is always Miner in dungeon]") +
                 $"   ♥ {p.maxHealth:0}   ◆ {p.maxShield:0}   ⚡ {p.maxEnergy:0}\n" +
                 loadoutLine +
-                "\n8 phòng chiến đấu → CMS CORE  •  104 quái + boss" +
-                $"\nKỷ lục: phòng {RunSession.BestRoom}/9   •   KPI {RunSession.BestKpi:0}   •   {RunSession.RunCount} ca";
-            detail.text += $"\nTinh thể tích lũy: {RunSession.CrystalBank}  •  Tech Chip: {RunSession.BankedChips}  •  Tầng đang chọn: {RunSession.CurrentFloor}" +
-                (RunSession.FloorThreeUnlocked ? " • Tầng 3 Đại Thánh Đường đã mở (đứng gần cổng, nhấn T để đổi tầng)" :
-                RunSession.FloorTwoUnlocked ? " • Tầng 2 đã mở; vượt Tầng 2 để mở Tầng 3" : " • Vượt Tầng 1 để mở Tầng 2");
+                "\n8 combat rooms → CMS CORE  •  104 enemies + boss" +
+                $"\nBest: Room {RunSession.BestRoom}/9   •   KPI {RunSession.BestKpi:0}   •   {RunSession.RunCount} shifts";
+            detail.text += $"\nBanked Crystals: {RunSession.CrystalBank}  •  Tech Chips: {RunSession.BankedChips}  •  Selected Floor: {RunSession.CurrentFloor}" +
+                (RunSession.FloorThreeUnlocked ? " • Floor 3 Catacombs unlocked (near portal, press T to switch)" :
+                RunSession.FloorTwoUnlocked ? " • Floor 2 unlocked; clear Floor 2 to unlock Floor 3" : " • Clear Floor 1 to unlock Floor 2");
         }
 
-        void Update()
+        public void OnEnable()
         {
-            if (UpgradePanelOpen)
-            {
-                if (Input.GetKeyDown(KeyCode.Escape)) ToggleUpgradePanel();
-                return;
-            }
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                SettingsOverlay.Show(true);
-                return;
-            }
-            if (SettingsOverlay.IsOpen) return;
-
-            nearType = -1;
-            float nearest = 2f;
-            for (int i = 0; i < heroStations.Length; i++) Check(heroStations[i], 0, i, ref nearest);
-            for (int i = 0; i < weaponStations.Length; i++) Check(weaponStations[i], 1, i, ref nearest);
-            Check(portal, 2, 0, ref nearest);
-            Check(books, 3, 0, ref nearest);
-            Check(supply, 4, 0, ref nearest);
-
-            interactButton.gameObject.SetActive(nearType >= 0);
-            prompt.text = nearType == 0 ? "F • Chọn " + characters[nearIndex].displayName
-                : nearType == 1 ? "F • Trang bị " + weapons[nearIndex].data.weaponName
-                : nearType == 2 ? (RunSession.Weapon == null ? "F • Cần chọn vũ khí trước" : $"F • Bắt đầu Tầng {RunSession.CurrentFloor}" + (RunSession.FloorTwoUnlocked ? "   •   T • Đổi tầng" : ""))
-                : nearType == 3 ? "F • Trạm nâng cấp vĩnh viễn"
-                : nearType == 4 ? "F • Tiếp tế miễn phí"
-                : "WASD di chuyển  •  F tương tác  •  Esc cài đặt";
-
-            if (nearType == 2 && RunSession.FloorTwoUnlocked && Input.GetKeyDown(KeyCode.T))
-            {
-                int nextFloor = RunSession.CurrentFloor == 1 ? 2 : RunSession.CurrentFloor == 2 ? (RunSession.FloorThreeUnlocked ? 3 : 1) : 1;
-                if (!RunSession.SelectFloor(nextFloor)) RunSession.SelectFloor(1);
-                Refresh();
-            }
-            if (Input.GetKeyDown(KeyCode.F)) Interact();
+            if (floorPanel != null) floorPanel.SetActive(true);
+            RefreshFloorTable();
         }
 
-        void Check(Transform station, int type, int index, ref float distance)
+        public void OnDisable()
         {
-            if (station == null) return;
-            float d = Vector2.Distance(player.transform.position, station.position);
-            if (d < distance)
-            {
-                distance = d;
-                nearType = type;
-                nearIndex = index;
-            }
-        }
-
-        public void Interact()
-        {
-            if (SettingsOverlay.IsOpen) return;
-            switch (nearType)
-            {
-                case 0: SelectCharacter(nearIndex, keepWeapon: true); break;
-                case 1: SelectWeapon(nearIndex); break;
-                case 2: StartRun(); break;
-                case 3: ToggleUpgradePanel(); break;
-                case 4:
-                    if (!supplied)
-                    {
-                        var p = player.GetComponent<PlayerStats>();
-                        p.Heal(p.maxHealth);
-                        p.RestoreShield(p.maxShield);
-                        p.RestoreEnergy(p.maxEnergy);
-                        supplied = true;
-                        prompt.text = "Đã tiếp tế!";
-                    }
-                    break;
-            }
-        }
-
-        public void StartRun()
-        {
-            if (RunSession.Weapon == null)
-            {
-                prompt.text = "Chọn một vũ khí ở giá dụng cụ trước khi vào ca.";
-                return;
-            }
-            RunSession.StartRun();
+            if (floorPanel != null) floorPanel.SetActive(false);
         }
 
         void EnsureMinerStation(CharacterDefinition miner)
         {
             if (miner == null) return;
-            if (characters == null) characters = new CharacterDefinition[0];
-            if (heroStations == null) heroStations = new Transform[0];
-            if (System.Array.IndexOf(characters, miner) >= 0) return;
-
-            var characterList = new System.Collections.Generic.List<CharacterDefinition>(characters) { miner };
-            characters = characterList.ToArray();
-
-            var stationList = new System.Collections.Generic.List<Transform>(heroStations)
+            int minerIndex;
+            if (characters == null || characters.Length == 0)
             {
-                BuildMinerStation(miner)
-            };
-            heroStations = stationList.ToArray();
-        }
-
-        Transform BuildMinerStation(CharacterDefinition miner)
-        {
-            Vector3 position = new Vector3(0f, -1.5f, 0f);
-            Vector3 scale = Vector3.one * 2f;
-            int sortingOrder = 5;
-
-            if (heroStations.Length > 0 && heroStations[heroStations.Length - 1] != null)
+                characters = new[] { miner };
+                minerIndex = 0;
+            }
+            else
             {
-                var last = heroStations[heroStations.Length - 1];
-                position = last.position;
-                if (heroStations.Length > 1 && heroStations[heroStations.Length - 2] != null)
-                    position += last.position - heroStations[heroStations.Length - 2].position;
-                else
-                    position += Vector3.left * 2.6f;
-                scale = last.localScale;
-                var lastRenderer = last.GetComponentInChildren<SpriteRenderer>();
-                if (lastRenderer != null) sortingOrder = lastRenderer.sortingOrder;
+                minerIndex = System.Array.IndexOf(characters, miner);
+                if (minerIndex < 0)
+                {
+                    // Append at the end so existing Knight/Rogue/Witch/Assassin button indices (0..3) stay intact!
+                    minerIndex = characters.Length;
+                    var updated = new CharacterDefinition[characters.Length + 1];
+                    for (int i = 0; i < characters.Length; i++)
+                        updated[i] = characters[i];
+                    updated[minerIndex] = miner;
+                    characters = updated;
+                }
             }
 
-            var station = new GameObject("Select_ThoMo");
-            station.transform.position = position;
-            station.transform.localScale = scale;
-            var renderer = station.AddComponent<SpriteRenderer>();
-            renderer.sprite = miner.idleSprite != null ? miner.idleSprite : MinerAppearance.IdleSprite;
-            renderer.sortingOrder = sortingOrder;
-
-            var labelObject = new GameObject("Label_ThoMo");
-            labelObject.transform.position = position + Vector3.up * 1.9f;
-            var label = labelObject.AddComponent<TextMesh>();
-            label.text = "THỢ MỎ";
-            label.fontSize = 60;
-            label.characterSize = 0.05f;
-            label.anchor = TextAnchor.MiddleCenter;
-            label.alignment = TextAlignment.Center;
-            label.color = ScavengerUiTheme.Gold;
-            return station.transform;
+            CreateSeparateMinerButton(minerIndex);
         }
 
-        void ToggleUpgradePanel()
+        void CreateSeparateMinerButton(int minerIndex)
+        {
+            var canvas = FindAnyObjectByType<Canvas>();
+            if (canvas == null) return;
+            if (canvas.transform.Find("MinerSelectButton") != null) return;
+
+            // Find the Knight button (first KOL button) to align cleanly below the KOL row, separated visually
+            RectTransform anchorRef = null;
+            foreach (var btn in canvas.GetComponentsInChildren<Button>(true))
+            {
+                var t = btn.GetComponentInChildren<Text>(true);
+                if (t != null && t.text.Trim().Equals("Knight", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    anchorRef = btn.GetComponent<RectTransform>();
+                    break;
+                }
+            }
+
+            var go = new GameObject("MinerSelectButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(anchorRef != null && anchorRef.parent != null ? anchorRef.parent : canvas.transform, false);
+            var rect = go.GetComponent<RectTransform>();
+            if (anchorRef != null)
+            {
+                rect.anchorMin = anchorRef.anchorMin;
+                rect.anchorMax = anchorRef.anchorMax;
+                rect.pivot = anchorRef.pivot;
+                rect.sizeDelta = new Vector2(220f, 40f);
+                rect.anchoredPosition = anchorRef.anchoredPosition + new Vector2(38f, -48f);
+            }
+            else
+            {
+                rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+                rect.pivot = new Vector2(0f, 1f);
+                rect.sizeDelta = new Vector2(220f, 40f);
+                rect.anchoredPosition = new Vector2(24f, -150f);
+            }
+
+            // Distinct amber/gold color to visually separate Main (Miner) from KOL allies
+            go.GetComponent<Image>().color = new Color(0.74f, 0.48f, 0.10f, 0.96f);
+            var button = go.GetComponent<Button>();
+            button.onClick.AddListener(() => SelectCharacter(minerIndex));
+
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var label = CreatePanelText(go.transform, font, Vector2.zero, new Vector2(204f, 34f), 14, TextAnchor.MiddleCenter, Color.white);
+            label.fontStyle = FontStyle.Bold;
+            label.text = "★ MAIN: MINER";
+        }
+
+        void Update()
+        {
+            if (UpgradePanelOpen && Input.GetKeyDown(KeyCode.Escape))
+            {
+                ToggleUpgradePanel();
+                return;
+            }
+
+            if (player == null) return;
+
+            Vector3 pos = player.transform.position;
+            nearType = -1;
+            nearIndex = 0;
+            float bestDist = 2.1f;
+
+            if (heroStations != null)
+            {
+                for (int i = 0; i < heroStations.Length; i++)
+                {
+                    if (heroStations[i] == null) continue;
+                    float d = Vector2.Distance(pos, heroStations[i].position);
+                    if (d < bestDist) { bestDist = d; nearType = 0; nearIndex = i; }
+                }
+            }
+
+            if (weaponStations != null)
+            {
+                for (int i = 0; i < weaponStations.Length; i++)
+                {
+                    if (weaponStations[i] == null) continue;
+                    float d = Vector2.Distance(pos, weaponStations[i].position);
+                    if (d < bestDist) { bestDist = d; nearType = 1; nearIndex = i; }
+                }
+            }
+
+            if (portal != null)
+            {
+                float d = Vector2.Distance(pos, portal.position);
+                if (d < 2.4f && d <= bestDist) { bestDist = d; nearType = 2; }
+            }
+
+            if (books != null)
+            {
+                float d = Vector2.Distance(pos, books.position);
+                if (d < bestDist) { bestDist = d; nearType = 3; }
+            }
+
+            if (supply != null)
+            {
+                float d = Vector2.Distance(pos, supply.position);
+                if (d < bestDist) { bestDist = d; nearType = 4; }
+            }
+
+            if (nearType == 2 && Input.GetKeyDown(KeyCode.T))
+            {
+                int nextFloor = RunSession.CurrentFloor + 1;
+                if (nextFloor > 3) nextFloor = 1;
+                SelectFloor(nextFloor);
+            }
+
+            if (prompt != null)
+            {
+                prompt.text = nearType switch
+                {
+                    0 => $"E / F • Select Role: {(characters != null && nearIndex < characters.Length && characters[nearIndex] != null ? characters[nearIndex].displayName : "Role")}",
+                    1 => $"E / F • Equip Weapon: {(weapons != null && nearIndex < weapons.Length && weapons[nearIndex] != null && weapons[nearIndex].data != null ? weapons[nearIndex].data.weaponName : "Weapon")}",
+                    2 => $"E / F • Enter Dungeon (Floor {RunSession.CurrentFloor})   |   T • Switch Floor",
+                    3 => "E / F • View KAM Corp Dossier",
+                    4 => supplied ? "E / F • Open Upgrade Station" : "E / F • Resupply & Open Upgrades",
+                    _ => ""
+                };
+            }
+
+            if (interactButton != null)
+                interactButton.gameObject.SetActive(nearType >= 0);
+
+            if (nearType >= 0 && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.F)))
+                Interact();
+        }
+
+        public void Interact()
+        {
+            switch (nearType)
+            {
+                case 0:
+                    SelectCharacter(nearIndex);
+                    break;
+                case 1:
+                    SelectWeapon(nearIndex);
+                    break;
+                case 2:
+                    RunSession.StartRun();
+                    break;
+                case 3:
+                    if (infoPanel != null) infoPanel.SetActive(!infoPanel.activeSelf);
+                    break;
+                case 4:
+                    if (!supplied && player != null)
+                    {
+                        supplied = true;
+                        var stats = player.GetComponent<PlayerStats>();
+                        if (stats != null)
+                        {
+                            stats.Heal(stats.maxHealth);
+                            stats.RestoreShield(stats.maxShield);
+                            stats.RestoreEnergy(stats.maxEnergy);
+                        }
+                    }
+                    ToggleUpgradePanel();
+                    break;
+            }
+        }
+
+        public void ToggleUpgradePanel()
         {
             if (upgradePanel == null) BuildUpgradePanel();
             if (upgradePanel == null) return;
-            UpgradePanelOpen = !upgradePanel.activeSelf;
-            upgradePanel.SetActive(UpgradePanelOpen);
-            if (UpgradePanelOpen) RefreshUpgradePanel();
+
+            bool open = !upgradePanel.activeSelf;
+            upgradePanel.SetActive(open);
+            UpgradePanelOpen = open;
+            if (open) RefreshUpgradePanel();
         }
 
         void BuildUpgradePanel()
         {
             var canvas = FindAnyObjectByType<Canvas>();
             if (canvas == null) return;
-            upgradePanel = new GameObject("PermanentUpgradePanel", typeof(RectTransform), typeof(Image));
+
+            upgradePanel = new GameObject("UpgradePanel", typeof(RectTransform), typeof(Image));
             upgradePanel.transform.SetParent(canvas.transform, false);
             var panelRect = upgradePanel.GetComponent<RectTransform>();
-            panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0.5f);
-            panelRect.sizeDelta = new Vector2(650f, 620f);
-            upgradePanel.GetComponent<Image>().color = new Color(0.025f, 0.045f, 0.075f, 0.96f);
+            panelRect.anchorMin = new Vector2(0.5f, 0.5f);
+            panelRect.anchorMax = new Vector2(0.5f, 0.5f);
+            panelRect.sizeDelta = new Vector2(520f, 440f);
+            upgradePanel.GetComponent<Image>().color = new Color(0.08f, 0.1f, 0.14f, 0.96f);
 
-            upgradeBalance = AddPanelLabel("NÂNG CẤP RIÊNG • TECH CHIP: 0", new Vector2(0, 275), 23);
-            upgradeTitle = upgradeBalance;
-            characterSectionLabel = AddPanelLabel("NHÂN VẬT ĐANG CHỌN", new Vector2(0, 225), 18);
-            lowerSectionLabel = AddPanelLabel("VŨ KHÍ ĐANG CHỌN", new Vector2(0, -45), 18);
-            string[] characterNames = { "+1 MÁU TỐI ĐA", "+1 GIÁP", "GIẢM HỒI CHIÊU KỸ NĂNG 8%" };
-            string[] weaponNames = { "SÁT THƯƠNG +10%", "TỐC ĐỘ ĐÁNH +6%", "TIÊU HAO NĂNG LƯỢNG -10%" };
-            for (int i = 0; i < 3; i++)
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+            upgradeTitle = CreatePanelText(upgradePanel.transform, font, new Vector2(0f, 185f), new Vector2(460f, 36f), 20, TextAnchor.MiddleCenter, Color.cyan);
+            upgradeBalance = CreatePanelText(upgradePanel.transform, font, new Vector2(0f, 152f), new Vector2(460f, 28f), 14, TextAnchor.MiddleCenter, Color.yellow);
+            characterSectionLabel = CreatePanelText(upgradePanel.transform, font, new Vector2(0f, 118f), new Vector2(460f, 24f), 14, TextAnchor.MiddleLeft, Color.white);
+            lowerSectionLabel = CreatePanelText(upgradePanel.transform, font, new Vector2(0f, -26f), new Vector2(460f, 24f), 14, TextAnchor.MiddleLeft, Color.white);
+
+            for (int i = 0; i < upgradeButtons.Length; i++)
             {
-                int index = i;
-                upgradeButtons[i] = AddPanelButton(characterNames[i], new Vector2(0, 175 - i * 55), () => BuyCharacterUpgrade(index));
-                upgradeButtons[i + 3] = AddPanelButton(weaponNames[i], new Vector2(0, -95 - i * 55), () => BuyWeaponUpgrade(index));
+                int idx = i;
+                float y = i < 3 ? (82f - i * 36f) : (-62f - (i - 3) * 36f);
+                upgradeButtons[i] = CreatePanelButton(upgradePanel.transform, font, new Vector2(0f, y), new Vector2(460f, 30f), () => HandleUpgradeClick(idx));
             }
-            staminaButton = AddPanelButton("SỨC BỀN", new Vector2(0, 5), BuyStaminaUpgrade);
-            AddPanelButton("ĐÓNG", new Vector2(0, -285), ToggleUpgradePanel);
+
+            staminaButton = CreatePanelButton(upgradePanel.transform, font, new Vector2(-115f, -182f), new Vector2(220f, 34f), () =>
+            {
+                if (RunSession.PurchaseStaminaUpgrade())
+                {
+                    RefreshUpgradePanel();
+                    Refresh();
+                }
+            });
+
+            CreatePanelButton(upgradePanel.transform, font, new Vector2(125f, -182f), new Vector2(200f, 34f), ToggleUpgradePanel, "CLOSE");
             upgradePanel.SetActive(false);
         }
 
-        Text AddPanelLabel(string value, Vector2 position, int size)
+        void HandleUpgradeClick(int index)
         {
-            var go = new GameObject("Label", typeof(RectTransform));
-            go.transform.SetParent(upgradePanel.transform, false);
-            var rect = go.GetComponent<RectTransform>();
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(460, 48);
-            rect.anchoredPosition = position;
-            var label = go.AddComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            label.fontSize = size; label.alignment = TextAnchor.MiddleCenter;
-            label.color = Color.white; label.text = value; label.raycastTarget = false;
-            return label;
-        }
+            if (player == null) return;
+            bool isMiner = MinerAppearance.IsMiner(player.character);
+            bool purchased = false;
 
-        Button AddPanelButton(string value, Vector2 position, UnityEngine.Events.UnityAction action)
-        {
-            var go = new GameObject(value, typeof(RectTransform), typeof(Image), typeof(Button));
-            go.transform.SetParent(upgradePanel.transform, false);
-            var rect = go.GetComponent<RectTransform>();
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(420, 48);
-            rect.anchoredPosition = position;
-            go.GetComponent<Image>().color = new Color(0.08f, 0.38f, 0.48f, 1f);
-            var button = go.GetComponent<Button>();
-            button.onClick.AddListener(action);
-            var child = new GameObject("Text", typeof(RectTransform));
-            child.transform.SetParent(go.transform, false);
-            var childRect = child.GetComponent<RectTransform>();
-            childRect.anchorMin = Vector2.zero; childRect.anchorMax = Vector2.one;
-            childRect.offsetMin = childRect.offsetMax = Vector2.zero;
-            var label = child.AddComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            label.fontSize = 20; label.alignment = TextAnchor.MiddleCenter;
-            label.color = Color.white; label.text = value; label.raycastTarget = false;
-            return button;
-        }
-
-        void BuyCharacterUpgrade(int index)
-        {
-            var selected = player != null ? player.character : null;
-            if (!RunSession.PurchaseCharacterUpgrade(selected, index))
+            if (index < 3)
             {
-                FloatingText.Create(player.transform.position, "CHƯA ĐỦ TECH CHIP / ĐÃ ĐẠT CẤP TỐI ĐA", Color.yellow);
-                return;
+                purchased = RunSession.PurchaseCharacterUpgrade(player.character, index);
             }
-            int characterIndex = System.Array.IndexOf(characters, selected);
-            SelectCharacter(characterIndex, keepWeapon: true);
-            RefreshUpgradePanel();
-            Refresh();
-        }
-
-        void BuyWeaponUpgrade(int index)
-        {
-            var selected = RunSession.Weapon != null ? RunSession.Weapon.data : null;
-            if (!RunSession.PurchaseWeaponUpgrade(selected, index))
+            else if (isMiner)
             {
-                FloatingText.Create(player.transform.position, "CHƯA ĐỦ TECH CHIP / ĐÃ ĐẠT CẤP TỐI ĐA", Color.yellow);
-                return;
+                purchased = RunSession.PurchaseMinerSkillUpgrade(index - 3);
             }
-            int weaponIndex = System.Array.IndexOf(weapons, RunSession.Weapon);
-            if (weaponIndex >= 0) player.GetComponent<SoulKnightWeapon>().RefreshPersistentUpgrades(RunSession.Weapon);
-            RefreshUpgradePanel();
-            Refresh();
-        }
-
-        void BuyStaminaUpgrade()
-        {
-            if (!RunSession.PurchaseStaminaUpgrade())
+            else
             {
-                FloatingText.Create(player.transform.position, "CHƯA ĐỦ TECH CHIP / ĐÃ ĐẠT CẤP TỐI ĐA", Color.yellow);
-                return;
+                var weapon = player.GetComponent<SoulKnightWeapon>()?.CurrentWeapon;
+                if (weapon != null)
+                    purchased = RunSession.PurchaseWeaponUpgrade(weapon, index - 3);
             }
-            RefreshUpgradePanel();
-        }
 
-        void BuyMinerSkillUpgrade(int index)
-        {
-            var selected = player != null ? player.character : null;
-            if (!RunSession.PurchaseMinerSkillUpgrade(index))
+            if (purchased)
             {
-                FloatingText.Create(player.transform.position, "CHƯA ĐỦ TINH THỂ / ĐÃ ĐẠT CẤP TỐI ĐA", Color.yellow);
-                return;
+                int currentIdx = characters != null ? System.Array.IndexOf(characters, player.character) : 0;
+                SelectCharacter(Mathf.Max(0, currentIdx), keepWeapon: true);
+                RefreshUpgradePanel();
             }
-            int characterIndex = System.Array.IndexOf(characters, selected);
-            SelectCharacter(characterIndex, keepWeapon: true);
-            RefreshUpgradePanel();
-            Refresh();
         }
 
         void RefreshUpgradePanel()
         {
-            if (upgradeBalance == null) return;
-            var character = player != null ? player.character : null;
-            var weapon = RunSession.Weapon != null ? RunSession.Weapon.data : null;
-            bool miner = MinerAppearance.IsMiner(character);
+            if (upgradePanel == null || player == null) return;
 
-            if (upgradeTitle != null)
-                upgradeTitle.text = miner
-                    ? $"NÂNG CẤP THỢ MỎ • TINH THỂ: {RunSession.CrystalBank}"
-                    : $"NÂNG CẤP KOL • TECH CHIP: {RunSession.BankedChips}";
-            if (characterSectionLabel != null)
-                characterSectionLabel.text = miner ? "THỢ MỎ • SINH TỒN" : "KOL • CHIẾN ĐẤU";
-            if (lowerSectionLabel != null)
-                lowerSectionLabel.text = miner ? "KỸ NĂNG THỢ MỎ" : "VŨ KHÍ ĐANG CHỌN";
+            bool isMiner = MinerAppearance.IsMiner(player.character);
+            if (upgradeTitle != null) upgradeTitle.text = "GEAR UPGRADE STATION";
+            if (upgradeBalance != null) upgradeBalance.text = $"Crystals: {RunSession.CrystalBank}   •   Tech Chips: {RunSession.BankedChips}";
+            if (characterSectionLabel != null) characterSectionLabel.text = "Role Stats:";
+            if (lowerSectionLabel != null) lowerSectionLabel.text = isMiner ? "Miner Skills (Crystals):" : "Weapon Upgrades:";
 
-            string[] characterNames = { "+1 MÁU TỐI ĐA", "+1 GIÁP", "GIẢM HỒI KỸ NĂNG 8%" };
-            string[] weaponNames = { "SÁT THƯƠNG +10%", "TỐC ĐỘ ĐÁNH +6%", "TIÊU HAO NĂNG LƯỢNG -10%" };
-            string[] minerSkillNames = { "HỒI MÁU +1", "DÂY KÉO -8% HỒI", "BUFF +1s" };
+            string[] charNames = { "Max HP (+1)", "Max Armor (+1)", "Cooldown / Dash CDR" };
+            for (int i = 0; i < 3; i++)
+            {
+                if (upgradeButtons[i] == null) continue;
+                int rank = RunSession.CharacterUpgradeRank(player.character, i);
+                int cost = RunSession.UpgradeCost(rank);
+                var txt = upgradeButtons[i].GetComponentInChildren<Text>();
+                if (txt != null)
+                    txt.text = rank >= 5 ? $"{charNames[i]} [MAX]" : $"{charNames[i]} (Lv.{rank}/5) — {cost} Chip";
+                upgradeButtons[i].interactable = rank < 5 && RunSession.BankedChips >= cost;
+            }
+
+            string[] minerSkills = { "Skill 1: Healing", "Skill 2: Rescue Tether", "Skill 3: Speed Buff" };
+            string[] weaponStats = { "Damage (+10%)", "Fire Rate", "Energy Efficiency" };
+            var weapon = player.GetComponent<SoulKnightWeapon>()?.CurrentWeapon;
 
             for (int i = 0; i < 3; i++)
             {
-                int cr = RunSession.CharacterUpgradeRank(character, i);
-                int cc = RunSession.UpgradeCost(cr);
-                var cl = upgradeButtons[i].GetComponentInChildren<Text>();
-                if (cl != null) cl.text = character == null ? "CHỌN NHÂN VẬT" :
-                    cr >= 5 ? $"{characterNames[i]} • MAX" : $"{characterNames[i]} • {cc} CHIP • CẤP {cr}/5";
-                upgradeButtons[i].interactable = character != null && cr < 5 && RunSession.BankedChips >= cc;
+                var btn = upgradeButtons[i + 3];
+                if (btn == null) continue;
+                var txt = btn.GetComponentInChildren<Text>();
 
-                var lower = upgradeButtons[i + 3];
-                lower.onClick.RemoveAllListeners();
-                int index = i;
-                if (miner)
+                if (isMiner)
                 {
-                    lower.onClick.AddListener(() => BuyMinerSkillUpgrade(index));
-                    int mr = RunSession.MinerSkillRank(i);
-                    int mc = RunSession.MinerSkillUpgradeCost(i);
-                    var ml = lower.GetComponentInChildren<Text>();
-                    if (ml != null) ml.text = mr >= RunSession.MaxMinerSkillRank
-                        ? $"{minerSkillNames[i]} • MAX"
-                        : $"{minerSkillNames[i]} • {mc} TINH THỂ • CẤP {mr}/{RunSession.MaxMinerSkillRank}";
-                    lower.interactable = mr < RunSession.MaxMinerSkillRank && RunSession.CrystalBank >= mc;
+                    int rank = RunSession.MinerSkillRank(i);
+                    int cost = RunSession.MinerSkillUpgradeCost(i);
+                    if (txt != null)
+                        txt.text = rank >= 5 ? $"{minerSkills[i]} [MAX]" : $"{minerSkills[i]} (Lv.{rank}/5) — {cost} Crystals";
+                    btn.interactable = rank < 5 && RunSession.CrystalBank >= cost;
+                }
+                else if (weapon != null)
+                {
+                    int rank = RunSession.WeaponUpgradeRank(weapon, i);
+                    int cost = RunSession.UpgradeCost(rank);
+                    if (txt != null)
+                        txt.text = rank >= 5 ? $"{weaponStats[i]} [MAX]" : $"{weaponStats[i]} (Lv.{rank}/5) — {cost} Chip";
+                    btn.interactable = rank < 5 && RunSession.BankedChips >= cost;
                 }
                 else
                 {
-                    lower.onClick.AddListener(() => BuyWeaponUpgrade(index));
-                    int wr = RunSession.WeaponUpgradeRank(weapon, i);
-                    int wc = RunSession.UpgradeCost(wr);
-                    var wl = lower.GetComponentInChildren<Text>();
-                    if (wl != null) wl.text = weapon == null ? "CHỌN VŨ KHÍ" :
-                        wr >= 5 ? $"{weaponNames[i]} • MAX" : $"{weaponNames[i]} • {wc} CHIP • CẤP {wr}/5";
-                    lower.interactable = weapon != null && wr < 5 && RunSession.BankedChips >= wc;
+                    if (txt != null) txt.text = $"{weaponStats[i]} (No weapon)";
+                    btn.interactable = false;
                 }
             }
 
             if (staminaButton != null)
             {
-                staminaButton.gameObject.SetActive(miner);
-                int sr = RunSession.StaminaRank;
-                var sl = staminaButton.GetComponentInChildren<Text>();
-                if (sl != null) sl.text = sr >= RunSession.MaxStaminaRank
-                    ? $"SỨC BỀN +{RunSession.StaminaBonus:0.0}s • MAX"
-                    : $"SỨC BỀN +{RunSession.StaminaBonus:0.0}s • {RunSession.StaminaUpgradeCost} CHIP • CẤP {sr}/{RunSession.MaxStaminaRank}";
-                staminaButton.interactable = sr < RunSession.MaxStaminaRank && RunSession.BankedChips >= RunSession.StaminaUpgradeCost;
+                int sRank = RunSession.StaminaRank;
+                int sCost = RunSession.StaminaUpgradeCost;
+                var sTxt = staminaButton.GetComponentInChildren<Text>();
+                if (sTxt != null)
+                    sTxt.text = sRank >= RunSession.MaxStaminaRank
+                        ? "Stamina [MAX]"
+                        : $"Stamina (Lv.{sRank}/{RunSession.MaxStaminaRank}) — {sCost} Crystals";
+                staminaButton.interactable = sRank < RunSession.MaxStaminaRank && RunSession.CrystalBank >= sCost;
             }
+        }
+
+        static Text CreatePanelText(Transform parent, Font font, Vector2 pos, Vector2 size, int fontSize, TextAnchor anchor, Color color)
+        {
+            var go = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchoredPosition = pos;
+            rect.sizeDelta = size;
+            var t = go.GetComponent<Text>();
+            t.font = font;
+            t.fontSize = fontSize;
+            t.alignment = anchor;
+            t.color = color;
+            return t;
+        }
+
+        static Button CreatePanelButton(Transform parent, Font font, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction onClick, string label = "")
+        {
+            var go = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchoredPosition = pos;
+            rect.sizeDelta = size;
+            go.GetComponent<Image>().color = new Color(0.18f, 0.24f, 0.34f, 1f);
+            var btn = go.GetComponent<Button>();
+            btn.onClick.AddListener(onClick);
+            var t = CreatePanelText(go.transform, font, Vector2.zero, size - new Vector2(16f, 0f), 14, TextAnchor.MiddleCenter, Color.white);
+            t.text = label;
+            return btn;
         }
     }
 }

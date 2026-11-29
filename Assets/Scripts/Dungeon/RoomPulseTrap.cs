@@ -312,7 +312,7 @@ namespace DungeonCleaner.Dungeon
         private void ZapVictim(Vector3 victimPos)
         {
             SoundManager.Instance?.PlaySound(SoundType.ElectricShock);
-            FloatingText.Create(victimPos + Vector3.up * 0.4f, "SỐC ĐIỆN!", new Color(0.3f, 0.9f, 1f));
+            FloatingText.Create(victimPos + Vector3.up * 0.4f, "SHOCKED!", new Color(0.3f, 0.9f, 1f));
             if (sparkParticles != null) sparkParticles.Emit(12);
 
             // Lightning zap line directly to victim

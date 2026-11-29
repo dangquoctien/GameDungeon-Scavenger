@@ -78,7 +78,7 @@ namespace DungeonCleaner.UI
             headerRect.pivot = new Vector2(0.5f, 0.5f);
             headerRect.anchoredPosition = new Vector2(-245f, 286f);
 
-            var title = ScavengerUiTheme.Label(header.transform, "Title", "KỸ NĂNG THỢ MỎ", 14,
+            var title = ScavengerUiTheme.Label(header.transform, "Title", "MINER SKILLS", 14,
                 ScavengerUiTheme.Accent, TextAnchor.MiddleLeft, FontStyle.Bold);
             var titleRect = title.rectTransform;
             titleRect.anchorMin = titleRect.anchorMax = new Vector2(0f, 1f);
@@ -86,7 +86,7 @@ namespace DungeonCleaner.UI
             titleRect.anchoredPosition = new Vector2(16f, -7f);
             titleRect.sizeDelta = new Vector2(270f, 22f);
 
-            targetLabel = ScavengerUiTheme.Label(header.transform, "Target", "CHƯA CÓ KOL • V ĐỔI MỤC TIÊU", 11,
+            targetLabel = ScavengerUiTheme.Label(header.transform, "Target", "NO KOL • V SWITCH TARGET", 11,
                 ScavengerUiTheme.Muted, TextAnchor.MiddleLeft);
             var targetRect = targetLabel.rectTransform;
             targetRect.anchorMin = targetRect.anchorMax = new Vector2(0f, 0f);
@@ -94,19 +94,19 @@ namespace DungeonCleaner.UI
             targetRect.anchoredPosition = new Vector2(16f, 6f);
             targetRect.sizeDelta = new Vector2(270f, 18f);
 
-            BuildSlot(rootObject.transform, 0, "HỒI MÁU", "1", ScavengerUiTheme.HeartIcon,
+            BuildSlot(rootObject.transform, 0, "HEAL", "1", ScavengerUiTheme.HeartIcon,
                 new Color(0.45f, 1f, 0.55f), new Vector2(-110f, 110f), 120f,
                 () => skills != null && skills.TryHeal(),
                 () => skills != null ? skills.HealReadyIn : 0f,
                 () => skills != null ? skills.healCooldown : 1f);
 
-            BuildSlot(rootObject.transform, 1, "DÂY KÉO", "2", ScavengerUiTheme.RopeIcon,
+            BuildSlot(rootObject.transform, 1, "TETHER", "2", ScavengerUiTheme.RopeIcon,
                 ScavengerUiTheme.Blue, new Vector2(-238f, 178f), 98f,
                 () => skills != null && skills.TryTether(),
                 () => skills != null ? skills.TetherReadyIn : 0f,
                 () => skills != null ? skills.tetherCooldown : 1f);
 
-            BuildSlot(rootObject.transform, 2, "BUFF TỐC", "3", ScavengerUiTheme.BoltIcon,
+            BuildSlot(rootObject.transform, 2, "SPEED BUFF", "3", ScavengerUiTheme.BoltIcon,
                 ScavengerUiTheme.Gold, new Vector2(-338f, 96f), 98f,
                 () => skills != null && skills.TryBuff(),
                 () => skills != null ? skills.BuffReadyIn : 0f,
@@ -277,12 +277,12 @@ namespace DungeonCleaner.UI
             var ally = skills != null ? skills.DesignatedAlly : null;
             if (ally != null)
             {
-                targetLabel.text = "ĐỒNG ĐỘI: " + ally.gameObject.name.Replace("Ally_", "").ToUpperInvariant();
+                targetLabel.text = "ALLY: " + ally.gameObject.name.Replace("Ally_", "").ToUpperInvariant();
                 targetLabel.color = ScavengerUiTheme.Blue;
             }
             else
             {
-                targetLabel.text = "CHƯA CÓ KOL • V ĐỔI MỤC TIÊU";
+                targetLabel.text = "NO KOL • V SWITCH TARGET";
                 targetLabel.color = ScavengerUiTheme.Muted;
             }
         }

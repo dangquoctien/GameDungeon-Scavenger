@@ -54,10 +54,10 @@ namespace DungeonCleaner.UI
             {
                 var existing = transform.Find("ReturnToLobby");
                 if (existing != null) lobbyButton = existing.GetComponent<Button>();
-                else lobbyButton = MakeButton("LobbyButton", "VỀ SẢNH", new Vector2(0f, -230f), new Color(0.15f, 0.25f, 0.36f));
+                else lobbyButton = MakeButton("LobbyButton", "LOBBY", new Vector2(0f, -230f), new Color(0.15f, 0.25f, 0.36f));
             }
             if (sfxSlider == null) sfxSlider = MakeSlider("SfxSlider", "SFX", new Vector2(420f, 40f));
-            if (musicSlider == null) musicSlider = MakeSlider("MusicSlider", "NHẠC", new Vector2(420f, -20f));
+            if (musicSlider == null) musicSlider = MakeSlider("MusicSlider", "MUSIC", new Vector2(420f, -20f));
         }
 
         Button MakeButton(string name, string label, Vector2 pos, Color color)

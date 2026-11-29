@@ -24,12 +24,12 @@ namespace DungeonCleaner.UI
             transform.SetAsLastSibling();
             if (titleText != null)
             {
-                titleText.text = "TERMINATED: HỢP ĐỒNG BỊ HỦY BỎ";
+                titleText.text = "TERMINATED: CONTRACT VOIDED";
                 titleText.color = new Color(1f, 0.3f, 0.25f);
             }
             if (messageText != null)
             {
-                messageText.text = "Cleaner #404 đã ngã xuống trong ca làm việc ngầm.\nThiệt hại thiết bị đã bị khấu trừ vào bảo hiểm lao động của Tập đoàn KAM!\nChuẩn bị lại công cụ tại Sảnh và bắt đầu ca mới.";
+                messageText.text = "Cleaner #404 fell during the underground shift.\nEquipment damages were deducted from KAM Corp worker insurance!\nRestock your gear at the Lobby and start a new shift.";
             }
             Summary(player, false);
         }
@@ -41,16 +41,16 @@ namespace DungeonCleaner.UI
             transform.SetAsLastSibling();
             if (titleText != null)
             {
-                titleText.text = isTrueEnding ? "CMS CORE ĐÃ SẬP — TỰ DO!" : "HOÀN THÀNH CA LÀM";
+                titleText.text = isTrueEnding ? "CMS CORE SHUTDOWN — FREEDOM!" : "SHIFT COMPLETED";
                 titleText.color = new Color(0.3f, 1f, 0.7f);
             }
             if (messageText != null)
             {
                 messageText.text = RunSession.CurrentFloor == 1
                     ? (isTrueEnding
-                        ? "Cleaner #404 đã chiếm được USB bí mật, phát tán dữ liệu vạch trần tội ác của Tập đoàn KAM ra toàn mạng!\nHợp đồng bóc lột đã được giải phóng thành công. Tầng 2 đã mở."
-                        : "Bạn đã hoàn thành Tầng 1. Tầng 2 đã mở.")
-                    : "Bạn đã đánh bại Ancient Rift Warden và hoàn thành Tầng 2!";
+                        ? "Cleaner #404 seized the secret USB, leaking KAM Corp's crimes across the entire network!\nYour exploitative contract has been voided. Floor 2 is now unlocked."
+                        : "You cleared Floor 1. Floor 2 is now unlocked.")
+                    : "You defeated the Ancient Rift Warden and cleared Floor 2!";
             }
             Summary(player, true);
         }
@@ -67,8 +67,8 @@ namespace DungeonCleaner.UI
             });
             var label = restartButton.GetComponentInChildren<Text>(true);
             if (label != null) label.text = victory
-                ? (RunSession.CurrentFloor == 1 ? "SANG TẦNG 2" : "CHƠI LẠI TẦNG 2")
-                : "CHƠI LẠI";
+                ? (RunSession.CurrentFloor == 1 ? "GO TO FLOOR 2" : "REPLAY FLOOR 2")
+                : "RETRY";
         }
 
         void Summary(PlayerStats p, bool victory)
@@ -81,10 +81,10 @@ namespace DungeonCleaner.UI
                 return;
             }
             statsSummaryText.text =
-                $"Phòng {room} / 9       Rác dọn: {p.cleanedWasteCount} bãi       KPI: {p.kpiScore:0}       Xu: {p.coins}" +
-                (victory ? "       [USB BÍ MẬT: ĐÃ THU THẬP]" : "") +
-                $"\nTầng: {RunSession.CurrentFloor}   •   Ca này mang về: {RunSession.LastRunChips} Tech Chip   •   Tổng: {RunSession.BankedChips}   •   Kỷ lục: Phòng {RunSession.BestRoom}/9   KPI {RunSession.BestKpi:0}" +
-                "\nBấm 'Chơi lại' để nhận ca mới với cùng nhân vật & vũ khí; hoặc 'Về sảnh' để đổi trang bị.";
+                $"Room {room} / 9       Cleaned: {p.cleanedWasteCount}       KPI: {p.kpiScore:0}       Coins: {p.coins}" +
+                (victory ? "       [SECRET USB: COLLECTED]" : "") +
+                $"\nFloor: {RunSession.CurrentFloor}   •   Earned: {RunSession.LastRunChips} Tech Chips   •   Banked: {RunSession.BankedChips}   •   Best: Room {RunSession.BestRoom}/9   KPI {RunSession.BestKpi:0}" +
+                "\nClick 'Retry' for a new shift with the same loadout, or 'Lobby' to change gear.";
         }
     }
 }

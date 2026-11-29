@@ -32,6 +32,12 @@ namespace DungeonCleaner.Dungeon
         [Tooltip("Mức ồn cộng thêm cho mỗi nhát đào.")]
         public float noisePerHit = 0.05f;
 
+        [Header("Hệ số theo tầng")]
+        [Tooltip("Nhân số nhát cần đào. Tầng 3 đặt 2 để mỏ dai gấp đôi.")]
+        public float hitsMultiplier = 1f;
+        [Tooltip("Nhân số tinh thể nhận được khi vỡ.")]
+        public float yieldMultiplier = 1f;
+
         [Header("Hình ảnh")]
         public SpriteRenderer crystalRenderer;
         public Sprite blueSprite;
@@ -44,6 +50,15 @@ namespace DungeonCleaner.Dungeon
         [Tooltip("Biến thể hình mỏ, do bộ rải mỏ gán để mỗi mỏ có hình hơi khác nhau.")]
         public int artVariant;
 
+        [Header("Va chạm")]
+        [Tooltip("Bật để mỏ là vật cản: nhân vật không đi xuyên qua được, phải đứng lại đào.")]
+        public bool blocksMovement = true;
+        [Tooltip("Kích thước hộp va chạm của mỏ, tính theo đơn vị world.")]
+        public Vector2 blockerSize = new Vector2(1.2f, 0.55f);
+        [Tooltip("Độ lệch tâm hộp va chạm so với gốc mỏ (gốc nằm ở chân đá).")]
+        public Vector2 blockerOffset = new Vector2(0f, 0.27f);
+
+        Collider2D blocker;
         SpriteRenderer glowRenderer;
         Vector3 baseScale;
         float glowPhase;
@@ -79,6 +94,7 @@ namespace DungeonCleaner.Dungeon
         {
             baseScale = transform.localScale;
             if (crystalRenderer == null) crystalRenderer = GetComponentInChildren<SpriteRenderer>();
+            EnsureBlocker();
             ApplyTierDefaults();
             Tint();
             EnsureGlow();
@@ -90,9 +106,9 @@ namespace DungeonCleaner.Dungeon
             glowPhase += Time.deltaTime;
             float pulse = 0.5f + 0.5f * Mathf.Sin(glowPhase * 1.6f + transform.position.x * 0.7f);
             var color = glowRenderer.color;
-            color.a = Mathf.Lerp(0.24f, 0.46f, pulse);
+            color.a = Mathf.Lerp(0.10f, 0.19f, pulse);
             glowRenderer.color = color;
-            glowRenderer.transform.localScale = Vector3.one * Mathf.Lerp(1.55f, 1.78f, pulse);
+            glowRenderer.transform.localScale = Vector3.one * Mathf.Lerp(0.95f, 1.08f, pulse);
         }
 
         /// <summary>Đổi cấp mỏ và áp lại thông số, dùng khi mỏ được sinh bằng code.</summary>
@@ -116,6 +132,9 @@ namespace DungeonCleaner.Dungeon
                 default:
                     hitsToBreak = 4; crystalYield = 3; noisePerHit = 0.05f; break;
             }
+
+            hitsToBreak = Mathf.Max(1, Mathf.RoundToInt(hitsToBreak * Mathf.Max(0.1f, hitsMultiplier)));
+            crystalYield = Mathf.Max(1, Mathf.RoundToInt(crystalYield * Mathf.Max(0.1f, yieldMultiplier)));
         }
 
         void Tint()
@@ -134,17 +153,39 @@ namespace DungeonCleaner.Dungeon
             }
         }
 
+        /// <summary>
+        /// Bảo đảm mỏ có va chạm rắn để chặn đường. Mỏ dựng bằng code trước đây chỉ có
+        /// SpriteRenderer nên nhân vật đi xuyên qua như một tấm ảnh.
+        /// </summary>
+        void EnsureBlocker()
+        {
+            if (!blocksMovement) return;
+
+            var existing = GetComponents<Collider2D>();
+            for (int i = 0; i < existing.Length; i++)
+            {
+                if (existing[i] == null || existing[i].isTrigger) continue;
+                blocker = existing[i];
+                return;
+            }
+
+            var box = gameObject.AddComponent<BoxCollider2D>();
+            box.size = blockerSize;
+            box.offset = blockerOffset;
+            blocker = box;
+        }
+
         void EnsureGlow()
         {
             if (glowRenderer == null)
             {
                 var glowObject = new GameObject("CrystalGlow");
                 glowObject.transform.SetParent(transform, false);
-                glowObject.transform.localPosition = new Vector3(0f, 0.1f, 0f);
-                glowObject.transform.localScale = Vector3.one * 1.65f;
+                glowObject.transform.localPosition = new Vector3(0f, 0.62f, 0f);
+                glowObject.transform.localScale = Vector3.one;
                 glowRenderer = glowObject.AddComponent<SpriteRenderer>();
                 glowRenderer.sortingOrder = 2;
-                glowRenderer.color = new Color(1f, 1f, 1f, 0.34f);
+                glowRenderer.color = new Color(1f, 1f, 1f, 0.16f);
             }
             if (glowRenderer.sprite == null || glowRenderer.sprite.name != "glow_" + tier)
                 glowRenderer.sprite = CrystalOreArt.BuildGlow(tier);
@@ -183,7 +224,7 @@ namespace DungeonCleaner.Dungeon
             if (miner != null)
             {
                 miner.AddCrystals(crystalYield);
-                FloatingText.Create(transform.position + Vector3.up * 0.6f, $"+{crystalYield} TINH THỂ", ColorFor(tier));
+                FloatingText.Create(transform.position + Vector3.up * 0.6f, $"+{crystalYield} CRYSTALS", ColorFor(tier));
             }
             if (punchRoutine != null) { StopCoroutine(punchRoutine); punchRoutine = null; }
             transform.localScale = baseScale;
@@ -193,8 +234,12 @@ namespace DungeonCleaner.Dungeon
                 crystalRenderer.color = Color.white;
             }
             if (glowRenderer != null) glowRenderer.enabled = false;
-            var col = GetComponent<Collider2D>();
-            if (col != null) col.enabled = false;
+            if (blocker != null) blocker.enabled = false;
+            else
+            {
+                var col = GetComponent<Collider2D>();
+                if (col != null) col.enabled = false;
+            }
             enabled = false;
         }
 

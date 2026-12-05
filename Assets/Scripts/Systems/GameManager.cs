@@ -173,6 +173,7 @@ namespace DungeonCleaner.Systems
         private void Update()
         {
             if (!Input.GetKeyDown(KeyCode.Escape)) return;
+            if (DungeonCleaner.Story.LoreJournalUI.CloseIfOpen()) return;
             if (CurrentState == GameState.GameOver || CurrentState == GameState.Victory)
             {
                 ReturnToLobby();

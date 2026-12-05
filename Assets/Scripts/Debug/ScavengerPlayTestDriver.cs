@@ -238,7 +238,7 @@ namespace DungeonCleaner.DebugTools
 
             var staminaHud = UnityEngine.Object.FindFirstObjectByType<ScavengerHud>();
             Check("HUD báo đang thở dốc",
-                staminaHud != null && staminaHud.StaminaTitleText.Contains("THỞ DỐC"));
+                staminaHud != null && staminaHud.StaminaTitleText.Contains("EXHAUSTED"));
 
             axisX = 0f;
             yield return WaitUntil(() => !mining.IsExhausted, mining.MaxStamina * 3f + 8f, "hồi sức sau khi thở dốc");            Check("Hồi đủ sức thì đi lại được", !mining.IsExhausted && !controller.MovementLocked);

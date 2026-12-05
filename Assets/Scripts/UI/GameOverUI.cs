@@ -74,16 +74,17 @@ namespace DungeonCleaner.UI
         void Summary(PlayerStats p, bool victory)
         {
             if (statsSummaryText == null) return;
-            int room = GameManager.Instance != null ? GameManager.Instance.currentRoomIndex + 1 : 1;
+            int total = GameManager.Instance != null ? Mathf.Max(1, GameManager.Instance.totalRoomsInFloor) : 9;
+            int room = GameManager.Instance != null ? Mathf.Clamp(GameManager.Instance.currentRoomIndex + 1, 1, total) : 1;
             if (p == null)
             {
                 statsSummaryText.text = "";
                 return;
             }
             statsSummaryText.text =
-                $"Room {room} / 9       Cleaned: {p.cleanedWasteCount}       KPI: {p.kpiScore:0}       Coins: {p.coins}" +
+                $"Room {room} / {total}       Cleaned: {p.cleanedWasteCount}       KPI: {p.kpiScore:0}       Coins: {p.coins}" +
                 (victory ? "       [SECRET USB: COLLECTED]" : "") +
-                $"\nFloor: {RunSession.CurrentFloor}   •   Earned: {RunSession.LastRunChips} Tech Chips   •   Banked: {RunSession.BankedChips}   •   Best: Room {RunSession.BestRoom}/9   KPI {RunSession.BestKpi:0}" +
+                $"\nFloor: {RunSession.CurrentFloor}   •   Earned: {RunSession.LastRunChips} Tech Chips   •   Banked: {RunSession.BankedChips}   •   Best: Room {Mathf.Min(RunSession.BestRoom, total)}/{total}   KPI {RunSession.BestKpi:0}" +
                 "\nClick 'Retry' for a new shift with the same loadout, or 'Lobby' to change gear.";
         }
     }

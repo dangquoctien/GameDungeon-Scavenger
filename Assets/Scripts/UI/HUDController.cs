@@ -452,7 +452,8 @@ namespace DungeonCleaner.UI
         void RefreshFloor()
         {
             if (floorInfoText == null) return;
-            int room = GameManager.Instance != null ? Mathf.Clamp(GameManager.Instance.currentRoomIndex + 1, 1, 9) : 1;
+            int total = GameManager.Instance != null ? Mathf.Max(1, GameManager.Instance.totalRoomsInFloor) : 9;
+            int room = GameManager.Instance != null ? Mathf.Clamp(GameManager.Instance.currentRoomIndex + 1, 1, total) : 1;
             floorInfoText.text = $"FLOOR {RunSession.CurrentFloor}-{room}";
         }
 

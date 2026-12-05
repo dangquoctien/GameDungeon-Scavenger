@@ -176,6 +176,14 @@ MonoBehaviour:
   prompt: {fileID: 1680112513}
   interactButton: {fileID: 962065489}
   infoPanel: {fileID: 1058817628}
+  floorPanel: {fileID: 0}
+  floor1Button: {fileID: 0}
+  floor2Button: {fileID: 0}
+  floor3Button: {fileID: 0}
+  floor1Label: {fileID: 0}
+  floor2Label: {fileID: 0}
+  floor3Label: {fileID: 0}
+  floorStatusLabel: {fileID: 0}
 --- !u!4 &10679345
 Transform:
   m_ObjectHideFlags: 0
@@ -4049,6 +4057,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5930630566042018441, guid: e52b805d10a53de4fb2f9b969766b8d0, type: 3}
+      propertyPath: m_Color.a
+      value: 0.85
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5049,7 +5061,15 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Clear enemy waves to unlock the next room.\nAfter each room: restore 40 Energy, heal 1 HP if low,\nand pick 1 of 3 upgrades (stacks up to 3x each).\nArmor regenerates after 4s without taking damage.\nRed circles mark incoming spawns. Dodge laser warnings!"
+  m_Text: 'Clear enemy waves to unlock the next room.
+
+    After each room: restore 40 Energy, heal 1 HP if low,
+
+    and pick 1 of 3 upgrades (stacks up to 3x each).
+
+    Armor regenerates after 4s without taking damage.
+
+    Red circles mark incoming spawns. Dodge laser warnings!'
 --- !u!222 &654773013
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7143,7 +7163,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "WASD move • Space dash • Shift sneak\nIn combat: J mine • 1/2/3 skills • Tab control KOL"
+  m_Text: "WASD move \u2022 Space dash \u2022 Shift sneak\nIn combat: J mine \u2022 1/2/3 skills \u2022 Tab control KOL"
 --- !u!222 &997227673
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8599,7 +8619,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Select Role • Prepare Gear • Start Shift"
+  m_Text: "Select Role \u2022 Prepare Gear \u2022 Start Shift"
 --- !u!222 &1130557361
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9812,7 +9832,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "INTERACT / F"
+  m_Text: INTERACT / F
 --- !u!222 &1410459926
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11068,7 +11088,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "CLOSE"
+  m_Text: CLOSE
 --- !u!222 &1587563846
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11464,7 +11484,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "START SHIFT  ->"
+  m_Text: START SHIFT  ->
 --- !u!222 &1636464973
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11672,7 +11692,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "SHIFT HANDBOOK"
+  m_Text: SHIFT HANDBOOK
 --- !u!222 &1661654318
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14372,7 +14392,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "CLEANER #404  /  BREAK ROOM"
+  m_Text: CLEANER #404  /  BREAK ROOM
 --- !u!222 &2077147035
 CanvasRenderer:
   m_ObjectHideFlags: 0

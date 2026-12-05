@@ -56,6 +56,10 @@ namespace DungeonCleaner.Systems
                 return Mathf.Clamp(PlayerPrefs.GetInt(FloorPref, 1), 1, 3);
             }
         }
+        /// <summary>Số phòng của từng tầng: tầng 1-2 nướng 9 phòng, tầng 3 sinh 12 phòng.</summary>
+        public static int RoomsInFloor(int floor) => floor == 3 ? FloorThreeMapGenerator.RoomCount : 9;
+        public static int RoomsInCurrentFloor => RoomsInFloor(CurrentFloor);
+
         public static bool FloorTwoUnlocked => PlayerPrefs.GetInt(FloorTwoUnlockPref, 0) == 1 || PlayerPrefs.GetInt(BestRoomPref, 0) >= 9;
         public static bool FloorThreeUnlocked => PlayerPrefs.GetInt(FloorThreeUnlockPref, 0) == 1;
 
@@ -80,11 +84,23 @@ namespace DungeonCleaner.Systems
         }
 
 
+        /// <summary>
+        /// Trong hầm nhân vật chính luôn là Thợ Mỏ; các anh hùng khác chỉ vào theo rương chiêu mộ.
+        /// Lựa chọn ở Lobby dùng để xem/chỉnh hồ sơ, không đổi người dẫn ca.
+        /// </summary>
+        static void EnsureMinerMain()
+        {
+            if (MinerAppearance.IsMiner(Character)) return;
+            var miner = Resources.Load<CharacterDefinition>("Characters/CD_Miner");
+            if (miner != null) Character = miner;
+        }
+
         public static void StartRun()
         {
             runSettled = false;
             LastRunChips = 0;
             RunEarnedCrystals = 0;
+            EnsureMinerMain();
             SaveLoadout();
             Time.timeScale = 1f;
             UpgradeDatabase.Reset();
@@ -135,7 +151,8 @@ namespace DungeonCleaner.Systems
             LastRunChips = earned;
             PlayerPrefs.SetInt(BankedChipsPref, BankedChips + earned);
             if (kpi > BestKpi) PlayerPrefs.SetFloat(BestKpiPref, kpi);
-            int reached = victory ? 9 : Mathf.Clamp(room, 1, 9);
+            int totalRooms = RoomsInCurrentFloor;
+            int reached = victory ? totalRooms : Mathf.Clamp(room, 1, totalRooms);
             if (reached > BestRoom) PlayerPrefs.SetInt(BestRoomPref, reached);
             PlayerPrefs.Save();
         }
@@ -264,6 +281,7 @@ namespace DungeonCleaner.Systems
             else return;
             PlayerPrefs.Save();
             runSettled = false;
+            EnsureMinerMain();
             Time.timeScale = 1f;
             UpgradeDatabase.Reset();
             SceneManager.LoadScene(

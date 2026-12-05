@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using DungeonCleaner.Player;
 using DungeonCleaner.Combat;
 using DungeonCleaner.UI;
@@ -34,6 +35,9 @@ namespace DungeonCleaner.Systems
         Text lowerSectionLabel;
         Button[] upgradeButtons = new Button[6];
         Button staminaButton;
+        GameObject minerSelectButton;
+
+        bool IsLobbyScene => SceneManager.GetActiveScene().name == "Lobby";
 
         void Start()
         {
@@ -74,7 +78,16 @@ namespace DungeonCleaner.Systems
 
         void OnDestroy()
         {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
             UpgradePanelOpen = false;
+        }
+
+        void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (minerSelectButton != null)
+                minerSelectButton.SetActive(scene.name == "Lobby");
+            if (floorPanel != null)
+                floorPanel.SetActive(scene.name == "Lobby");
         }
 
         void RefreshFloorTable()
@@ -141,6 +154,7 @@ namespace DungeonCleaner.Systems
 
         void SelectCharacter(int i, bool keepWeapon)
         {
+            if (!IsLobbyScene || player == null || characters == null || characters.Length == 0) return;
             if (i < 0 || i >= characters.Length) i = 0;
             var previousWeapon = keepWeapon ? RunSession.Weapon : null;
             RunSession.Character = characters[i];
@@ -160,6 +174,7 @@ namespace DungeonCleaner.Systems
 
         public void SelectWeapon(int i)
         {
+            if (!IsLobbyScene || player == null || weapons == null) return;
             if (i < 0 || i >= weapons.Length) return;
             RunSession.Weapon = weapons[i];
             player.GetComponent<SoulKnightWeapon>().EquipWeapon(weapons[i]);
@@ -195,12 +210,15 @@ namespace DungeonCleaner.Systems
 
         public void OnEnable()
         {
-            if (floorPanel != null) floorPanel.SetActive(true);
-            RefreshFloorTable();
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            bool inLobby = IsLobbyScene;
+            if (floorPanel != null) floorPanel.SetActive(inLobby);
+            if (inLobby) RefreshFloorTable();
         }
 
         public void OnDisable()
         {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
             if (floorPanel != null) floorPanel.SetActive(false);
         }
 
@@ -233,6 +251,7 @@ namespace DungeonCleaner.Systems
 
         void CreateSeparateMinerButton(int minerIndex)
         {
+            if (!IsLobbyScene) return;
             var canvas = FindAnyObjectByType<Canvas>();
             if (canvas == null) return;
             if (canvas.transform.Find("MinerSelectButton") != null) return;
@@ -250,6 +269,7 @@ namespace DungeonCleaner.Systems
             }
 
             var go = new GameObject("MinerSelectButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            minerSelectButton = go;
             go.transform.SetParent(anchorRef != null && anchorRef.parent != null ? anchorRef.parent : canvas.transform, false);
             var rect = go.GetComponent<RectTransform>();
             if (anchorRef != null)
@@ -281,6 +301,7 @@ namespace DungeonCleaner.Systems
 
         void Update()
         {
+            if (!IsLobbyScene) return;
             if (UpgradePanelOpen && Input.GetKeyDown(KeyCode.Escape))
             {
                 ToggleUpgradePanel();
@@ -369,6 +390,7 @@ namespace DungeonCleaner.Systems
 
         public void Interact()
         {
+            if (!IsLobbyScene || player == null) return;
             switch (nearType)
             {
                 case 0:

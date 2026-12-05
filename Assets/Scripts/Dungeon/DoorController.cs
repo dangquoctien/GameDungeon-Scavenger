@@ -125,6 +125,18 @@ namespace DungeonCleaner.Dungeon
             get { return techDoor || TechDoor.IsTechDoorZone(transform); }
         }
 
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (RunSession.CurrentFloor != 2 || collision == null) return;
+            if (collision.collider.GetComponentInParent<DungeonCleaner.Player.PlayerController>() == null) return;
+            if (!FloorTwoMapGenerator.IsBossGateLocked(this)) return;
+
+            DungeonCleaner.Combat.FloatingText.Create(
+                transform.position + Vector3.up * 1.2f,
+                $"BOSS SEALED • {FloorTwoMapGenerator.ClearedCombatRooms}/8 ROOMS CLEARED",
+                new Color(1f, 0.35f, 0.25f), 1.2f);
+        }
+
         public void SetDoorState(bool open)
         {
             bool changed = isOpen != open;

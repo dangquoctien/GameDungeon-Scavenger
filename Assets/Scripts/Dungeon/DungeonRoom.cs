@@ -122,7 +122,7 @@ namespace DungeonCleaner.Dungeon
         private void CheckPartyEntry()
         {
             if (isCleared || isPlayerInside) return;
-            if (RunSession.CurrentFloor >= 2 ? !FloorTwoMapGenerator.CanEnter(this) : roomIndex != NextRoomIndex) return;
+            if (!CanEnterOnCurrentFloor()) return;
 
             charactersInRoom.RemoveWhere(c => c == null);
 
@@ -194,6 +194,14 @@ namespace DungeonCleaner.Dungeon
             }
         }
 
+        private bool CanEnterOnCurrentFloor()
+        {
+            int floor = RunSession.CurrentFloor;
+            if (floor >= 3) return FloorThreeMapGenerator.CanEnter(this);
+            if (floor >= 2) return FloorTwoMapGenerator.CanEnter(this);
+            return roomIndex == NextRoomIndex;
+        }
+
         private bool IsCharacterInside(PlayerController pc)
         {
             if (pc == null) return false;
@@ -205,7 +213,7 @@ namespace DungeonCleaner.Dungeon
         public void EnterRoom()
         {
             if (isCleared || isPlayerInside) return;
-            if (RunSession.CurrentFloor >= 2 ? !FloorTwoMapGenerator.CanEnter(this) : roomIndex != NextRoomIndex) return;
+            if (!CanEnterOnCurrentFloor()) return;
 
             isPlayerInside = true;
             CloseDoors();
@@ -261,9 +269,11 @@ namespace DungeonCleaner.Dungeon
 
         public void OpenDoors()
         {
+            bool floorTwoManaged = RunSession.CurrentFloor == 2 && FloorTwoMapGenerator.IsGenerated;
             foreach (var d in doors)
             {
-                if (d != null) d.SetDoorState(true);
+                if (d == null) continue;
+                d.SetDoorState(!floorTwoManaged || FloorTwoMapGenerator.CanOpenDoor(d));
             }
         }
 
@@ -277,7 +287,9 @@ namespace DungeonCleaner.Dungeon
                 yield return Warning(pos, 1.2f);
 
                 EnemyBase boss = null;
-                if (RunSession.CurrentFloor >= 2)
+                if (RunSession.CurrentFloor == 3)
+                    boss = FloorThreeFireWolf.Spawn(pos, bossPrefab);
+                else if (RunSession.CurrentFloor >= 2)
                     boss = FloorTwoWarden.Spawn(pos, bossPrefab);
                 else if (bossPrefab != null)
                     boss = Instantiate(bossPrefab, pos, Quaternion.identity).GetComponent<CMSBoss>();
@@ -307,6 +319,7 @@ namespace DungeonCleaner.Dungeon
 
                     foreach (int count in encounter.waveCounts)
                     {
+                        int failedSpawnAttempts = 0;
                         currentWave++;
                         PendingEnemies = count;
 
@@ -320,7 +333,18 @@ namespace DungeonCleaner.Dungeon
                                     Vector3 pos;
                                     if (!TrySpawnPosition(out pos))
                                     {
-                                        yield return new WaitForSeconds(0.25f);
+                                        failedSpawnAttempts++;
+                                        if (failedSpawnAttempts >= 5)
+                                        {
+                                            PendingEnemies--;
+                                            failedSpawnAttempts = 0;
+                                            Debug.LogWarning($"[DungeonRoom {roomIndex}] Skipped one enemy after repeated blocked spawn positions.");
+                                        }
+                                        else
+                                        {
+                                            i--;
+                                            yield return new WaitForSeconds(0.25f);
+                                        }
                                         continue;
                                     }
 
@@ -328,10 +352,18 @@ namespace DungeonCleaner.Dungeon
 
                                     if (!IsSafe(pos))
                                     {
-                                        i--;
+                                        failedSpawnAttempts++;
+                                        if (failedSpawnAttempts >= 5)
+                                        {
+                                            PendingEnemies--;
+                                            failedSpawnAttempts = 0;
+                                            Debug.LogWarning($"[DungeonRoom {roomIndex}] Skipped one enemy after repeated blocked spawn positions.");
+                                        }
+                                        else i--;
                                         continue;
                                     }
 
+                                    failedSpawnAttempts = 0;
                                     SpawnAt(pos);
                                     PendingEnemies--;
                                 }
@@ -345,7 +377,9 @@ namespace DungeonCleaner.Dungeon
 
             ClearEnemyProjectiles();
             isCleared = true;
-            if (RunSession.CurrentFloor >= 2) FloorTwoMapGenerator.NotifyRoomCleared(this);
+            isPlayerInside = false;
+            if (RunSession.CurrentFloor >= 3) FloorThreeMapGenerator.NotifyRoomCleared(this);
+            else if (RunSession.CurrentFloor >= 2) FloorTwoMapGenerator.NotifyRoomCleared(this);
             else NextRoomIndex = roomIndex + 1;
             OpenDoors();
             if (roomIndex == 3) SpawnMidFloorBranches();
@@ -544,18 +578,28 @@ namespace DungeonCleaner.Dungeon
 
         public bool TrySpawnPosition(out Vector3 pos)
         {
-            if (enemySpawnPoints == null || enemySpawnPoints.Length == 0)
+            int pointCount = enemySpawnPoints != null ? enemySpawnPoints.Length : 0;
+            int start = pointCount > 0 ? Random.Range(0, pointCount) : 0;
+            for (int i = 0; i < pointCount; i++)
             {
-                pos = transform.position;
-                return false;
-            }
-
-            int start = Random.Range(0, enemySpawnPoints.Length);
-            for (int i = 0; i < enemySpawnPoints.Length; i++)
-            {
-                int idx = (start + i) % enemySpawnPoints.Length;
+                int idx = (start + i) % pointCount;
                 if (enemySpawnPoints[idx] == null) continue;
                 pos = enemySpawnPoints[idx].position;
+                if (IsSafe(pos)) return true;
+            }
+
+            // Props or party members may occupy authored spawn points. Search the room interior
+            // before giving up so an encounter cannot loop forever on a blocked point set.
+            Bounds bounds = roomCollider != null
+                ? roomCollider.bounds
+                : new Bounds(transform.position, new Vector3(16f, 12f, 0f));
+            const float margin = 1f;
+            for (int attempt = 0; attempt < 32; attempt++)
+            {
+                pos = new Vector3(
+                    Random.Range(bounds.min.x + margin, bounds.max.x - margin),
+                    Random.Range(bounds.min.y + margin, bounds.max.y - margin),
+                    transform.position.z);
                 if (IsSafe(pos)) return true;
             }
 

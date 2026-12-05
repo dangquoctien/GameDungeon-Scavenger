@@ -37,7 +37,19 @@ namespace DungeonCleaner.Systems
             Array.Clear(links, 0, links.Length);
             Array.Clear(cleared, 0, cleared.Length);
             clearedCombatRooms = 0;
-            // Nạp lại các phòng từ scene đã nướng vào links[]
+
+            var roomsByIndex = new DungeonRoom[CellCount];
+            foreach (var room in DungeonRoom.ActiveRooms)
+            {
+                if (room == null) continue;
+                int idx = room.roomIndex;
+                if (idx < 0 || idx >= CellCount) continue;
+                roomsByIndex[idx] = room;
+                room.isCleared = false;
+                room.isPlayerInside = false;
+            }
+
+            // Rebuild the runtime graph from shared scene door references.
             foreach (var room in DungeonRoom.ActiveRooms)
             {
                 if (room == null) continue;
@@ -46,7 +58,6 @@ namespace DungeonCleaner.Systems
                 foreach (var door in room.doors)
                 {
                     if (door == null) continue;
-                    // Tìm phòng khác chia sẻ cùng cánh cửa
                     foreach (var other in DungeonRoom.ActiveRooms)
                     {
                         if (other == null || other == room) continue;
@@ -57,7 +68,165 @@ namespace DungeonCleaner.Systems
                     }
                 }
             }
-            Debug.Log("[FloorTwoMapGenerator] Baked scene detected - state initialized from existing rooms.");
+
+            // In the authored maze, the two service wings only meet through the boss room.
+            // Add a 0-3 cross passage so every combat room is reachable before the boss gate opens.
+            if (!AllCombatRoomsReachableWithoutBoss() && roomsByIndex[0] != null && roomsByIndex[3] != null)
+            {
+                AddPreBossCrossPassage(roomsByIndex[0], roomsByIndex[3]);
+                links[0, 3] = links[3, 0] = true;
+            }
+
+            foreach (var room in DungeonRoom.ActiveRooms)
+            {
+                if (room == null) continue;
+                foreach (var door in room.doors)
+                    if (door != null) door.SetDoorState(false);
+            }
+
+            if (roomsByIndex[0] != null)
+            {
+                foreach (var door in roomsByIndex[0].doors)
+                    if (door != null && door.name == "Door_Entry") door.SetDoorState(true);
+            }
+
+            if (!AllCombatRoomsReachableWithoutBoss())
+                Debug.LogError("[FloorTwoMapGenerator] Floor 2 combat graph is disconnected before the boss.");
+
+            Debug.Log("[FloorTwoMapGenerator] Baked scene initialized: boss gate locked; entry and room graph reset.");
+        }
+
+        private static bool AllCombatRoomsReachableWithoutBoss()
+        {
+            var visited = new bool[CellCount - 1];
+            var queue = new Queue<int>();
+            visited[0] = true;
+            queue.Enqueue(0);
+            while (queue.Count > 0)
+            {
+                int current = queue.Dequeue();
+                for (int next = 0; next < CellCount - 1; next++)
+                {
+                    if (!links[current, next] || visited[next]) continue;
+                    visited[next] = true;
+                    queue.Enqueue(next);
+                }
+            }
+            for (int i = 0; i < visited.Length; i++)
+                if (!visited[i]) return false;
+            return true;
+        }
+
+        private static void AddPreBossCrossPassage(DungeonRoom lowerRoom, DungeonRoom upperRoom)
+        {
+            if (lowerRoom == null || upperRoom == null) return;
+            var root = lowerRoom.transform.parent;
+            if (root == null) return;
+
+            var existing = root.Find("Door_F2_Route_0_3");
+            DoorController routeDoor = existing != null ? existing.GetComponent<DoorController>() : null;
+            if (routeDoor == null)
+            {
+                var template = root.Find("Door_F2_Route_5_8");
+                var templateDoor = template != null ? template.GetComponent<DoorController>() : null;
+                if (templateDoor == null)
+                {
+                    Debug.LogError("[FloorTwoMapGenerator] Could not create the pre-boss cross passage: door template missing.");
+                    return;
+                }
+
+                Vector3 center = (lowerRoom.transform.position + upperRoom.transform.position) * 0.5f;
+                SplitHorizontalWall(root, center.x, lowerRoom.transform.position.y + RoomHeight * 0.5f);
+                SplitHorizontalWall(root, center.x, upperRoom.transform.position.y - RoomHeight * 0.5f);
+
+                var floor = root.Find("AncientFloor_0")?.GetComponent<SpriteRenderer>();
+                var wall = root.GetComponentsInChildren<SpriteRenderer>(true);
+                Sprite wallSprite = null;
+                Material wallMaterial = null;
+                foreach (var renderer in wall)
+                {
+                    if (renderer != null && renderer.gameObject.name == "Wall_F2_Block")
+                    {
+                        wallSprite = renderer.sprite;
+                        wallMaterial = renderer.sharedMaterial;
+                        break;
+                    }
+                }
+
+                float passageHeight = Mathf.Abs(upperRoom.transform.position.y - lowerRoom.transform.position.y) - RoomHeight;
+                if (floor != null && passageHeight > 0f)
+                    CreateFloor(root, "Floor2_CrossPassage_0_3", center,
+                        new Vector2(PassageWidth, passageHeight), floor.sprite, floor.sharedMaterial,
+                        new Color(0.58f, 0.68f, 0.86f, 1f), -19);
+
+                if (wallSprite != null && passageHeight > 0f)
+                {
+                    float offset = (PassageWidth + 0.55f) * 0.5f;
+                    BuildWall(root, center + Vector3.left * offset, passageHeight, 0.55f, true, wallSprite, wallMaterial);
+                    BuildWall(root, center + Vector3.right * offset, passageHeight, 0.55f, true, wallSprite, wallMaterial);
+                }
+
+                routeDoor = CreateDoor(root, 0, 3, templateDoor.doorSprite != null ? templateDoor.doorSprite.sprite : null,
+                    templateDoor.doorSprite != null ? templateDoor.doorSprite.sharedMaterial : null);
+                routeDoor.name = "Door_F2_Route_0_3";
+                routeDoor.techDoor = true;
+            }
+
+            if (!lowerRoom.doors.Contains(routeDoor)) lowerRoom.doors.Add(routeDoor);
+            if (!upperRoom.doors.Contains(routeDoor)) upperRoom.doors.Add(routeDoor);
+            routeDoor.SetDoorState(false);
+        }
+
+        private static void SplitHorizontalWall(Transform root, float x, float y)
+        {
+            var matches = new List<GameObject>();
+            foreach (var child in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (child == null || child.name != "Wall_F2_Block") continue;
+                if (Mathf.Abs(child.position.x - x) > 0.05f || Mathf.Abs(child.position.y - y) > 0.05f) continue;
+                var renderer = child.GetComponent<SpriteRenderer>();
+                if (renderer != null && renderer.size.x > renderer.size.y * 2f) matches.Add(child.gameObject);
+            }
+
+            foreach (var original in matches)
+            {
+                var sourceRenderer = original.GetComponent<SpriteRenderer>();
+                var sourceCollider = original.GetComponent<BoxCollider2D>();
+                if (sourceRenderer == null || sourceCollider == null) continue;
+
+                float gap = Mathf.Min(PassageWidth, sourceRenderer.size.x - 1f);
+                float segmentLength = (sourceRenderer.size.x - gap) * 0.5f;
+                float centerOffset = gap * 0.5f + segmentLength * 0.5f;
+                CreateHorizontalWallSegment(root, original, sourceRenderer, sourceCollider,
+                    original.transform.position + Vector3.left * centerOffset, segmentLength);
+                CreateHorizontalWallSegment(root, original, sourceRenderer, sourceCollider,
+                    original.transform.position + Vector3.right * centerOffset, segmentLength);
+                UnityEngine.Object.Destroy(original);
+            }
+        }
+
+        private static void CreateHorizontalWallSegment(Transform root, GameObject source,
+            SpriteRenderer sourceRenderer, BoxCollider2D sourceCollider, Vector3 position, float length)
+        {
+            var go = new GameObject(source.name + "_Segment");
+            go.transform.SetParent(root, true);
+            go.transform.position = position;
+            go.transform.rotation = source.transform.rotation;
+            go.transform.localScale = source.transform.localScale;
+
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = sourceRenderer.sprite;
+            renderer.sharedMaterial = sourceRenderer.sharedMaterial;
+            renderer.drawMode = sourceRenderer.drawMode;
+            renderer.size = new Vector2(length, sourceRenderer.size.y);
+            renderer.color = sourceRenderer.color;
+            renderer.sortingLayerID = sourceRenderer.sortingLayerID;
+            renderer.sortingOrder = sourceRenderer.sortingOrder;
+
+            var collider = go.AddComponent<BoxCollider2D>();
+            collider.size = new Vector2(length, sourceCollider.size.y);
+            collider.offset = sourceCollider.offset;
+            collider.isTrigger = sourceCollider.isTrigger;
         }
 
         public static void Generate()
@@ -260,6 +429,50 @@ namespace DungeonCleaner.Systems
             Debug.Log($"Floor 2 generated with {CountLinks()} passages and {clearedCombatRooms} cleared rooms.");
         }
 
+        public static bool IsBossGateLocked(DoorController door)
+        {
+            if (!generated || door == null || clearedCombatRooms >= CellCount - 1) return false;
+            foreach (var room in DungeonRoom.ActiveRooms)
+                if (room != null && room.isBossRoom && room.doors.Contains(door)) return true;
+            return false;
+        }
+
+        public static bool CanOpenDoor(DoorController door)
+        {
+            if (!generated || door == null) return false;
+            DungeonRoom first = null, second = null;
+            int ownerCount = 0;
+            foreach (var room in DungeonRoom.ActiveRooms)
+            {
+                if (room == null || !room.doors.Contains(door)) continue;
+                ownerCount++;
+                if (first == null) first = room;
+                else if (second == null) second = room;
+            }
+
+            if (ownerCount == 1)
+                return first != null && first.roomIndex == 0 && door.name == "Door_Entry";
+
+            if (ownerCount != 2 || first == null || second == null) return false;
+            if ((first.isBossRoom || second.isBossRoom) && clearedCombatRooms < CellCount - 1) return false;
+            if ((first.isPlayerInside && !first.isCleared) || (second.isPlayerInside && !second.isCleared)) return false;
+            return first.isCleared || second.isCleared;
+        }
+
+        private static void ApplyDoorStates()
+        {
+            var seen = new HashSet<DoorController>();
+            foreach (var room in DungeonRoom.ActiveRooms)
+            {
+                if (room == null) continue;
+                foreach (var door in room.doors)
+                {
+                    if (door == null || !seen.Add(door)) continue;
+                    door.SetDoorState(CanOpenDoor(door));
+                }
+            }
+        }
+
         public static bool CanEnter(DungeonRoom room)
         {
             if (GameManager.Instance != null && GameManager.Instance.currentFloor >= 3)
@@ -285,11 +498,14 @@ namespace DungeonCleaner.Systems
             if (cleared[index]) return;
             cleared[index] = true;
             if (!room.isBossRoom) clearedCombatRooms++;
+            ApplyDoorStates();
         }
 
         private static void BuildRandomGraph(System.Random random)
         {
-            var visited = new bool[CellCount];
+            // Connect rooms 0-7 first. The boss (8) is kept as a leaf so no combat wing
+            // can become unreachable behind the boss lock.
+            var visited = new bool[CellCount - 1];
             var stack = new Stack<int>();
             stack.Push(0);
             visited[0] = true;
@@ -297,7 +513,8 @@ namespace DungeonCleaner.Systems
             {
                 int current = stack.Peek();
                 var candidates = new List<int>();
-                foreach (int n in Neighbors(current)) if (!visited[n]) candidates.Add(n);
+                foreach (int n in Neighbors(current))
+                    if (n < CellCount - 1 && !visited[n]) candidates.Add(n);
                 if (candidates.Count == 0) { stack.Pop(); continue; }
                 int next = candidates[random.Next(candidates.Count)];
                 links[current, next] = links[next, current] = true;
@@ -305,11 +522,17 @@ namespace DungeonCleaner.Systems
                 stack.Push(next);
             }
 
-            // Add loops to make alternate routes and movement choices every run.
-            for (int i = 0; i < CellCount; i++)
+            // Add alternate routes among combat rooms only.
+            for (int i = 0; i < CellCount - 1; i++)
                 foreach (int n in Neighbors(i))
-                    if (n > i && !links[i, n] && random.NextDouble() < 0.34)
+                    if (n < CellCount - 1 && n > i && !links[i, n] && random.NextDouble() < 0.34)
                         links[i, n] = links[n, i] = true;
+
+            var bossEntrances = new List<int>();
+            foreach (int n in Neighbors(CellCount - 1))
+                if (n < CellCount - 1) bossEntrances.Add(n);
+            int entrance = bossEntrances[random.Next(bossEntrances.Count)];
+            links[CellCount - 1, entrance] = links[entrance, CellCount - 1] = true;
         }
 
         private static IEnumerable<int> Neighbors(int index)

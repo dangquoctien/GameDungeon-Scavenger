@@ -186,8 +186,8 @@ namespace DungeonCleaner.Systems
                 (MinerAppearance.IsMiner(player.character) ? "" : "  [Upgrade Role • Main is always Miner in dungeon]") +
                 $"   ♥ {p.maxHealth:0}   ◆ {p.maxShield:0}   ⚡ {p.maxEnergy:0}\n" +
                 loadoutLine +
-                "\n8 combat rooms → CMS CORE  •  104 enemies + boss" +
-                $"\nBest: Room {RunSession.BestRoom}/9   •   KPI {RunSession.BestKpi:0}   •   {RunSession.RunCount} shifts";
+                $"\n{RunSession.RoomsInCurrentFloor - 1} combat rooms + 1 boss room" +
+                $"\nBest: Room {Mathf.Min(RunSession.BestRoom, RunSession.RoomsInCurrentFloor)}/{RunSession.RoomsInCurrentFloor}   •   KPI {RunSession.BestKpi:0}   •   {RunSession.RunCount} shifts";
             detail.text += $"\nBanked Crystals: {RunSession.CrystalBank}  •  Tech Chips: {RunSession.BankedChips}  •  Selected Floor: {RunSession.CurrentFloor}" +
                 (RunSession.FloorThreeUnlocked ? " • Floor 3 Catacombs unlocked (near portal, press T to switch)" :
                 RunSession.FloorTwoUnlocked ? " • Floor 2 unlocked; clear Floor 2 to unlock Floor 3" : " • Clear Floor 1 to unlock Floor 2");
@@ -334,8 +334,16 @@ namespace DungeonCleaner.Systems
 
             if (nearType == 2 && Input.GetKeyDown(KeyCode.T))
             {
-                int nextFloor = RunSession.CurrentFloor + 1;
-                if (nextFloor > 3) nextFloor = 1;
+                int currentFloor = RunSession.CurrentFloor;
+                int nextFloor = currentFloor;
+
+                if (currentFloor == 1 && RunSession.FloorTwoUnlocked)
+                    nextFloor = 2;
+                else if (currentFloor == 2)
+                    nextFloor = RunSession.FloorThreeUnlocked ? 3 : 1;
+                else if (currentFloor >= 3)
+                    nextFloor = 1;
+
                 SelectFloor(nextFloor);
             }
 

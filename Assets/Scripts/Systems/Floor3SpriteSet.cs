@@ -11,5 +11,9 @@ namespace DungeonCleaner.Systems
     {
         public Sprite floorSprite;
         public Sprite wallSprite;
+
+        [Header("Level 3 corporate prototypes")]
+        public GameObject fireWolfPrefab;
+        public GameObject securityDronePrefab;
     }
 }

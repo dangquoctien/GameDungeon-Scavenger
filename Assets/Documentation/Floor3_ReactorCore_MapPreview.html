@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dungeon Scavenger — Level 3 Reactor Core</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0d0d;--panel:#111918;--line:#52605a;--green:#00ff88;--amber:#ffd166;--red:#ff3f36;--text:#e4ece7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 35%,#19221e,#090c0c 70%);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid #28332e;background:#0b1010}h1{margin:0;font-size:clamp(20px,3vw,30px);letter-spacing:.04em;color:var(--green)}header p{margin:5px 0 0;color:#a9b9b0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:16px;max-width:1450px;margin:auto}
+.map,.card{background:linear-gradient(150deg,#111918,#0c1110);border:1px solid #2a3731;border-radius:12px;box-shadow:0 12px 40px #0008}
+.map{padding:10px;overflow:auto}.card{padding:18px;align-self:start;position:sticky;top:16px}
+svg{display:block;width:100%;min-width:700px;height:auto}.corridor{stroke:#6b766e;stroke-width:9;stroke-linecap:square;opacity:.75}.cross{stroke:var(--green);stroke-dasharray:6 5;opacity:.8}
+.room rect{rx:9;fill:#242b29;stroke:#89928c;stroke-width:2}.room text{pointer-events:none;text-anchor:middle;font-size:12px;fill:#eff5f0}.room .small{font-size:10px;fill:#bdc8c0}.room .icon{font-size:16px}.room.boss rect{fill:#361c19;stroke:var(--red);stroke-width:3}.room.loot rect{stroke:var(--amber)}.room.cleared rect{fill:#163326;stroke:var(--green)}.room.current rect{filter:drop-shadow(0 0 10px #00ff88aa);stroke:#fff;stroke-width:3}.room.available{cursor:pointer}.room.available rect{stroke:var(--green);stroke-dasharray:5 3}.room.locked{opacity:.52}.stage rect{fill:#171c1a;stroke:#748078;stroke-dasharray:4 4}.player{fill:var(--green);stroke:#eafff4;stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px;color:#bdc8c0;font-size:12px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.card h2{color:var(--green);margin:0 0 8px;font-size:20px}.tag{display:inline-block;border:1px solid #44574d;border-radius:20px;padding:3px 9px;margin:4px 4px 4px 0;color:#d8e4dc;font-size:12px}.warning{color:var(--amber)}.danger{color:#ff8b76}button{background:#143b2b;color:#eafff4;border:1px solid #28a76e;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;margin-top:12px}button:hover{background:#1b523a}button:disabled{opacity:.4;cursor:default}.hint{color:#9caea3;font-size:13px;margin-top:12px}.status{padding:8px 10px;background:#0b1110;border-radius:8px;margin-top:12px;color:#b6c9be}
+@media(max-width:900px){main{grid-template-columns:1fr}.card{position:static}}
+</style>
+</head>
+<body>
+<header><h1>LEVEL 03 // LÕI LÒ PHẢN ỨNG</h1><p>DungeonCorp Data Core • Hai tuyến bảo trì • Tia laser bảo an • Boss Sói Lửa</p></header>
+<main>
+<section class="map" aria-label="Sơ đồ tương tác map 3">
+<svg id="map" viewBox="0 0 640 455" role="img" aria-label="Sơ đồ 12 phòng">
+<g id="links"></g><g id="rooms"></g>
+<g class="stage"><rect x="16" y="64" width="80" height="52" rx="8"/><text x="56" y="84" text-anchor="middle" fill="#dce7e0" font-size="11">SHIFT</text><text x="56" y="101" text-anchor="middle" fill="#aebdb4" font-size="10">CHECK-IN</text></g>
+<g id="playerMarker"><circle class="player" r="7"/></g>
+</svg>
+<div class="legend"><span><i class="dot" style="background:#00ff88"></i>Lối đang mở</span><span><i class="dot" style="background:#ffd166"></i>Nhánh salvage / cache</span><span><i class="dot" style="background:#ff3f36"></i>Phòng boss / nguy hiểm</span><span>Chọn phòng kề để di chuyển; đánh dấu dọn để mở cửa tiếp.</span></div>
+</section>
+<aside class="card"><h2 id="roomTitle">Checkpoint nhân viên</h2><div id="roomTags"></div><p id="roomDesc"></p><div class="status" id="runStatus"></div><button id="clearBtn">Đánh dấu đã dọn</button><div class="hint">Sơ đồ giữ 12 phòng để khớp tiến trình Level 3 hiện tại. Lối nối 5–9 tạo vòng tránh camera và mở thêm lựa chọn loot.</div></aside>
+</main>
+<script>
+const rooms=[
+{id:0,x:120,y:90,name:"Checkpoint nhân viên",kind:"entry",desc:"Bảng hợp đồng và điểm bàn giao ca. Lối vào chia thành hai tuyến."},
+{id:1,x:245,y:90,name:"Trạm nguồn phụ",kind:"normal",desc:"Đường ống điện rỉ sét, Slime và quái canh đường."},
+{id:2,x:370,y:90,name:"Hành lang camera",kind:"normal",desc:"Drone bảo an và một tia laser quét ngang."},
+{id:3,x:495,y:90,name:"Xưởng turbine",kind:"normal",desc:"Cột máy tạo cover; có nút tinh thể khó đào."},
+{id:4,x:495,y:190,name:"Khoang thử nghiệm",kind:"normal",desc:"Ổ Sói Đột Biến tuần tra gần lò phụ."},
+{id:5,x:495,y:290,name:"Hành lang coolant",kind:"loot",desc:"Trạm bảo trì nóng; lấy tinh thể rồi có thể nối sang kho dữ liệu."},
+{id:6,x:120,y:190,name:"Cửa nạp dữ liệu",kind:"normal",desc:"Drone bảo an kiểm soát cửa, các thùng hàng che góc nhìn."},
+{id:7,x:120,y:290,name:"Kho backup",kind:"loot",desc:"Ngách tối để lén qua patrol và kiểm tra đồ tiếp tế."},
+{id:8,x:245,y:290,name:"Ngách salvage",kind:"loot",desc:"Server bank tạo chỗ nấp; tinh thể nằm sâu phía sau."},
+{id:9,x:370,y:290,name:"Relay an ninh",kind:"normal",desc:"Drone và tia quét laser; đường nối 5–9 giúp đổi tuyến."},
+{id:10,x:370,y:390,name:"Kho vật tư ẩn",kind:"loot",desc:"Nhánh cache gần cửa vào phòng boss; phần thưởng đổi bằng rủi ro."},
+{id:11,x:495,y:390,name:"Lõi lò phản ứng",kind:"boss",desc:"Boss Sói Lửa lao tới sau telegraph đỏ và để lại vệt dung nham ngắn."}
+];
+const edges=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,11],[0,6],[6,7],[7,8],[8,9],[9,10],[10,11],[9,5]];
+const neighbors={};for(const r of rooms)neighbors[r.id]=[];for(const [a,b] of edges){neighbors[a].push(b);neighbors[b].push(a)}
+let current=0;const cleared=new Set();let selected=0;
+const links=document.getElementById("links"),roomLayer=document.getElementById("rooms");
+for(const [a,b] of edges){const A=rooms[a],B=rooms[b],line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("x1",A.x);line.setAttribute("y1",A.y);line.setAttribute("x2",B.x);line.setAttribute("y2",B.y);line.setAttribute("class",a===5&&b===9?"corridor cross":"corridor");links.appendChild(line)}
+function render(){
+ roomLayer.replaceChildren();
+ for(const r of rooms){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("transform",`translate(${r.x-43} ${r.y-28})`);g.dataset.id=r.id;g.classList.add("room",r.kind);if(r.id===current)g.classList.add("current");if(cleared.has(r.id))g.classList.add("cleared");const canEnter=r.id===current||neighbors[current].includes(r.id)&&(current===0||cleared.has(current));g.classList.add(canEnter?"available":"locked");
+ g.innerHTML=`<rect width="86" height="56"/><text class="icon" x="43" y="18">${r.kind==="boss"?"🔥":r.kind==="loot"?"◇":r.kind==="entry"?"▣":"⚙"}</text><text x="43" y="34">ROOM ${String(r.id+1).padStart(2,"0")}</text><text class="small" x="43" y="48">${r.name}</text>`;
+ g.addEventListener("click",()=>{selected=r.id;if(canEnter&&r.id!==current){current=r.id}showRoom(r.id);render()});roomLayer.appendChild(g)}
+ const r=rooms[current],marker=document.getElementById("playerMarker");marker.setAttribute("transform",`translate(${r.x-33} ${r.y-33})`);
+ document.getElementById("runStatus").textContent=`Vị trí: phòng ${current+1}/12 • Đã dọn: ${cleared.size}/12`;
+ document.getElementById("clearBtn").disabled=cleared.has(current)||current===11;
+}
+function showRoom(id){const r=rooms[id];document.getElementById("roomTitle").textContent=r.name;document.getElementById("roomDesc").textContent=r.desc;document.getElementById("roomTags").innerHTML=(r.kind==="boss"?["BOSS","Lava charge"]:r.kind==="loot"?["Loot","Cover"]:r.kind==="entry"?["Checkpoint","Contract"]:["Encounter","Security"]).map(t=>`<span class="tag">${t}</span>`).join("");}
+document.getElementById("clearBtn").addEventListener("click",()=>{cleared.add(current);showRoom(current);render()});
+showRoom(0);render();
+</script>
+</body></html>

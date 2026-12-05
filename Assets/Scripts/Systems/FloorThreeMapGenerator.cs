@@ -8,45 +8,47 @@ using DungeonCleaner.Enemies;
 namespace DungeonCleaner.Systems
 {
     /// <summary>
-    /// Tầng 3 - Hầm Độc Điện của Đại Thánh Đường.
-    /// Mười hai phòng xếp thành hai nhánh rẽ từ phòng ngã ba: nhánh đông đi vòng lên bắc,
-    /// nhánh bắc đi vòng lên đông, hai nhánh gặp nhau ở phòng boss.
-    /// Người chơi chỉ cần dọn một nhánh là mở được cửa boss, nhánh còn lại là phần thưởng thêm.
-    /// Toàn bộ map dựng bằng code nên không cần bake scene, và giữ nguyên hệ khóa cửa của DungeonRoom.
+    /// Tầng 3 - Lõi Lò Phản Ứng, trung tâm dữ liệu của DungeonCorp.
+    /// Hai tuyến bảo trì vòng quanh lõi có các phòng nhánh chứa tinh thể và vật tư ẩn.
+    /// Trụ server tạo chỗ nấp; sàn điện và camera laser buộc người chơi canh nhịp di chuyển.
+    /// Giữ nguyên số phòng và hệ khóa cửa để tương thích tiến trình DungeonRoom hiện có.
     /// </summary>
     public static class FloorThreeMapGenerator
     {
         public const int RoomCount = 12;
         public const int BossRoom = 11;
 
-        const float RoomWidth = 18f;
-        const float RoomHeight = 14f;
-        const float StepX = 22f;
-        const float StepY = 18f;
+        const float RoomWidth = 20f;
+        const float RoomHeight = 16f;
+        const float StepX = 24f;
+        const float StepY = 20f;
         const float PassageWidth = 3.2f;
         const float WallThickness = 0.55f;
 
-        /// <summary>Toạ độ lưới của 12 phòng. Phòng 0 là ngã ba, phòng 11 là boss.</summary>
+        /// <summary>Hai tuyến bảo trì; nhánh phụ và lối nối tạo thêm đường vòng tới lõi.</summary>
         static readonly Vector2Int[] cells =
         {
-            new Vector2Int(0, 0),                                                                 // 0 ngã ba
+            new Vector2Int(0, 0),                                                                 // 0 checkpoint
             new Vector2Int(1, 0), new Vector2Int(2, 0), new Vector2Int(3, 0),
-            new Vector2Int(3, 1), new Vector2Int(3, 2),                                           // 1..5 nhánh Đông
-            new Vector2Int(0, 1), new Vector2Int(0, 2), new Vector2Int(0, 3),
-            new Vector2Int(1, 3), new Vector2Int(2, 3),                                           // 6..10 nhánh Bắc
-            new Vector2Int(3, 3)                                                                  // 11 boss
+            new Vector2Int(3, 1), new Vector2Int(3, 2),                                           // 1..5 tuyến lò phản ứng
+            new Vector2Int(0, 1), new Vector2Int(0, 2), new Vector2Int(1, 2),
+            new Vector2Int(2, 2), new Vector2Int(2, 3),                                           // 6..10 kho dữ liệu
+            new Vector2Int(3, 3)                                                                  // 11 lõi boss
         };
 
         static readonly int[,] edges =
         {
             {0,1},{1,2},{2,3},{3,4},{4,5},{5,BossRoom},
-            {0,6},{6,7},{7,8},{8,9},{9,10},{10,BossRoom}
+            {0,6},{6,7},{7,8},{8,9},{9,10},{10,BossRoom},
+            {9,5}
         };
 
         static readonly List<int>[] neighbours = new List<int>[RoomCount];
         static readonly bool[] cleared = new bool[RoomCount];
         static DungeonRoom[] rooms = new DungeonRoom[RoomCount];
         static GameObject generatedRoot;
+        static GameObject fireWolfPrefab;
+        static GameObject securityDronePrefab;
         static bool generated;
 
         public static bool IsGenerated => generated;
@@ -62,6 +64,8 @@ namespace DungeonCleaner.Systems
 
         public static void Generate()
         {
+            var editorPreview = GameObject.Find("Floor3_EditorPreview");
+            if (editorPreview != null) Object.Destroy(editorPreview);
             if (generated && generatedRoot != null) return;
             generated = false;
 
@@ -84,9 +88,11 @@ namespace DungeonCleaner.Systems
                 return;
             }
 
+            fireWolfPrefab = spriteSet.fireWolfPrefab;
+            securityDronePrefab = spriteSet.securityDronePrefab;
             BuildNeighbours();
 
-            generatedRoot = new GameObject("Floor3_ToxicDepths");
+            generatedRoot = new GameObject("Floor3_ReactorCore");
             generated = true;
             System.Array.Clear(cleared, 0, cleared.Length);
 
@@ -107,7 +113,11 @@ namespace DungeonCleaner.Systems
             }
             CreateEntryDoor(wallSprite, material);
 
-            for (int i = 0; i < RoomCount; i++) DecorateRoom(i, floorSprite);
+            for (int i = 0; i < RoomCount; i++)
+            {
+                DecorateRoom(i, floorSprite);
+                AddReactorProps(i);
+            }
 
             if (GameManager.Instance != null)
             {
@@ -118,7 +128,7 @@ namespace DungeonCleaner.Systems
             var player = PlayerStats.Instance;
             if (player != null) player.transform.position = StagingCenter + new Vector3(2f, 0f, 0f);
 
-            Debug.Log("[FloorThree] Hầm Độc Điện dựng xong: 12 phòng, 2 nhánh, boss ở cuối.");
+            Debug.Log("[FloorThree] Reactor Core generated: 12 rooms, two service routes, and a Fire Wolf boss.");
         }
 
         static void BuildNeighbours()
@@ -163,7 +173,7 @@ namespace DungeonCleaner.Systems
             bool isBoss = index == BossRoom;
 
             CreateFloor($"LV3_Floor_{index}", center, new Vector2(RoomWidth, RoomHeight), floorSprite, material,
-                isBoss ? new Color(0.72f, 0.5f, 0.82f, 1f) : new Color(0.46f, 0.72f, 0.58f, 1f), -20);
+                isBoss ? new Color(0.44f, 0.16f, 0.12f, 1f) : new Color(0.34f, 0.36f, 0.34f, 1f), -20);
 
             var go = new GameObject(isBoss ? "LV3_BossRoom" : "LV3_Room_" + index);
             go.transform.SetParent(generatedRoot.transform, true);
@@ -204,7 +214,7 @@ namespace DungeonCleaner.Systems
         /// <summary>Chia quái của bộ MonsterPack theo nhánh để mỗi nhánh có "chất" riêng.</summary>
         static void AssignEnemies(DungeonRoom room, int index)
         {
-            // Nhánh Đông: slime lửa/băng + orc. Nhánh Bắc: dơi hút máu + orc nặng.
+            // Preserve the MonsterPack variants, then add corporate drones and mutant hounds to the core.
             GameObject slime, second, third, fourth;
             if (index <= 5)
             {
@@ -221,11 +231,16 @@ namespace DungeonCleaner.Systems
                 fourth = index >= 9 ? Load("PF_Monster_Orc_3") : Load("PF_Monster_Vampire_2");
             }
 
+            if (securityDronePrefab != null && (index == 2 || index == 6 || index == 9))
+                second = securityDronePrefab;
+            if (fireWolfPrefab != null && (index == 4 || index == 5 || index == 8))
+                third = fireWolfPrefab;
+
             room.slimePrefab = slime;
             room.dronePrefab = second;
             room.houndPrefab = third;
             room.kolPrefab = fourth;
-            room.bossPrefab = Load("PF_Monster_Orc_3");
+            room.bossPrefab = fireWolfPrefab != null ? fireWolfPrefab : Load("PF_Monster_Orc_3");
         }
 
         static GameObject Load(string prefabName)
@@ -404,12 +419,12 @@ namespace DungeonCleaner.Systems
         {
             Vector3 center = StagingCenter;
             CreateFloor("LV3_StagingFloor", center, new Vector2(RoomWidth, RoomHeight), floorSprite, material,
-                new Color(0.62f, 0.8f, 0.66f, 1f), -20);
+                new Color(0.25f, 0.29f, 0.28f, 1f), -20);
 
             // Hành lang nối trạm chuẩn bị vào phòng ngã ba.
             Vector3 passageCenter = (center + RoomCenter(0)) * 0.5f;
             CreateFloor("LV3_StagingPassage", passageCenter, new Vector2(StepX - RoomWidth, PassageWidth), floorSprite, material,
-                new Color(0.55f, 0.74f, 0.6f, 1f), -19);
+                new Color(0.31f, 0.34f, 0.33f, 1f), -19);
             float wallOffset = (PassageWidth + WallThickness) * 0.5f;
             BuildWall("LV3_PassageWall", passageCenter + new Vector3(0f, wallOffset, 0f), StepX - RoomWidth, false, wallSprite, material);
             BuildWall("LV3_PassageWall", passageCenter + new Vector3(0f, -wallOffset, 0f), StepX - RoomWidth, false, wallSprite, material);
@@ -423,30 +438,32 @@ namespace DungeonCleaner.Systems
             DungeonStagingRoom.SpawnFirstChest(generatedRoot.transform, center + new Vector3(-2f, 2.4f, 0f), rooms[0]);
             DungeonStagingRoom.SpawnPreparationGear(generatedRoot.transform, center);
             DungeonStagingRoom.CreateStagingLabel(generatedRoot.transform, center + new Vector3(0f, 4.6f, 0f),
-                "STAGING ROOM - FLOOR 3 TOXIC VAULT\nTWO ROUTES: EAST (SLIME/ORC) & NORTH (VAMPIRES)");
+                "DUNGEONCORP // DATA CORE - SHIFT 03\nSERVICE ROUTES: REACTOR WING & SERVER VAULT");
         }
 
         // ---------------- hazard ----------------
 
-        /// <summary>Rải hazard của tầng 3: vũng độc, sàn điện, hồ quang, sương độc ở hành lang.</summary>
+        /// <summary>Rải thảm điện, laser bảo an và khoáng sản ở các tuyến bảo trì.</summary>
         static void DecorateRoom(int index, Sprite floorSprite)
         {
             if (index == BossRoom) return;
             Vector3 center = RoomCenter(index);
 
-            // Vũng độc ở hai góc đối nhau.
-            AddAcidPool(center + new Vector3(-5.4f, -3.4f, 0f), 1.7f);
-            if (index % 2 == 0) AddAcidPool(center + new Vector3(5.4f, 3.4f, 0f), 1.7f);
+            // Các phòng nguồn và phòng lõi phụ có lưới điện ô bàn cờ; pha cảnh báo được lệch theo vị trí.
+            if (index % 2 == 0 || index == 5 || index == 9)
+                AddElectricFloor(center, floorSprite);
 
-            // Hồ quang điện chắn ngang giữa phòng.
-            AddSparkArc(center + new Vector3(0f, index % 2 == 0 ? 1.8f : -1.8f, 0f), index % 2 == 0);
+            // Hồ quang ở hành lang kỹ thuật tạo nhịp né có thể đọc được.
+            if (index == 2 || index == 6 || index == 8)
+                AddSparkArc(center + new Vector3(0f, index % 2 == 0 ? 2.2f : -2.2f, 0f), index % 2 == 0);
 
-            // Sàn điện nhấp nháy.
-            AddElectricFloor(center + new Vector3(index % 2 == 0 ? 3.4f : -3.4f, 0f, 0f), floorSprite);
+            // Camera quét tia đỏ ở những lối vào nhánh; server racks tạo cover gần đó.
+            if (index == 2 || index == 5 || index == 7 || index == 9)
+                AddSecurityLaser(center + new Vector3(0f, index % 2 == 0 ? 1.2f : -1.2f, 0f), index % 2 == 0);
 
-            // Một ít quặng khó đào hơn quanh phòng.
-            if (index == 0 || index == 5 || index == 10 || index == 3)
-                AddHardOre(center + new Vector3(2.2f, -3.6f, 0f), index);
+            // Các ngách nhánh cho tinh thể khó lấy hơn, đổi lấy đường vòng an toàn.
+            if (index == 0 || index == 3 || index == 6 || index == 8 || index == 9 || index == 10)
+                AddHardOre(center + new Vector3(index % 2 == 0 ? 3.2f : -3.2f, -5.2f, 0f), index);
         }
 
         static void AddAcidPool(Vector3 position, float radius)
@@ -492,23 +509,109 @@ namespace DungeonCleaner.Systems
 
         static void AddElectricFloor(Vector3 position, Sprite floorSprite)
         {
-            var go = new GameObject("LV3_ElectricFloor");
+            for (int y = -1; y <= 1; y++)
+            {
+                for (int x = -1; x <= 1; x++)
+                {
+                    if ((x + y) % 2 != 0) continue;
+                    var go = new GameObject("LV3_ElectricCheckerPlate");
+                    go.transform.SetParent(generatedRoot.transform, true);
+                    go.transform.position = position + new Vector3(x * 2.35f, y * 2.35f, 0f);
+                    go.transform.localScale = Vector3.one * 0.9f;
+
+                    var renderer = go.AddComponent<SpriteRenderer>();
+                    renderer.sprite = floorSprite;
+                    renderer.drawMode = SpriteDrawMode.Tiled;
+                    renderer.size = new Vector2(1.8f, 1.8f);
+                    renderer.color = new Color(0.18f, 0.58f, 0.62f, 0.3f);
+                    renderer.sortingOrder = -4;
+
+                    var collider = go.AddComponent<BoxCollider2D>();
+                    collider.isTrigger = true;
+                    collider.size = new Vector2(1.8f, 1.8f);
+
+                    var hazard = go.AddComponent<FloorTwoHazard>();
+                    hazard.period = 2.25f;
+                    hazard.warningTime = 0.95f;
+                    hazard.activeTime = 0.62f;
+                    hazard.damage = 1.25f;
+                }
+            }
+        }
+
+        static void AddReactorProps(int index)
+        {
+            Vector3 center = RoomCenter(index);
+
+            if (index == BossRoom)
+            {
+                AddSpriteProp("cyber_reactor_core", "ReactorCore", center, 1.35f, new Vector2(1.2f, 1.2f));
+                AddSpriteProp("cyber_terminal_holo", "BossControlConsole", center + new Vector3(-7f, 5.4f, 0f),
+                    1.1f, Vector2.zero);
+                return;
+            }
+
+            if (index == 0)
+            {
+                AddSpriteProp("cyber_terminal_holo", "ShiftContractTerminal", center + new Vector3(-7f, 5.1f, 0f),
+                    1.05f, Vector2.zero);
+                AddSpriteProp("cyber_crates_stack", "CheckInSupplies", center + new Vector3(7f, -5f, 0f),
+                    1.1f, new Vector2(1.1f, 0.9f));
+            }
+
+            if (index % 2 == 0 || index == 5 || index == 8)
+            {
+                AddSpriteProp("cyber_pylon_neon", "ServerBank_A", center + new Vector3(-6.4f, 2.5f, 0f),
+                    1.15f, new Vector2(0.9f, 1.4f));
+                AddSpriteProp("cyber_pylon_neon", "ServerBank_B", center + new Vector3(6.4f, -2.5f, 0f),
+                    1.15f, new Vector2(0.9f, 1.4f));
+            }
+
+            if (index == 6 || index == 8 || index == 9 || index == 10)
+            {
+                AddSpriteProp("cyber_crates_stack", "HiddenSupplyCache", center + new Vector3(-6.8f, -5.1f, 0f),
+                    1.1f, new Vector2(1.2f, 1f));
+                AddSpriteProp("cyber_cable_spool", "CableCover", center + new Vector3(6.9f, 4.8f, 0f),
+                    1.05f, new Vector2(1f, 1f));
+            }
+        }
+
+        static GameObject AddSpriteProp(string spriteName, string objectName, Vector3 position,
+            float scale, Vector2 colliderSize)
+        {
+            Sprite sprite = Resources.Load<Sprite>("Props/CyberCanal/" + spriteName);
+            if (sprite == null) return null;
+
+            var go = new GameObject("LV3_" + objectName);
             go.transform.SetParent(generatedRoot.transform, true);
             go.transform.position = position;
+            go.transform.localScale = Vector3.one * scale;
+
             var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = floorSprite;
-            renderer.drawMode = SpriteDrawMode.Tiled;
-            renderer.size = new Vector2(4.2f, 4.2f);
-            renderer.color = new Color(0.35f, 0.9f, 1f, 0.45f);
-            renderer.sortingOrder = -4;
-            var collider = go.AddComponent<BoxCollider2D>();
-            collider.isTrigger = true;
-            collider.size = renderer.size;
-            var hazard = go.AddComponent<FloorTwoHazard>();
-            hazard.period = 2.8f;
-            hazard.warningTime = 0.9f;
-            hazard.activeTime = 0.7f;
-            hazard.damage = 1f;
+            renderer.sprite = sprite;
+            renderer.sortingOrder = 6;
+            renderer.color = Color.white;
+
+            if (colliderSize.x > 0f && colliderSize.y > 0f)
+            {
+                var collider = go.AddComponent<BoxCollider2D>();
+                collider.size = colliderSize;
+            }
+            return go;
+        }
+
+        static void AddSecurityLaser(Vector3 position, bool horizontal)
+        {
+            Vector3 cameraPosition = position + (horizontal ? new Vector3(-7f, 0f, 0f) : new Vector3(0f, -5.5f, 0f));
+            AddSpriteProp("cyber_beacon_laser", "SecurityCamera", cameraPosition, 0.9f, Vector2.zero);
+
+            var beam = new GameObject("LV3_SecurityLaserSweep");
+            beam.transform.SetParent(generatedRoot.transform, true);
+            beam.transform.position = position;
+            var line = beam.AddComponent<LineRenderer>();
+            var collider = beam.AddComponent<BoxCollider2D>();
+            var sweep = beam.AddComponent<FloorThreeLaserSweep>();
+            sweep.Configure(horizontal ? 15f : 11f, horizontal ? 0f : 90f);
         }
 
         static void AddMist(Vector3 position)

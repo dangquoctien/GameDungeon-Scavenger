@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   floorSprite: {fileID: 21300000, guid: a07735877a3bd644094331b137b71878, type: 3}
   wallSprite: {fileID: 21300000, guid: 9f8f114589864b6489859a58fbb6baf9, type: 3}
+  fireWolfPrefab: {fileID: 381483724213987342, guid: 50a83871f21698040a7281f218cc6f97, type: 3}
+  securityDronePrefab: {fileID: 5707367007112711762, guid: 0eb5ece447d91d94bad4d365fd9a6ddb, type: 3}

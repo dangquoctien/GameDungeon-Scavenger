@@ -70,7 +70,7 @@ namespace DungeonCleaner.Systems
             bool isFloor2BakedScene = sceneName == "Floor2_AncientMaze";
             bool isFloor3Scene = sceneName == "DarkCathedral_Catacombs";
 
-            // Tầng 3 - Hầm Độc Điện: dựng 12 phòng hai nhánh bằng code, không cần bake.
+            // Tầng 3 - Lõi Lò Phản Ứng: dựng tuyến phòng và nhánh loot bằng code, không cần bake.
             // currentFloor đánh dấu từ PlayerPrefs chia sẻ, sceneName xác nhận đúng tầng hiện tại.
             if ((currentFloor >= 3 || isFloor3Scene) && isFloor3Scene)
             {

@@ -1,0 +1,43 @@
+name: Unity CI - Dungeon Scavenger
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  repository-check:
+    name: Validate Project Structure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Unity project structure
+        run: |
+          echo "Checking core Unity folders..."
+          for dir in Assets Packages ProjectSettings; do
+            if [ -d "$dir" ]; then
+              echo "OK: Found $dir/"
+            else
+              echo "ERROR: Missing $dir/"
+              exit 1
+            fi
+          done
+
+      - name: Check C# scripts count
+        run: |
+          CS_COUNT=$(find Assets -name "*.cs" | wc -l)
+          echo "Total C# scripts in Assets: $CS_COUNT"
+          if [ "$CS_COUNT" -eq 0 ]; then
+            echo "ERROR: No C# scripts found!"
+            exit 1
+          fi
+
+      - name: Check large files (warn if > 50MB)
+        run: |
+          echo "Scanning for files larger than 50MB..."
+          find . -path "./.git" -prune -o -type f -size +50M -print
